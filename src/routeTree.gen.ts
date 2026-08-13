@@ -15,6 +15,10 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/app'
 import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticated/app.index'
+import { Route as AuthenticatedAppFavoritesRouteImport } from './routes/_authenticated/app.favorites'
+import { Route as AuthenticatedAppRecentRouteImport } from './routes/_authenticated/app.recent'
+import { Route as AuthenticatedAppToolsIndexRouteImport } from './routes/_authenticated/app.tools.index'
+import { Route as AuthenticatedAppToolsSlugRouteImport } from './routes/_authenticated/app.tools.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -45,19 +49,50 @@ const AuthenticatedAppIndexRoute = AuthenticatedAppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAppRoute,
 } as any)
+const AuthenticatedAppFavoritesRoute =
+  AuthenticatedAppFavoritesRouteImport.update({
+    id: '/favorites',
+    path: '/favorites',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
+const AuthenticatedAppRecentRoute = AuthenticatedAppRecentRouteImport.update({
+  id: '/recent',
+  path: '/recent',
+  getParentRoute: () => AuthenticatedAppRoute,
+} as any)
+const AuthenticatedAppToolsIndexRoute =
+  AuthenticatedAppToolsIndexRouteImport.update({
+    id: '/tools/',
+    path: '/tools/',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
+const AuthenticatedAppToolsSlugRoute =
+  AuthenticatedAppToolsSlugRouteImport.update({
+    id: '/tools/$slug',
+    path: '/tools/$slug',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/app': typeof AuthenticatedAppRouteWithChildren
+  '/app/favorites': typeof AuthenticatedAppFavoritesRoute
+  '/app/recent': typeof AuthenticatedAppRecentRoute
   '/app/': typeof AuthenticatedAppIndexRoute
+  '/app/tools/$slug': typeof AuthenticatedAppToolsSlugRoute
+  '/app/tools/': typeof AuthenticatedAppToolsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/app/favorites': typeof AuthenticatedAppFavoritesRoute
+  '/app/recent': typeof AuthenticatedAppRecentRoute
   '/app': typeof AuthenticatedAppIndexRoute
+  '/app/tools/$slug': typeof AuthenticatedAppToolsSlugRoute
+  '/app/tools': typeof AuthenticatedAppToolsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -66,13 +101,34 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/_authenticated/app': typeof AuthenticatedAppRouteWithChildren
+  '/_authenticated/app/favorites': typeof AuthenticatedAppFavoritesRoute
+  '/_authenticated/app/recent': typeof AuthenticatedAppRecentRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
+  '/_authenticated/app/tools/$slug': typeof AuthenticatedAppToolsSlugRoute
+  '/_authenticated/app/tools/': typeof AuthenticatedAppToolsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/register' | '/app' | '/app/'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/register'
+    | '/app'
+    | '/app/favorites'
+    | '/app/recent'
+    | '/app/'
+    | '/app/tools/$slug'
+    | '/app/tools/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/register' | '/app'
+  to:
+    | '/'
+    | '/login'
+    | '/register'
+    | '/app/favorites'
+    | '/app/recent'
+    | '/app'
+    | '/app/tools/$slug'
+    | '/app/tools'
   id:
     | '__root__'
     | '/'
@@ -80,7 +136,11 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/_authenticated/app'
+    | '/_authenticated/app/favorites'
+    | '/_authenticated/app/recent'
     | '/_authenticated/app/'
+    | '/_authenticated/app/tools/$slug'
+    | '/_authenticated/app/tools/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -134,15 +194,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppIndexRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/app/favorites': {
+      id: '/_authenticated/app/favorites'
+      path: '/favorites'
+      fullPath: '/app/favorites'
+      preLoaderRoute: typeof AuthenticatedAppFavoritesRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/app/recent': {
+      id: '/_authenticated/app/recent'
+      path: '/recent'
+      fullPath: '/app/recent'
+      preLoaderRoute: typeof AuthenticatedAppRecentRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/app/tools/': {
+      id: '/_authenticated/app/tools/'
+      path: '/tools'
+      fullPath: '/app/tools/'
+      preLoaderRoute: typeof AuthenticatedAppToolsIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/app/tools/$slug': {
+      id: '/_authenticated/app/tools/$slug'
+      path: '/tools/$slug'
+      fullPath: '/app/tools/$slug'
+      preLoaderRoute: typeof AuthenticatedAppToolsSlugRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
   }
 }
 
 interface AuthenticatedAppRouteChildren {
+  AuthenticatedAppFavoritesRoute: typeof AuthenticatedAppFavoritesRoute
+  AuthenticatedAppRecentRoute: typeof AuthenticatedAppRecentRoute
   AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
+  AuthenticatedAppToolsSlugRoute: typeof AuthenticatedAppToolsSlugRoute
+  AuthenticatedAppToolsIndexRoute: typeof AuthenticatedAppToolsIndexRoute
 }
 
 const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
+  AuthenticatedAppFavoritesRoute: AuthenticatedAppFavoritesRoute,
+  AuthenticatedAppRecentRoute: AuthenticatedAppRecentRoute,
   AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
+  AuthenticatedAppToolsSlugRoute: AuthenticatedAppToolsSlugRoute,
+  AuthenticatedAppToolsIndexRoute: AuthenticatedAppToolsIndexRoute,
 }
 
 const AuthenticatedAppRouteWithChildren =
