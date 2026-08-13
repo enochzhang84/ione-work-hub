@@ -30,6 +30,14 @@ const KINDS = [
 ] as const;
 
 export const Route = createFileRoute("/_authenticated/app/data")({
+  head: () => ({
+    meta: [
+      { title: "My Data — ioneApps Toolbox" },
+      { name: "description", content: "Projects, devices, servers, domains and contacts saved in your workspace." },
+      { property: "og:title", content: "My Data — ioneApps Toolbox" },
+      { property: "og:description", content: "Projects, devices, servers, domains and contacts saved in your workspace." },
+    ],
+  }),
   validateSearch: (search: Record<string, unknown>): { kind?: string } =>
     typeof search["kind"] === "string" ? { kind: search["kind"] } : {},
   component: MyDataPage,

@@ -6,6 +6,14 @@ import { Button } from "@/components/ui/button";
 import { useFavorites, useToggleFavorite, useTools } from "@/hooks/use-workspace";
 
 export const Route = createFileRoute("/_authenticated/app/favorites")({
+  head: () => ({
+    meta: [
+      { title: "Favorites — ioneApps Toolbox" },
+      { name: "description", content: "The tools you starred, always one click away." },
+      { property: "og:title", content: "Favorites — ioneApps Toolbox" },
+      { property: "og:description", content: "The tools you starred, always one click away." },
+    ],
+  }),
   component: FavoritesPage,
 });
 

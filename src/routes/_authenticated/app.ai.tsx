@@ -5,6 +5,14 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 
 export const Route = createFileRoute("/_authenticated/app/ai")({
+  head: () => ({
+    meta: [
+      { title: "AI Assistant — ioneApps Toolbox" },
+      { name: "description", content: "Ask anything about your tools, data and workspace." },
+      { property: "og:title", content: "AI Assistant — ioneApps Toolbox" },
+      { property: "og:description", content: "Ask anything about your tools, data and workspace." },
+    ],
+  }),
   component: AiPage,
 });
 

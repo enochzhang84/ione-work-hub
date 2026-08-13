@@ -11,6 +11,14 @@ import { cn } from "@/lib/utils";
 const CATEGORIES = ["AI Prompts", "Email", "Business", "IT", "Development", "Quotes"];
 
 export const Route = createFileRoute("/_authenticated/app/templates")({
+  head: () => ({
+    meta: [
+      { title: "Templates — ioneApps Toolbox" },
+      { name: "description", content: "Reusable AI prompts, emails and business documents." },
+      { property: "og:title", content: "Templates — ioneApps Toolbox" },
+      { property: "og:description", content: "Reusable AI prompts, emails and business documents." },
+    ],
+  }),
   component: TemplatesPage,
 });
 

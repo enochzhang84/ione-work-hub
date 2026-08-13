@@ -10,6 +10,14 @@ import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/admin/categories")({
+  head: () => ({
+    meta: [
+      { title: "Categories — Admin Console" },
+      { name: "description", content: "Organise how tools are grouped." },
+      { property: "og:title", content: "Categories — Admin Console" },
+      { property: "og:description", content: "Organise how tools are grouped." },
+    ],
+  }),
   component: AdminCategories,
 });
 

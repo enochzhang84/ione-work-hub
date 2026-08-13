@@ -10,6 +10,14 @@ import { useProfile } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/app/settings")({
+  head: () => ({
+    meta: [
+      { title: "Settings — ioneApps Toolbox" },
+      { name: "description", content: "Manage your ioneApps Toolbox account and preferences." },
+      { property: "og:title", content: "Settings — ioneApps Toolbox" },
+      { property: "og:description", content: "Manage your ioneApps Toolbox account and preferences." },
+    ],
+  }),
   component: SettingsPage,
 });
 

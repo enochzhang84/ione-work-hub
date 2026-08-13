@@ -18,6 +18,14 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/admin/templates")({
+  head: () => ({
+    meta: [
+      { title: "Templates — Admin Console" },
+      { name: "description", content: "Publish templates to the template center." },
+      { property: "og:title", content: "Templates — Admin Console" },
+      { property: "og:description", content: "Publish templates to the template center." },
+    ],
+  }),
   component: AdminTemplates,
 });
 

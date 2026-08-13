@@ -12,6 +12,14 @@ import {
 } from "@/hooks/use-workspace";
 
 export const Route = createFileRoute("/_authenticated/app/tools/")({
+  head: () => ({
+    meta: [
+      { title: "All Tools — ioneApps Toolbox" },
+      { name: "description", content: "Browse every tool in your workspace by category." },
+      { property: "og:title", content: "All Tools — ioneApps Toolbox" },
+      { property: "og:description", content: "Browse every tool in your workspace by category." },
+    ],
+  }),
   validateSearch: (search: Record<string, unknown>): { category?: string } =>
     typeof search["category"] === "string" ? { category: search["category"] } : {},
   component: AllTools,

@@ -8,6 +8,14 @@ import { Switch } from "@/components/ui/switch";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/admin/tools")({
+  head: () => ({
+    meta: [
+      { title: "Tools — Admin Console" },
+      { name: "description", content: "Enable, disable and gate workspace tools." },
+      { property: "og:title", content: "Tools — Admin Console" },
+      { property: "og:description", content: "Enable, disable and gate workspace tools." },
+    ],
+  }),
   component: AdminTools,
 });
 

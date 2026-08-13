@@ -6,6 +6,14 @@ import { Button } from "@/components/ui/button";
 import { useRecents, useTools } from "@/hooks/use-workspace";
 
 export const Route = createFileRoute("/_authenticated/app/recent")({
+  head: () => ({
+    meta: [
+      { title: "Recent — ioneApps Toolbox" },
+      { name: "description", content: "Pick up where you left off with recently used tools." },
+      { property: "og:title", content: "Recent — ioneApps Toolbox" },
+      { property: "og:description", content: "Pick up where you left off with recently used tools." },
+    ],
+  }),
   component: RecentPage,
 });
 

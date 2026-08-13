@@ -5,6 +5,14 @@ import { PageHeader } from "@/components/toolbox/page-header";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/admin/users")({
+  head: () => ({
+    meta: [
+      { title: "Users — Admin Console" },
+      { name: "description", content: "Manage ioneApps Toolbox user accounts." },
+      { property: "og:title", content: "Users — Admin Console" },
+      { property: "og:description", content: "Manage ioneApps Toolbox user accounts." },
+    ],
+  }),
   component: AdminUsers,
 });
 
