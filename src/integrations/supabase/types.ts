@@ -66,6 +66,7 @@ export type Database = {
           display_name: string | null
           email: string | null
           id: string
+          language: string
           plan: Database["public"]["Enums"]["user_plan"]
           role: string
         }
@@ -75,6 +76,7 @@ export type Database = {
           display_name?: string | null
           email?: string | null
           id: string
+          language?: string
           plan?: Database["public"]["Enums"]["user_plan"]
           role?: string
         }
@@ -84,6 +86,7 @@ export type Database = {
           display_name?: string | null
           email?: string | null
           id?: string
+          language?: string
           plan?: Database["public"]["Enums"]["user_plan"]
           role?: string
         }
@@ -177,30 +180,42 @@ export type Database = {
         Row: {
           created_at: string
           description: string | null
+          description_en: string | null
+          description_zh: string | null
           enabled: boolean
           icon: string | null
           id: string
           name: string
+          name_en: string | null
+          name_zh: string | null
           slug: string
           sort_order: number
         }
         Insert: {
           created_at?: string
           description?: string | null
+          description_en?: string | null
+          description_zh?: string | null
           enabled?: boolean
           icon?: string | null
           id?: string
           name: string
+          name_en?: string | null
+          name_zh?: string | null
           slug: string
           sort_order?: number
         }
         Update: {
           created_at?: string
           description?: string | null
+          description_en?: string | null
+          description_zh?: string | null
           enabled?: boolean
           icon?: string | null
           id?: string
           name?: string
+          name_en?: string | null
+          name_zh?: string | null
           slug?: string
           sort_order?: number
         }
@@ -211,11 +226,15 @@ export type Database = {
           category_id: string | null
           created_at: string
           description: string | null
+          description_en: string | null
+          description_zh: string | null
           enabled: boolean
           icon: string | null
           id: string
           is_pro: boolean
           name: string
+          name_en: string | null
+          name_zh: string | null
           route: string | null
           slug: string
           sort_order: number
@@ -225,11 +244,15 @@ export type Database = {
           category_id?: string | null
           created_at?: string
           description?: string | null
+          description_en?: string | null
+          description_zh?: string | null
           enabled?: boolean
           icon?: string | null
           id?: string
           is_pro?: boolean
           name: string
+          name_en?: string | null
+          name_zh?: string | null
           route?: string | null
           slug: string
           sort_order?: number
@@ -239,11 +262,15 @@ export type Database = {
           category_id?: string | null
           created_at?: string
           description?: string | null
+          description_en?: string | null
+          description_zh?: string | null
           enabled?: boolean
           icon?: string | null
           id?: string
           is_pro?: boolean
           name?: string
+          name_en?: string | null
+          name_zh?: string | null
           route?: string | null
           slug?: string
           sort_order?: number
