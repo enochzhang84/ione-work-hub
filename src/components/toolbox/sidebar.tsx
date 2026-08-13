@@ -4,17 +4,18 @@ import { useEffect, useState } from "react";
 import { ToolIcon } from "./icon";
 import { useIsAdmin, useProfile } from "@/hooks/use-auth";
 import { useCategories } from "@/hooks/use-workspace";
+import { useT, type TranslationKey } from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 
 const MAIN = [
-  { label: "Home", to: "/app", icon: "Home" },
-  { label: "All Tools", to: "/app/tools", icon: "LayoutGrid" },
-  { label: "Favorites", to: "/app/favorites", icon: "Star" },
-  { label: "My Data", to: "/app/data", icon: "Database" },
-  { label: "Templates", to: "/app/templates", icon: "FileText" },
-  { label: "AI Assistant", to: "/app/ai", icon: "Sparkles" },
-  { label: "Recent", to: "/app/recent", icon: "History" },
+  { labelKey: "nav.home", to: "/app", icon: "Home" },
+  { labelKey: "nav.tools", to: "/app/tools", icon: "LayoutGrid" },
+  { labelKey: "nav.favorites", to: "/app/favorites", icon: "Star" },
+  { labelKey: "nav.data", to: "/app/data", icon: "Database" },
+  { labelKey: "nav.templates", to: "/app/templates", icon: "FileText" },
+  { labelKey: "nav.ai", to: "/app/ai", icon: "Sparkles" },
+  { labelKey: "nav.recent", to: "/app/recent", icon: "History" },
 ] as const;
 
 function useTheme() {
@@ -41,6 +42,7 @@ export function Sidebar() {
   const { data: isAdmin } = useIsAdmin();
   const { dark, toggle } = useTheme();
   const navigate = useNavigate();
+  const t = useT();
 
   const itemClass = (active?: boolean) =>
     cn(
@@ -67,8 +69,10 @@ export function Sidebar() {
         </div>
         {!collapsed ? (
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold">ioneApps Toolbox</p>
-            <p className="truncate text-[11px] text-muted-foreground">One workspace</p>
+            <p className="truncate text-sm font-semibold">{t("brand.name")}</p>
+            <p className="truncate text-[11px] text-muted-foreground">
+              {t("brand.oneWorkspace")}
+            </p>
           </div>
         ) : null}
       </div>
@@ -81,16 +85,18 @@ export function Sidebar() {
             activeOptions={{ exact: item.to === "/app" }}
             className={itemClass()}
             activeProps={{ className: "bg-accent text-foreground" }}
-            title={item.label}
+            title={t(item.labelKey as TranslationKey)}
           >
             <ToolIcon name={item.icon} className="size-[18px] shrink-0" />
-            {!collapsed ? <span className="truncate">{item.label}</span> : null}
+            {!collapsed ? (
+              <span className="truncate">{t(item.labelKey as TranslationKey)}</span>
+            ) : null}
           </Link>
         ))}
 
         {!collapsed ? (
           <p className="px-3 pt-6 pb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-            Categories
+            {t("nav.categories")}
           </p>
         ) : (
           <div className="my-4 h-px bg-border" />
@@ -111,18 +117,20 @@ export function Sidebar() {
 
       <div className="mt-auto space-y-1 pt-4">
         {isAdmin ? (
-          <Link to="/admin" className={itemClass()} title="Admin">
+          <Link to="/admin" className={itemClass()} title={t("nav.admin")}>
             <ToolIcon name="ShieldCheck" className="size-[18px] shrink-0" />
-            {!collapsed ? <span>Admin</span> : null}
+            {!collapsed ? <span>{t("nav.admin")}</span> : null}
           </Link>
         ) : null}
-        <Link to="/app/settings" className={itemClass()} title="Settings">
+        <Link to="/app/settings" className={itemClass()} title={t("nav.settings")}>
           <ToolIcon name="Settings" className="size-[18px] shrink-0" />
-          {!collapsed ? <span>Settings</span> : null}
+          {!collapsed ? <span>{t("nav.settings")}</span> : null}
         </Link>
         <button type="button" onClick={toggle} className={cn(itemClass(), "w-full")}>
           {dark ? <Sun className="size-[18px] shrink-0" /> : <Moon className="size-[18px] shrink-0" />}
-          {!collapsed ? <span>{dark ? "Light mode" : "Dark mode"}</span> : null}
+          {!collapsed ? (
+            <span>{dark ? t("common.lightMode") : t("common.darkMode")}</span>
+          ) : null}
         </button>
         <div
           className={cn(
@@ -135,9 +143,11 @@ export function Sidebar() {
           </div>
           {!collapsed ? (
             <div className="min-w-0 flex-1">
-              <p className="truncate text-xs font-semibold">{profile?.display_name ?? "Account"}</p>
+              <p className="truncate text-xs font-semibold">
+                {profile?.display_name ?? t("common.account")}
+              </p>
               <p className="truncate text-[11px] capitalize text-muted-foreground">
-                {profile?.plan ?? "free"} plan
+                {profile?.plan ?? "free"} {t("common.planSuffix")}
               </p>
             </div>
           ) : null}
@@ -145,7 +155,7 @@ export function Sidebar() {
             <button
               type="button"
               onClick={signOut}
-              aria-label="Sign out"
+              aria-label={t("common.signOut")}
               className="rounded-lg p-1.5 text-muted-foreground hover:bg-accent"
             >
               <LogOut className="size-4" />
@@ -162,7 +172,7 @@ export function Sidebar() {
           ) : (
             <>
               <ChevronsLeft className="size-[18px]" />
-              <span>Collapse</span>
+              <span>{t("common.collapse")}</span>
             </>
           )}
         </button>
