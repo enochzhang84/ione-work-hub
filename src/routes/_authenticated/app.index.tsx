@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { createFileRoute as _unused } from "@tanstack/react-router";
 import { GlobalSearch } from "@/components/toolbox/global-search";
 import { ToolCard } from "@/components/toolbox/tool-card";
 import { EmptyState } from "@/components/toolbox/empty-state";
