@@ -3,6 +3,7 @@ import { EmptyState } from "@/components/toolbox/empty-state";
 import { PageHeader } from "@/components/toolbox/page-header";
 import { ToolIcon } from "@/components/toolbox/icon";
 import { Button } from "@/components/ui/button";
+import { useT } from "@/i18n";
 import { useRecents, useTools } from "@/hooks/use-workspace";
 
 export const Route = createFileRoute("/_authenticated/app/recent")({
@@ -17,20 +18,20 @@ export const Route = createFileRoute("/_authenticated/app/recent")({
   component: RecentPage,
 });
 
-function formatWhen(iso: string) {
-  const diff = Date.now() - new Date(iso).getTime();
-  const mins = Math.round(diff / 60000);
-  if (mins < 1) return "Just now";
-  if (mins < 60) return `${mins} min ago`;
-  const hours = Math.round(mins / 60);
-  if (hours < 24) return `${hours} h ago`;
-  return new Date(iso).toLocaleDateString();
-}
-
 function RecentPage() {
+  const t = useT();
   const { data: recents = [] } = useRecents();
   const { data: tools = [] } = useTools();
   const navigate = useNavigate();
+
+  const formatWhen = (iso: string) => {
+    const mins = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+    if (mins < 1) return t("recent.justNow");
+    if (mins < 60) return t("recent.minAgo", { n: mins });
+    const hours = Math.round(mins / 60);
+    if (hours < 24) return t("recent.hourAgo", { n: hours });
+    return new Date(iso).toLocaleDateString();
+  };
 
   const rows = recents
     .map((r) => ({ ...r, tool: tools.find((t) => t.slug === r.tool_slug) }))
@@ -38,7 +39,7 @@ function RecentPage() {
 
   return (
     <div>
-      <PageHeader title="Recent" description="Everything you opened, newest first." />
+      <PageHeader title={t("recent.title")} description={t("recent.desc")} />
       <div className="mt-7">
         {rows.length ? (
           <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-soft">
@@ -60,11 +61,11 @@ function RecentPage() {
         ) : (
           <EmptyState
             icon="History"
-            title="No history yet"
-            description="Tools you open will be listed here so you can pick up where you left off."
+            title={t("recent.empty.title")}
+            description={t("recent.empty.desc")}
             action={
               <Button variant="secondary" onClick={() => navigate({ to: "/app/tools" })}>
-                Browse tools
+                {t("favorites.browse")}
               </Button>
             }
           />

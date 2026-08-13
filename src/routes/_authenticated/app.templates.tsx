@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { EmptyState } from "@/components/toolbox/empty-state";
 import { PageHeader } from "@/components/toolbox/page-header";
 import { Button } from "@/components/ui/button";
+import { useT } from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 
@@ -32,6 +33,7 @@ type Template = {
 
 function TemplatesPage() {
   const [category, setCategory] = useState(CATEGORIES[0]!);
+  const t = useT();
 
   const { data: templates = [] } = useQuery({
     queryKey: ["templates"],
@@ -51,8 +53,8 @@ function TemplatesPage() {
   return (
     <div>
       <PageHeader
-        title="Templates"
-        description="Reusable prompts, emails and documents for your workspace."
+        title={t("templates.title")}
+        description={t("templates.desc")}
       />
 
       <div className="mt-6 flex flex-wrap gap-2">
@@ -89,10 +91,10 @@ function TemplatesPage() {
                   className="mt-4"
                   onClick={async () => {
                     await navigator.clipboard.writeText(template.content);
-                    toast.success("Template copied");
+                    toast.success(t("templates.copied"));
                   }}
                 >
-                  Copy
+                  {t("common.copy")}
                 </Button>
               </div>
             ))}
@@ -100,8 +102,8 @@ function TemplatesPage() {
         ) : (
           <EmptyState
             icon="FileText"
-            title="No templates in this category yet"
-            description="Templates published by your workspace admin will appear here."
+            title={t("templates.empty.title")}
+            description={t("templates.empty.desc")}
           />
         )}
       </div>
