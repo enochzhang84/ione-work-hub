@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "./use-auth";
+import { useLanguage } from "@/i18n";
 
 export type ToolRow = {
   id: string;
@@ -25,28 +26,51 @@ export type CategoryRow = {
   enabled: boolean;
 };
 
+type Localizable = {
+  name: string;
+  description: string | null;
+  name_en?: string | null;
+  name_zh?: string | null;
+  description_en?: string | null;
+  description_zh?: string | null;
+};
+
+/** Catalog rows carry their own translations; pick the right pair per locale. */
+function localize<T extends Localizable>(row: T, language: string): T {
+  const zh = language === "zh-CN";
+  return {
+    ...row,
+    name: (zh ? row.name_zh : row.name_en) || row.name,
+    description: (zh ? row.description_zh : row.description_en) ?? row.description,
+  };
+}
+
 export function useTools(includeDisabled = false) {
+  const { language } = useLanguage();
   return useQuery({
-    queryKey: ["tools", includeDisabled],
+    queryKey: ["tools", includeDisabled, language],
     queryFn: async (): Promise<ToolRow[]> => {
       let query = supabase.from("tools").select("*").order("sort_order");
       if (!includeDisabled) query = query.eq("enabled", true);
       const { data, error } = await query;
       if (error) throw error;
-      return (data ?? []) as ToolRow[];
+      return ((data ?? []) as (ToolRow & Localizable)[]).map((row) => localize(row, language));
     },
   });
 }
 
 export function useCategories(includeDisabled = false) {
+  const { language } = useLanguage();
   return useQuery({
-    queryKey: ["categories", includeDisabled],
+    queryKey: ["categories", includeDisabled, language],
     queryFn: async (): Promise<CategoryRow[]> => {
       let query = supabase.from("tool_categories").select("*").order("sort_order");
       if (!includeDisabled) query = query.eq("enabled", true);
       const { data, error } = await query;
       if (error) throw error;
-      return (data ?? []) as CategoryRow[];
+      return ((data ?? []) as (CategoryRow & Localizable)[]).map((row) =>
+        localize(row, language),
+      );
     },
   });
 }

@@ -3,6 +3,7 @@ import { Sparkles } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/ai")({
   head: () => ({
@@ -17,6 +18,7 @@ export const Route = createFileRoute("/_authenticated/app/ai")({
 });
 
 function AiPage() {
+  const t = useT();
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<{ role: "user" | "assistant"; text: string }[]>([]);
 
@@ -28,7 +30,7 @@ function AiPage() {
       { role: "user", text },
       {
         role: "assistant",
-        text: "The AI assistant is coming next. Soon it will be able to run your tools, read your workspace data and use your templates.",
+        text: t("ai.reply"),
       },
     ]);
     setInput("");
@@ -42,9 +44,9 @@ function AiPage() {
             <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
               <Sparkles className="size-5" strokeWidth={1.75} />
             </div>
-            <h1 className="mt-5 text-2xl font-semibold tracking-tight">AI Assistant</h1>
+            <h1 className="mt-5 text-2xl font-semibold tracking-tight">{t("ai.title")}</h1>
             <p className="mt-2 text-sm text-muted-foreground">
-              Ask anything about your tools, data or workspace.
+              {t("ai.desc")}
             </p>
           </div>
         ) : (
@@ -70,12 +72,12 @@ function AiPage() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           rows={2}
-          placeholder="Ask anything about your tools, data or workspace."
+          placeholder={t("ai.placeholder")}
           className="resize-none border-0 bg-transparent shadow-none focus-visible:ring-0"
         />
         <div className="flex justify-end">
           <Button size="sm" onClick={send} disabled={!input.trim()}>
-            Send
+            {t("ai.send")}
           </Button>
         </div>
       </div>

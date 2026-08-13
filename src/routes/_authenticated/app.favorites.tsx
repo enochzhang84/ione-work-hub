@@ -3,6 +3,7 @@ import { EmptyState } from "@/components/toolbox/empty-state";
 import { PageHeader } from "@/components/toolbox/page-header";
 import { ToolCard } from "@/components/toolbox/tool-card";
 import { Button } from "@/components/ui/button";
+import { useT } from "@/i18n";
 import { useFavorites, useToggleFavorite, useTools } from "@/hooks/use-workspace";
 
 export const Route = createFileRoute("/_authenticated/app/favorites")({
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/_authenticated/app/favorites")({
 });
 
 function FavoritesPage() {
+  const t = useT();
   const { data: tools = [] } = useTools();
   const { data: favorites = [] } = useFavorites();
   const toggle = useToggleFavorite();
@@ -26,7 +28,7 @@ function FavoritesPage() {
 
   return (
     <div>
-      <PageHeader title="Favorites" description="The tools you reach for most." />
+      <PageHeader title={t("favorites.title")} description={t("favorites.desc")} />
       <div className="mt-7">
         {list.length ? (
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
@@ -42,11 +44,11 @@ function FavoritesPage() {
         ) : (
           <EmptyState
             icon="Star"
-            title="No favorites yet"
-            description="Star the tools you use most and they'll appear here."
+            title={t("favorites.empty.title")}
+            description={t("favorites.empty.desc")}
             action={
               <Button variant="secondary" onClick={() => navigate({ to: "/app/tools" })}>
-                Browse tools
+                {t("favorites.browse")}
               </Button>
             }
           />

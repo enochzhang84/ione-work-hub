@@ -15,6 +15,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useT } from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/admin/templates")({
@@ -38,6 +39,7 @@ type Row = {
 };
 
 function AdminTemplates() {
+  const t = useT();
   const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({
@@ -74,7 +76,7 @@ function AdminTemplates() {
       setForm({ title: "", category: "AI Prompts", description: "", content: "" });
       queryClient.invalidateQueries({ queryKey: ["admin-templates"] });
       queryClient.invalidateQueries({ queryKey: ["templates"] });
-      toast.success("Template published");
+      toast.success(t("admin.templates.published"));
     },
     onError: (error: Error) => toast.error(error.message),
   });
@@ -94,9 +96,9 @@ function AdminTemplates() {
   return (
     <div className="max-w-3xl">
       <PageHeader
-        title="Templates"
-        description="Publish prompts and documents to the template center."
-        actions={<Button onClick={() => setOpen(true)}>New template</Button>}
+        title={t("admin.templates")}
+        description={t("admin.templates.desc")}
+        actions={<Button onClick={() => setOpen(true)}>{t("admin.templates.new")}</Button>}
       />
 
       <div className="mt-7">
@@ -112,45 +114,45 @@ function AdminTemplates() {
                   <p className="truncate text-xs text-muted-foreground">{template.category}</p>
                 </div>
                 <Button size="sm" variant="ghost" onClick={() => remove.mutate(template.id)}>
-                  Delete
+                  {t("common.delete")}
                 </Button>
               </div>
             ))}
           </div>
         ) : (
-          <EmptyState icon="FileText" title="No templates yet" />
+          <EmptyState icon="FileText" title={t("admin.templates.empty.title")} />
         )}
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>New template</DialogTitle>
+            <DialogTitle>{t("admin.templates.new")}</DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label className="text-xs text-muted-foreground">Title</Label>
+              <Label className="text-xs text-muted-foreground">{t("common.title")}</Label>
               <Input
                 value={form.title}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-xs text-muted-foreground">Category</Label>
+              <Label className="text-xs text-muted-foreground">{t("common.category")}</Label>
               <Input
                 value={form.category}
                 onChange={(e) => setForm({ ...form, category: e.target.value })}
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-xs text-muted-foreground">Description</Label>
+              <Label className="text-xs text-muted-foreground">{t("common.description")}</Label>
               <Input
                 value={form.description}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-xs text-muted-foreground">Content</Label>
+              <Label className="text-xs text-muted-foreground">{t("common.content")}</Label>
               <Textarea
                 rows={6}
                 value={form.content}
@@ -163,7 +165,7 @@ function AdminTemplates() {
               onClick={() => create.mutate()}
               disabled={!form.title.trim() || !form.content.trim() || create.isPending}
             >
-              Publish
+              {t("common.publish")}
             </Button>
           </DialogFooter>
         </DialogContent>

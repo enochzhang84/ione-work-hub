@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/toolbox/page-header";
 import { ToolIcon } from "@/components/toolbox/icon";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useT } from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/admin/categories")({
@@ -24,6 +25,7 @@ export const Route = createFileRoute("/_authenticated/admin/categories")({
 type Row = { id: string; name: string; slug: string; icon: string | null };
 
 function AdminCategories() {
+  const t = useT();
   const queryClient = useQueryClient();
   const [name, setName] = useState("");
 
@@ -51,7 +53,7 @@ function AdminCategories() {
       setName("");
       queryClient.invalidateQueries({ queryKey: ["admin-categories"] });
       queryClient.invalidateQueries({ queryKey: ["categories"] });
-      toast.success("Category added");
+      toast.success(t("admin.categories.added"));
     },
     onError: (error: Error) => toast.error(error.message),
   });
@@ -70,16 +72,16 @@ function AdminCategories() {
 
   return (
     <div className="max-w-3xl">
-      <PageHeader title="Categories" description="Organise how tools are grouped." />
+      <PageHeader title={t("admin.categories")} description={t("admin.categories.desc")} />
 
       <div className="mt-7 flex gap-2">
         <Input
           value={name}
-          placeholder="New category name"
+          placeholder={t("admin.categories.new")}
           onChange={(e) => setName(e.target.value)}
         />
         <Button onClick={() => create.mutate()} disabled={!name.trim() || create.isPending}>
-          Add
+          {t("common.add")}
         </Button>
       </div>
 
@@ -99,13 +101,13 @@ function AdminCategories() {
                   <p className="truncate text-xs text-muted-foreground">{category.slug}</p>
                 </div>
                 <Button size="sm" variant="ghost" onClick={() => remove.mutate(category.id)}>
-                  Delete
+                  {t("common.delete")}
                 </Button>
               </div>
             ))}
           </div>
         ) : (
-          <EmptyState icon="FolderTree" title="No categories yet" />
+          <EmptyState icon="FolderTree" title={t("admin.categories.empty.title")} />
         )}
       </div>
     </div>

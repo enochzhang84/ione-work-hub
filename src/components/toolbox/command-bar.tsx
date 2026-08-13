@@ -9,22 +9,24 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { useFavorites, useRecents, useTools } from "@/hooks/use-workspace";
+import { useT, type TranslationKey } from "@/i18n";
 import { ToolIcon } from "./icon";
 
-const PAGES: { label: string; to: string; icon: string }[] = [
-  { label: "Home", to: "/app", icon: "Home" },
-  { label: "All Tools", to: "/app/tools", icon: "LayoutGrid" },
-  { label: "Favorites", to: "/app/favorites", icon: "Star" },
-  { label: "My Data", to: "/app/data", icon: "Database" },
-  { label: "Templates", to: "/app/templates", icon: "FileText" },
-  { label: "AI Assistant", to: "/app/ai", icon: "Sparkles" },
-  { label: "Recent", to: "/app/recent", icon: "History" },
-  { label: "Settings", to: "/app/settings", icon: "Settings" },
+const PAGES: { labelKey: TranslationKey; to: string; icon: string }[] = [
+  { labelKey: "nav.home", to: "/app", icon: "Home" },
+  { labelKey: "nav.tools", to: "/app/tools", icon: "LayoutGrid" },
+  { labelKey: "nav.favorites", to: "/app/favorites", icon: "Star" },
+  { labelKey: "nav.data", to: "/app/data", icon: "Database" },
+  { labelKey: "nav.templates", to: "/app/templates", icon: "FileText" },
+  { labelKey: "nav.ai", to: "/app/ai", icon: "Sparkles" },
+  { labelKey: "nav.recent", to: "/app/recent", icon: "History" },
+  { labelKey: "nav.settings", to: "/app/settings", icon: "Settings" },
 ];
 
 export function CommandBar() {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
+  const t = useT();
   const { data: tools = [] } = useTools();
   const { data: favorites = [] } = useFavorites();
   const { data: recents = [] } = useRecents();
@@ -48,11 +50,11 @@ export function CommandBar() {
 
   return (
     <CommandDialog open={open} onOpenChange={setOpen}>
-      <CommandInput placeholder="Search tools, pages, favorites, recents..." />
+      <CommandInput placeholder={t("cmd.placeholder")} />
       <CommandList>
-        <CommandEmpty>No results found.</CommandEmpty>
+        <CommandEmpty>{t("cmd.empty")}</CommandEmpty>
         {recents.length > 0 ? (
-          <CommandGroup heading="Recent">
+          <CommandGroup heading={t("cmd.recent")}>
             {recents.slice(0, 4).map((r) => {
               const tool = bySlug(r.tool_slug);
               if (!tool) return null;
@@ -74,7 +76,7 @@ export function CommandBar() {
           </CommandGroup>
         ) : null}
         {favorites.length > 0 ? (
-          <CommandGroup heading="Favorites">
+          <CommandGroup heading={t("cmd.favorites")}>
             {favorites.map((slug) => {
               const tool = bySlug(slug);
               if (!tool) return null;
@@ -95,7 +97,7 @@ export function CommandBar() {
             })}
           </CommandGroup>
         ) : null}
-        <CommandGroup heading="Tools">
+        <CommandGroup heading={t("cmd.tools")}>
           {tools.map((tool) => (
             <CommandItem
               key={tool.id}
@@ -109,15 +111,15 @@ export function CommandBar() {
             </CommandItem>
           ))}
         </CommandGroup>
-        <CommandGroup heading="Pages">
+        <CommandGroup heading={t("cmd.pages")}>
           {PAGES.map((page) => (
             <CommandItem
               key={page.to}
-              value={`page ${page.label}`}
+              value={`page ${t(page.labelKey)}`}
               onSelect={() => go(() => navigate({ to: page.to }))}
             >
               <ToolIcon name={page.icon} className="size-4" />
-              {page.label}
+              {t(page.labelKey)}
             </CommandItem>
           ))}
         </CommandGroup>

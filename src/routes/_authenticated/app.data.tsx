@@ -17,16 +17,17 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useSession } from "@/hooks/use-auth";
+import { useT, type TranslationKey } from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 
 const KINDS = [
-  { kind: "projects", label: "Projects", icon: "FolderKanban" },
-  { kind: "devices", label: "Devices", icon: "Laptop" },
-  { kind: "servers", label: "Servers", icon: "Server" },
-  { kind: "domains", label: "Domains", icon: "Globe" },
-  { kind: "contacts", label: "Contacts", icon: "Users" },
-  { kind: "notes", label: "Notes", icon: "NotebookPen" },
+  { kind: "projects", icon: "FolderKanban" },
+  { kind: "devices", icon: "Laptop" },
+  { kind: "servers", icon: "Server" },
+  { kind: "domains", icon: "Globe" },
+  { kind: "contacts", icon: "Users" },
+  { kind: "notes", icon: "NotebookPen" },
 ] as const;
 
 export const Route = createFileRoute("/_authenticated/app/data")({
@@ -54,6 +55,7 @@ type Item = {
 
 function MyDataPage() {
   const { kind = "projects" } = Route.useSearch();
+  const t = useT();
   const { data: session } = useSession();
   const queryClient = useQueryClient();
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -76,7 +78,7 @@ function MyDataPage() {
   const create = useMutation({
     mutationFn: async () => {
       const userId = session?.user?.id;
-      if (!userId) throw new Error("Not signed in");
+      if (!userId) throw new Error(t("data.notSignedIn"));
       const { error } = await supabase.from("user_data").insert({
         user_id: userId,
         kind,
@@ -90,7 +92,7 @@ function MyDataPage() {
       setOpen(false);
       setForm({ title: "", subtitle: "", notes: "" });
       queryClient.invalidateQueries({ queryKey: ["user-data", kind] });
-      toast.success("Item saved");
+      toast.success(t("data.saved"));
     },
     onError: (error: Error) => toast.error(error.message),
   });
@@ -107,14 +109,18 @@ function MyDataPage() {
   });
 
   const active = items.find((i) => i.id === selectedId) ?? items[0] ?? null;
-  const label = KINDS.find((k) => k.kind === kind)?.label ?? "My Data";
+  const isKnown = KINDS.some((k) => k.kind === kind);
+  const label = isKnown ? t(`data.kind.${kind}` as TranslationKey) : t("data.title");
+  const singular = isKnown ? t(`data.one.${kind}` as TranslationKey) : t("data.title");
 
   return (
     <div>
       <PageHeader
-        title="My Data"
-        description="Your projects, devices, servers, domains, contacts and notes."
-        actions={<Button onClick={() => setOpen(true)}>New {label.replace(/s$/, "")}</Button>}
+        title={t("data.title")}
+        description={t("data.desc")}
+        actions={
+          <Button onClick={() => setOpen(true)}>{t("data.new", { label: singular })}</Button>
+        }
       />
 
       <div className="mt-6 flex flex-wrap gap-2">
@@ -129,7 +135,7 @@ function MyDataPage() {
             )}
           >
             <ToolIcon name={k.icon} className="size-3.5" />
-            {k.label}
+            {t(`data.kind.${k.kind}` as TranslationKey)}
           </Link>
         ))}
       </div>
@@ -150,7 +156,7 @@ function MyDataPage() {
                 >
                   <p className="truncate text-sm font-semibold">{item.title}</p>
                   <p className="truncate text-xs text-muted-foreground">
-                    {item.subtitle || "No subtitle"}
+                    {item.subtitle || t("data.noSubtitle")}
                   </p>
                 </button>
               ))}
@@ -161,18 +167,18 @@ function MyDataPage() {
                   <h2 className="text-xl font-semibold tracking-tight">{active.title}</h2>
                   <p className="mt-1 text-sm text-muted-foreground">{active.subtitle}</p>
                   <p className="mt-6 whitespace-pre-wrap text-sm leading-relaxed">
-                    {active.notes || "No notes yet."}
+                    {active.notes || t("data.noNotes")}
                   </p>
                   <div className="mt-8 flex items-center justify-between">
                     <span className="text-xs text-muted-foreground">
-                      Updated {new Date(active.updated_at).toLocaleString()}
+                      {t("data.updated", { when: new Date(active.updated_at).toLocaleString() })}
                     </span>
                     <Button
                       size="sm"
                       variant="ghost"
                       onClick={() => remove.mutate(active.id)}
                     >
-                      Delete
+                      {t("common.delete")}
                     </Button>
                   </div>
                 </div>
@@ -182,9 +188,11 @@ function MyDataPage() {
         ) : (
           <EmptyState
             icon="Database"
-            title="Your workspace is empty"
-            description={`Nothing saved under ${label} yet.`}
-            action={<Button onClick={() => setOpen(true)}>Create your first item</Button>}
+            title={t("data.empty.title")}
+            description={t("data.empty.desc", { label })}
+            action={
+              <Button onClick={() => setOpen(true)}>{t("data.empty.action")}</Button>
+            }
           />
         )}
       </div>
@@ -192,25 +200,25 @@ function MyDataPage() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>New {label.replace(/s$/, "")}</DialogTitle>
+            <DialogTitle>{t("data.new", { label: singular })}</DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label className="text-xs text-muted-foreground">Title</Label>
+              <Label className="text-xs text-muted-foreground">{t("common.title")}</Label>
               <Input
                 value={form.title}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-xs text-muted-foreground">Subtitle</Label>
+              <Label className="text-xs text-muted-foreground">{t("common.subtitle")}</Label>
               <Input
                 value={form.subtitle}
                 onChange={(e) => setForm({ ...form, subtitle: e.target.value })}
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-xs text-muted-foreground">Notes</Label>
+              <Label className="text-xs text-muted-foreground">{t("common.notes")}</Label>
               <Textarea
                 rows={5}
                 value={form.notes}
@@ -223,7 +231,7 @@ function MyDataPage() {
               onClick={() => create.mutate()}
               disabled={!form.title.trim() || create.isPending}
             >
-              Save
+              {t("common.save")}
             </Button>
           </DialogFooter>
         </DialogContent>

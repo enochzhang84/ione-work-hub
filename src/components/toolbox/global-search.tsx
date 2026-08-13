@@ -3,11 +3,13 @@ import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { ToolIcon } from "./icon";
 import { useTools } from "@/hooks/use-workspace";
+import { useT } from "@/i18n";
 
 export function GlobalSearch() {
   const [query, setQuery] = useState("");
   const { data: tools = [] } = useTools();
   const navigate = useNavigate();
+  const t = useT();
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -28,7 +30,7 @@ export function GlobalSearch() {
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search tools, data, projects, or ask AI..."
+          placeholder={t("search.placeholder")}
           className="w-full bg-transparent text-base outline-none placeholder:text-muted-foreground"
         />
         <kbd className="hidden shrink-0 rounded-md border border-border px-2 py-1 text-[11px] text-muted-foreground sm:block">

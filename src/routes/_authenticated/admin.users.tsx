@@ -10,7 +10,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ROLE_LABELS, useIsSuperAdmin, useSession, type AppRole } from "@/hooks/use-auth";
+import { useIsSuperAdmin, useSession, type AppRole } from "@/hooks/use-auth";
+import { useT, type TranslationKey } from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/admin/users")({
@@ -35,6 +36,7 @@ type Row = {
 };
 
 function AdminUsers() {
+  const t = useT();
   const queryClient = useQueryClient();
   const { data: isSuperAdmin } = useIsSuperAdmin();
   const { data: session } = useSession();
@@ -64,7 +66,7 @@ function AdminUsers() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin-users"] });
       queryClient.invalidateQueries({ queryKey: ["roles"] });
-      toast.success("Role updated");
+      toast.success(t("admin.users.roleUpdated"));
     },
     onError: (error: Error) => toast.error(error.message),
   });
@@ -72,12 +74,8 @@ function AdminUsers() {
   return (
     <div>
       <PageHeader
-        title="Users"
-        description={
-          isSuperAdmin
-            ? "Everyone with an ioneApps Toolbox account. Only a super admin can change roles."
-            : "Everyone with an ioneApps Toolbox account. Role management requires super admin."
-        }
+        title={t("admin.users")}
+        description={isSuperAdmin ? t("admin.users.descSuper") : t("admin.users.desc")}
       />
       <div className="mt-7">
         {users.length ? (
@@ -92,7 +90,7 @@ function AdminUsers() {
               >
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold">
-                    {user.display_name ?? "Unnamed"}
+                    {user.display_name ?? t("admin.users.unnamed")}
                   </p>
                   <p className="truncate text-xs text-muted-foreground">{user.email}</p>
                 </div>
@@ -110,14 +108,14 @@ function AdminUsers() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="user">User</SelectItem>
-                      <SelectItem value="admin">Admin</SelectItem>
-                      <SelectItem value="super_admin">Super Admin</SelectItem>
+                      <SelectItem value="user">{t("role.user")}</SelectItem>
+                      <SelectItem value="admin">{t("role.admin")}</SelectItem>
+                      <SelectItem value="super_admin">{t("role.super_admin")}</SelectItem>
                     </SelectContent>
                   </Select>
                 ) : (
                   <span className="rounded-full border border-border px-2.5 py-1 text-[11px] font-medium">
-                    {ROLE_LABELS[user.role] ?? user.role}
+                    {t(`role.${user.role}` as TranslationKey)}
                   </span>
                 )}
                 <span className="text-xs text-muted-foreground">
@@ -128,7 +126,11 @@ function AdminUsers() {
             })}
           </div>
         ) : (
-          <EmptyState icon="Users" title="No users visible" description="No accounts to show yet." />
+          <EmptyState
+            icon="Users"
+            title={t("admin.users.empty.title")}
+            description={t("admin.users.empty.desc")}
+          />
         )}
       </div>
     </div>

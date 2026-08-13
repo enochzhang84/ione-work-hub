@@ -13,6 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "sonner";
+import { useT, type TranslationKey } from "@/i18n";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -32,9 +33,9 @@ function ResultRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-async function copy(text: string) {
+async function copy(text: string, message = "Copied to clipboard") {
   await navigator.clipboard.writeText(text);
-  toast.success("Copied to clipboard");
+  toast.success(message);
 }
 
 /* ---------------- Unit Converter ---------------- */
@@ -46,6 +47,7 @@ const UNITS: Record<string, Record<string, number>> = {
 };
 
 function UnitConverter() {
+  const t = useT();
   const [category, setCategory] = useState("Length");
   const [from, setFrom] = useState("Meter");
   const [to, setTo] = useState("Foot");
@@ -77,7 +79,7 @@ function UnitConverter() {
 
   return (
     <div className="space-y-6">
-      <Field label="Category">
+      <Field label={t("tool.category")}>
         <Select value={category} onValueChange={changeCategory}>
           <SelectTrigger className="w-full sm:w-64">
             <SelectValue />
@@ -85,17 +87,17 @@ function UnitConverter() {
           <SelectContent>
             {[...Object.keys(UNITS), "Temperature"].map((c) => (
               <SelectItem key={c} value={c}>
-                {c}
+                {t(`tool.unit.${c}` as TranslationKey)}
               </SelectItem>
             ))}
           </SelectContent>
         </Select>
       </Field>
       <div className="grid gap-4 sm:grid-cols-3">
-        <Field label="Value">
+        <Field label={t("tool.value")}>
           <Input value={value} onChange={(e) => setValue(e.target.value)} inputMode="decimal" />
         </Field>
-        <Field label="From">
+        <Field label={t("tool.from")}>
           <Select value={from} onValueChange={setFrom}>
             <SelectTrigger className="w-full">
               <SelectValue />
@@ -109,7 +111,7 @@ function UnitConverter() {
             </SelectContent>
           </Select>
         </Field>
-        <Field label="To">
+        <Field label={t("tool.to")}>
           <Select value={to} onValueChange={setTo}>
             <SelectTrigger className="w-full">
               <SelectValue />
@@ -124,13 +126,14 @@ function UnitConverter() {
           </Select>
         </Field>
       </div>
-      <ResultRow label="Result" value={`${result} ${to}`} />
+      <ResultRow label={t("tool.result")} value={`${result} ${to}`} />
     </div>
   );
 }
 
 /* ---------------- Percentage Calculator ---------------- */
 function PercentageCalculator() {
+  const t = useT();
   const [a, setA] = useState("25");
   const [b, setB] = useState("200");
   const na = Number(a);
@@ -141,23 +144,32 @@ function PercentageCalculator() {
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Value A">
+        <Field label={t("tool.pct.valueA")}>
           <Input value={a} onChange={(e) => setA(e.target.value)} inputMode="decimal" />
         </Field>
-        <Field label="Value B">
+        <Field label={t("tool.pct.valueB")}>
           <Input value={b} onChange={(e) => setB(e.target.value)} inputMode="decimal" />
         </Field>
       </div>
       <div className="space-y-2">
-        <ResultRow label={`${a}% of ${b}`} value={valid ? fmt((na / 100) * nb) : "—"} />
-        <ResultRow label="A is what % of B" value={valid ? `${fmt((na / nb) * 100)}%` : "—"} />
         <ResultRow
-          label="Growth rate A → B"
+          label={t("tool.pct.aOfB", { a, b })}
+          value={valid ? fmt((na / 100) * nb) : "—"}
+        />
+        <ResultRow
+          label={t("tool.pct.aPctOfB")}
+          value={valid ? `${fmt((na / nb) * 100)}%` : "—"}
+        />
+        <ResultRow
+          label={t("tool.pct.growth")}
           value={valid ? `${fmt(((nb - na) / na) * 100)}%` : "—"}
         />
-        <ResultRow label={`B discounted by ${a}%`} value={valid ? fmt(nb * (1 - na / 100)) : "—"} />
         <ResultRow
-          label="Margin (B price, A cost)"
+          label={t("tool.pct.discount", { a })}
+          value={valid ? fmt(nb * (1 - na / 100)) : "—"}
+        />
+        <ResultRow
+          label={t("tool.pct.margin")}
           value={valid ? `${fmt(((nb - na) / nb) * 100)}%` : "—"}
         />
       </div>
@@ -167,6 +179,7 @@ function PercentageCalculator() {
 
 /* ---------------- QR Code Generator ---------------- */
 function QrCodeGenerator() {
+  const t = useT();
   const [type, setType] = useState("URL");
   const [value, setValue] = useState("https://ioneapps.com");
   const [dataUrl, setDataUrl] = useState("");
@@ -197,7 +210,7 @@ function QrCodeGenerator() {
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_auto]">
       <div className="space-y-5">
-        <Field label="Type">
+        <Field label={t("tool.qr.type")}>
           <Select value={type} onValueChange={setType}>
             <SelectTrigger className="w-full sm:w-56">
               <SelectValue />
@@ -211,22 +224,26 @@ function QrCodeGenerator() {
             </SelectContent>
           </Select>
         </Field>
-        <Field label="Content">
+        <Field label={t("tool.qr.content")}>
           <Textarea value={value} onChange={(e) => setValue(e.target.value)} rows={4} />
         </Field>
         {dataUrl ? (
           <Button asChild>
             <a href={dataUrl} download="qr-code.png">
-              Download PNG
+              {t("tool.qr.download")}
             </a>
           </Button>
         ) : null}
       </div>
       <div className="flex items-center justify-center rounded-2xl border border-border bg-surface p-6">
         {dataUrl ? (
-          <img src={dataUrl} alt="Generated QR code" className="size-56 rounded-xl bg-white p-2" />
+          <img
+            src={dataUrl}
+            alt={t("tool.qr.alt")}
+            className="size-56 rounded-xl bg-white p-2"
+          />
         ) : (
-          <p className="text-sm text-muted-foreground">Enter content to generate</p>
+          <p className="text-sm text-muted-foreground">{t("tool.qr.placeholder")}</p>
         )}
       </div>
     </div>
@@ -235,6 +252,7 @@ function QrCodeGenerator() {
 
 /* ---------------- Password Generator ---------------- */
 function PasswordGenerator() {
+  const t = useT();
   const [length, setLength] = useState(16);
   const [opts, setOpts] = useState({ upper: true, lower: true, digits: true, symbols: true });
   const [password, setPassword] = useState("");
@@ -261,14 +279,19 @@ function PasswordGenerator() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3 rounded-xl bg-surface px-4 py-4">
         <span className="flex-1 break-all font-mono text-sm">{password || "—"}</span>
-        <Button variant="secondary" size="sm" onClick={() => copy(password)} disabled={!password}>
-          Copy
+        <Button
+          variant="secondary"
+          size="sm"
+          onClick={() => copy(password, t("common.copied"))}
+          disabled={!password}
+        >
+          {t("common.copy")}
         </Button>
         <Button size="sm" onClick={generate}>
-          Generate
+          {t("tool.pw.generate")}
         </Button>
       </div>
-      <Field label={`Length: ${length}`}>
+      <Field label={t("tool.pw.length", { n: length })}>
         <input
           type="range"
           min={8}
@@ -281,17 +304,17 @@ function PasswordGenerator() {
       <div className="grid gap-3 sm:grid-cols-2">
         {(
           [
-            ["upper", "Uppercase letters"],
-            ["lower", "Lowercase letters"],
-            ["digits", "Numbers"],
-            ["symbols", "Special characters"],
+            ["upper", "tool.pw.upper"],
+            ["lower", "tool.pw.lower"],
+            ["digits", "tool.pw.digits"],
+            ["symbols", "tool.pw.symbols"],
           ] as const
-        ).map(([key, label]) => (
+        ).map(([key, labelKey]) => (
           <div
             key={key}
             className="flex items-center justify-between rounded-xl border border-border px-4 py-3"
           >
-            <span className="text-sm">{label}</span>
+            <span className="text-sm">{t(labelKey)}</span>
             <Switch
               checked={opts[key]}
               onCheckedChange={(v) => setOpts((o) => ({ ...o, [key]: v }))}
@@ -305,6 +328,7 @@ function PasswordGenerator() {
 
 /* ---------------- JSON Formatter ---------------- */
 function JsonFormatter() {
+  const t = useT();
   const [text, setText] = useState('{"hello":"world","items":[1,2,3]}');
   const [status, setStatus] = useState<string | null>(null);
 
@@ -313,9 +337,9 @@ function JsonFormatter() {
       const parsed = JSON.parse(text);
       if (mode === "format") setText(JSON.stringify(parsed, null, 2));
       if (mode === "minify") setText(JSON.stringify(parsed));
-      setStatus("Valid JSON");
+      setStatus(t("tool.json.valid"));
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Invalid JSON");
+      setStatus(error instanceof Error ? error.message : t("tool.json.invalid"));
     }
   };
 
@@ -329,16 +353,16 @@ function JsonFormatter() {
       />
       <div className="flex flex-wrap gap-2">
         <Button size="sm" onClick={() => run("format")}>
-          Format
+          {t("tool.json.format")}
         </Button>
         <Button size="sm" variant="secondary" onClick={() => run("minify")}>
-          Minify
+          {t("tool.json.minify")}
         </Button>
         <Button size="sm" variant="secondary" onClick={() => run("validate")}>
-          Validate
+          {t("tool.json.validate")}
         </Button>
-        <Button size="sm" variant="ghost" onClick={() => copy(text)}>
-          Copy
+        <Button size="sm" variant="ghost" onClick={() => copy(text, t("common.copied"))}>
+          {t("common.copy")}
         </Button>
       </div>
       {status ? <p className="text-sm text-muted-foreground">{status}</p> : null}
@@ -348,6 +372,7 @@ function JsonFormatter() {
 
 /* ---------------- Base64 ---------------- */
 function Base64Tool() {
+  const t = useT();
   const [text, setText] = useState("");
   const [output, setOutput] = useState("");
 
@@ -355,27 +380,32 @@ function Base64Tool() {
     try {
       setOutput(mode === "encode" ? btoa(unescape(encodeURIComponent(text))) : decodeURIComponent(escape(atob(text))));
     } catch {
-      setOutput("Invalid input for this operation");
+      setOutput(t("tool.b64.invalid"));
     }
   };
 
   return (
     <div className="space-y-4">
-      <Field label="Input">
+      <Field label={t("tool.b64.input")}>
         <Textarea value={text} onChange={(e) => setText(e.target.value)} rows={6} className="font-mono text-sm" />
       </Field>
       <div className="flex gap-2">
         <Button size="sm" onClick={() => run("encode")}>
-          Encode
+          {t("tool.b64.encode")}
         </Button>
         <Button size="sm" variant="secondary" onClick={() => run("decode")}>
-          Decode
+          {t("tool.b64.decode")}
         </Button>
-        <Button size="sm" variant="ghost" onClick={() => copy(output)} disabled={!output}>
-          Copy
+        <Button
+          size="sm"
+          variant="ghost"
+          onClick={() => copy(output, t("common.copied"))}
+          disabled={!output}
+        >
+          {t("common.copy")}
         </Button>
       </div>
-      <Field label="Output">
+      <Field label={t("tool.b64.output")}>
         <Textarea value={output} readOnly rows={6} className="font-mono text-sm" />
       </Field>
     </div>
@@ -384,6 +414,7 @@ function Base64Tool() {
 
 /* ---------------- Text Tools ---------------- */
 function TextTools() {
+  const t = useT();
   const [text, setText] = useState("");
   const words = text.trim() ? text.trim().split(/\s+/).length : 0;
 
@@ -391,26 +422,34 @@ function TextTools() {
     <div className="space-y-5">
       <Textarea value={text} onChange={(e) => setText(e.target.value)} rows={10} />
       <div className="grid gap-2 sm:grid-cols-3">
-        <ResultRow label="Words" value={String(words)} />
-        <ResultRow label="Characters" value={String(text.length)} />
-        <ResultRow label="Lines" value={String(text ? text.split("\n").length : 0)} />
+        <ResultRow label={t("tool.text.words")} value={String(words)} />
+        <ResultRow label={t("tool.text.chars")} value={String(text.length)} />
+        <ResultRow
+          label={t("tool.text.lines")}
+          value={String(text ? text.split("\n").length : 0)}
+        />
       </div>
       <div className="flex flex-wrap gap-2">
         <Button size="sm" variant="secondary" onClick={() => setText(text.toUpperCase())}>
-          Uppercase
+          {t("tool.text.upper")}
         </Button>
         <Button size="sm" variant="secondary" onClick={() => setText(text.toLowerCase())}>
-          Lowercase
+          {t("tool.text.lower")}
         </Button>
         <Button
           size="sm"
           variant="secondary"
           onClick={() => setText(text.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim())}
         >
-          Remove extra spaces
+          {t("tool.text.trim")}
         </Button>
-        <Button size="sm" variant="ghost" onClick={() => copy(text)} disabled={!text}>
-          Copy
+        <Button
+          size="sm"
+          variant="ghost"
+          onClick={() => copy(text, t("common.copied"))}
+          disabled={!text}
+        >
+          {t("common.copy")}
         </Button>
       </div>
     </div>
@@ -419,6 +458,7 @@ function TextTools() {
 
 /* ---------------- Timestamp Converter ---------------- */
 function TimestampConverter() {
+  const t = useT();
   const [unix, setUnix] = useState(String(Math.floor(Date.now() / 1000)));
   const [iso, setIso] = useState(new Date().toISOString().slice(0, 19));
 
@@ -438,16 +478,16 @@ function TimestampConverter() {
   return (
     <div className="grid gap-6 sm:grid-cols-2">
       <div className="space-y-3">
-        <Field label="Unix timestamp">
+        <Field label={t("tool.ts.unix")}>
           <Input value={unix} onChange={(e) => setUnix(e.target.value)} inputMode="numeric" />
         </Field>
-        <ResultRow label="Date / time" value={fromUnix} />
+        <ResultRow label={t("tool.ts.datetime")} value={fromUnix} />
       </div>
       <div className="space-y-3">
-        <Field label="Date / time (YYYY-MM-DDTHH:mm:ss)">
+        <Field label={t("tool.ts.isoLabel")}>
           <Input value={iso} onChange={(e) => setIso(e.target.value)} />
         </Field>
-        <ResultRow label="Unix timestamp" value={toUnix} />
+        <ResultRow label={t("tool.ts.unix")} value={toUnix} />
       </div>
     </div>
   );
@@ -463,6 +503,7 @@ function ipToInt(ip: string) {
 const intToIp = (n: number) => [24, 16, 8, 0].map((s) => (n >>> s) & 255).join(".");
 
 function IpCalculator() {
+  const t = useT();
   const [input, setInput] = useState("192.168.1.10/24");
 
   const result = useMemo(() => {
@@ -488,22 +529,22 @@ function IpCalculator() {
 
   return (
     <div className="space-y-5">
-      <Field label="IP address with CIDR">
+      <Field label={t("tool.ip.input")}>
         <Input value={input} onChange={(e) => setInput(e.target.value)} className="font-mono" />
       </Field>
       {result ? (
         <div className="grid gap-2 sm:grid-cols-2">
-          <ResultRow label="IP address" value={result.ip} />
-          <ResultRow label="CIDR" value={result.cidr} />
-          <ResultRow label="Subnet mask" value={result.mask} />
-          <ResultRow label="Network address" value={result.network} />
-          <ResultRow label="Broadcast address" value={result.broadcast} />
-          <ResultRow label="Usable hosts" value={result.hosts} />
-          <ResultRow label="First host" value={result.first} />
-          <ResultRow label="Last host" value={result.last} />
+          <ResultRow label={t("tool.ip.address")} value={result.ip} />
+          <ResultRow label={t("tool.ip.cidr")} value={result.cidr} />
+          <ResultRow label={t("tool.ip.mask")} value={result.mask} />
+          <ResultRow label={t("tool.ip.network")} value={result.network} />
+          <ResultRow label={t("tool.ip.broadcast")} value={result.broadcast} />
+          <ResultRow label={t("tool.ip.hosts")} value={result.hosts} />
+          <ResultRow label={t("tool.ip.first")} value={result.first} />
+          <ResultRow label={t("tool.ip.last")} value={result.last} />
         </div>
       ) : (
-        <p className="text-sm text-muted-foreground">Enter a valid address, e.g. 10.0.0.1/22</p>
+        <p className="text-sm text-muted-foreground">{t("tool.ip.hint")}</p>
       )}
     </div>
   );
@@ -511,6 +552,7 @@ function IpCalculator() {
 
 /* ---------------- Profit Calculator ---------------- */
 function ProfitCalculator() {
+  const t = useT();
   const [cost, setCost] = useState("100");
   const [price, setPrice] = useState("150");
   const c = Number(cost);
@@ -521,17 +563,23 @@ function ProfitCalculator() {
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Cost">
+        <Field label={t("tool.profit.cost")}>
           <Input value={cost} onChange={(e) => setCost(e.target.value)} inputMode="decimal" />
         </Field>
-        <Field label="Selling price">
+        <Field label={t("tool.profit.price")}>
           <Input value={price} onChange={(e) => setPrice(e.target.value)} inputMode="decimal" />
         </Field>
       </div>
       <div className="grid gap-2 sm:grid-cols-3">
-        <ResultRow label="Profit" value={valid ? fmt(p - c) : "—"} />
-        <ResultRow label="Margin %" value={valid ? `${fmt(((p - c) / p) * 100)}%` : "—"} />
-        <ResultRow label="Markup %" value={valid ? `${fmt(((p - c) / c) * 100)}%` : "—"} />
+        <ResultRow label={t("tool.profit.profit")} value={valid ? fmt(p - c) : "—"} />
+        <ResultRow
+          label={t("tool.profit.margin")}
+          value={valid ? `${fmt(((p - c) / p) * 100)}%` : "—"}
+        />
+        <ResultRow
+          label={t("tool.profit.markup")}
+          value={valid ? `${fmt(((p - c) / c) * 100)}%` : "—"}
+        />
       </div>
     </div>
   );

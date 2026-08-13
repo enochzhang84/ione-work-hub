@@ -4,6 +4,8 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { LanguageSwitch } from "@/components/toolbox/language-switch";
+import { useT } from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 
@@ -23,6 +25,7 @@ export const Route = createFileRoute("/login")({
 });
 
 function LoginPage() {
+  const t = useT();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -45,7 +48,7 @@ function LoginPage() {
       redirect_uri: window.location.origin,
     });
     if (result.error) {
-      toast.error("Google sign-in failed. Please try again.");
+      toast.error(t("auth.googleFailed"));
       return;
     }
     if (result.redirected) return;
@@ -54,23 +57,26 @@ function LoginPage() {
 
   const forgot = async () => {
     if (!email) {
-      toast.error("Enter your email first");
+      toast.error(t("auth.enterEmailFirst"));
       return;
     }
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}/login`,
     });
     if (error) toast.error(error.message);
-    else toast.success("Password reset email sent");
+    else toast.success(t("auth.resetSent"));
   };
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-background px-5 py-16">
+      <div className="fixed right-5 top-5">
+        <LanguageSwitch />
+      </div>
       <div className="w-full max-w-[400px]">
         <div className="text-center">
-          <h1 className="text-3xl font-semibold tracking-tight">ioneApps Toolbox</h1>
+          <h1 className="text-3xl font-semibold tracking-tight">{t("brand.name")}</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Your tools. Your data. One workspace.
+            {t("brand.tagline")}
           </p>
         </div>
 
@@ -80,7 +86,7 @@ function LoginPage() {
         >
           <div className="space-y-2">
             <Label htmlFor="email" className="text-xs text-muted-foreground">
-              Email
+              {t("auth.email")}
             </Label>
             <Input
               id="email"
@@ -93,7 +99,7 @@ function LoginPage() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="password" className="text-xs text-muted-foreground">
-              Password
+              {t("auth.password")}
             </Label>
             <Input
               id="password"
@@ -105,17 +111,17 @@ function LoginPage() {
             />
           </div>
           <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? "Signing in..." : "Sign In"}
+            {loading ? t("auth.signingIn") : t("auth.signIn")}
           </Button>
           <Button type="button" variant="secondary" className="w-full" onClick={google}>
-            Continue with Google
+            {t("auth.google")}
           </Button>
           <div className="flex items-center justify-between pt-1 text-xs">
             <button type="button" onClick={forgot} className="text-muted-foreground hover:text-foreground">
-              Forgot Password
+              {t("auth.forgot")}
             </button>
             <Link to="/register" className="font-medium text-primary hover:underline">
-              Create Account
+              {t("auth.createAccount")}
             </Link>
           </div>
         </form>

@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Star } from "lucide-react";
 import { ToolIcon } from "./icon";
 import type { ToolRow } from "@/hooks/use-workspace";
+import { useT } from "@/i18n";
 import { cn } from "@/lib/utils";
 
 export function ToolCard({
@@ -13,6 +14,7 @@ export function ToolCard({
   isFavorite?: boolean;
   onToggleFavorite?: (slug: string, isFavorite: boolean) => void;
 }) {
+  const t = useT();
   return (
     <div className="group relative rounded-2xl border border-border bg-card p-5 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift">
       <Link
@@ -29,7 +31,7 @@ export function ToolCard({
               <h3 className="truncate text-sm font-semibold">{tool.name}</h3>
               {tool.is_pro ? (
                 <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary">
-                  Pro
+                  {t("common.pro")}
                 </span>
               ) : null}
             </div>
@@ -42,7 +44,7 @@ export function ToolCard({
       {onToggleFavorite ? (
         <button
           type="button"
-          aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+          aria-label={isFavorite ? t("tools.removeFavorite") : t("tools.addFavorite")}
           onClick={() => onToggleFavorite(tool.slug, !!isFavorite)}
           className="absolute right-3 top-3 rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-accent"
         >

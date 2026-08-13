@@ -2,43 +2,53 @@ import { createFileRoute } from "@tanstack/react-router";
 import { EmptyState } from "@/components/toolbox/empty-state";
 import { PageHeader } from "@/components/toolbox/page-header";
 import { useIsSuperAdmin } from "@/hooks/use-auth";
+import { useT, type TranslationKey } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/admin/$section")({
   component: AdminSection,
 });
 
-const TITLES: Record<string, { title: string; description: string; superOnly?: boolean }> = {
-  ai: { title: "AI", description: "Model routing and assistant configuration." },
-  plans: { title: "Plans", description: "Free, Pro and Business plan definitions.", superOnly: true },
+const TITLES: Record<
+  string,
+  { titleKey: TranslationKey; descKey: TranslationKey; superOnly?: boolean }
+> = {
+  ai: { titleKey: "admin.ai", descKey: "admin.section.ai.desc" },
+  plans: { titleKey: "admin.plans", descKey: "admin.section.plans.desc", superOnly: true },
   subscriptions: {
-    title: "Subscriptions",
-    description: "Customer subscription records.",
+    titleKey: "admin.subscriptions",
+    descKey: "admin.section.subscriptions.desc",
     superOnly: true,
   },
-  usage: { title: "Usage", description: "Per-user and per-tool usage reporting." },
-  announcements: { title: "Announcements", description: "In-app messages for your users." },
+  usage: { titleKey: "admin.usage", descKey: "admin.section.usage.desc" },
+  announcements: {
+    titleKey: "admin.announcements",
+    descKey: "admin.section.announcements.desc",
+  },
   settings: {
-    title: "System Settings",
-    description: "Global workspace configuration.",
+    titleKey: "admin.settings",
+    descKey: "admin.section.settings.desc",
     superOnly: true,
   },
-  logs: { title: "Logs", description: "System and admin activity logs.", superOnly: true },
+  logs: { titleKey: "admin.logs", descKey: "admin.section.logs.desc", superOnly: true },
 };
 
 function AdminSection() {
   const { section } = Route.useParams();
+  const t = useT();
   const { data: isSuperAdmin } = useIsSuperAdmin();
-  const meta = TITLES[section] ?? { title: section, description: "" };
+  const meta = TITLES[section];
+  const title = meta ? t(meta.titleKey) : section;
+  const description = meta ? t(meta.descKey) : "";
 
-  if (meta.superOnly && !isSuperAdmin) {
+  if (meta?.superOnly && !isSuperAdmin) {
     return (
       <div>
-        <PageHeader title={meta.title} description={meta.description} />
+        <PageHeader title={title} description={description} />
         <div className="mt-7">
           <EmptyState
             icon="ShieldAlert"
-            title="Super admin only"
-            description="This module can only be managed by a super admin."
+            title={t("admin.superOnly.title")}
+            description={t("admin.superOnly.desc")}
           />
         </div>
       </div>
@@ -47,12 +57,12 @@ function AdminSection() {
 
   return (
     <div>
-      <PageHeader title={meta.title} description={meta.description} />
+      <PageHeader title={title} description={description} />
       <div className="mt-7">
         <EmptyState
           icon="Construction"
-          title="Planned for a later phase"
-          description="This module is part of the roadmap and has no data yet."
+          title={t("admin.roadmap.title")}
+          description={t("admin.roadmap.desc")}
         />
       </div>
     </div>

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { PageHeader } from "@/components/toolbox/page-header";
+import { useT } from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/admin/")({
@@ -17,6 +18,7 @@ function Stat({ label, value }: { label: string; value: number | string }) {
 }
 
 function AdminDashboard() {
+  const t = useT();
   const { data } = useQuery({
     queryKey: ["admin-stats"],
     queryFn: async () => {
@@ -45,14 +47,14 @@ function AdminDashboard() {
 
   return (
     <div>
-      <PageHeader title="Dashboard" description="Live numbers from your workspace." />
+      <PageHeader title={t("admin.dashboard")} description={t("admin.dashboard.desc")} />
       <div className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        <Stat label="Total Users" value={data?.users ?? 0} />
-        <Stat label="Active Users (7d)" value={data?.active ?? 0} />
-        <Stat label="Total Tools" value={data?.tools ?? 0} />
-        <Stat label="Tool Usage" value={data?.usage ?? 0} />
-        <Stat label="New Users (7d)" value={data?.newUsers ?? 0} />
-        <Stat label="AI Usage" value={data?.ai ?? 0} />
+        <Stat label={t("admin.stat.users")} value={data?.users ?? 0} />
+        <Stat label={t("admin.stat.active")} value={data?.active ?? 0} />
+        <Stat label={t("admin.stat.tools")} value={data?.tools ?? 0} />
+        <Stat label={t("admin.stat.usage")} value={data?.usage ?? 0} />
+        <Stat label={t("admin.stat.newUsers")} value={data?.newUsers ?? 0} />
+        <Stat label={t("admin.stat.ai")} value={data?.ai ?? 0} />
       </div>
     </div>
   );
