@@ -8,6 +8,15 @@ export type Profile = {
   display_name: string | null;
   avatar_url: string | null;
   plan: string;
+  role: string;
+};
+
+export type AppRole = "user" | "admin" | "super_admin";
+
+export const ROLE_LABELS: Record<string, string> = {
+  user: "User",
+  admin: "Admin",
+  super_admin: "Super Admin",
 };
 
 export function useSession() {
@@ -29,7 +38,7 @@ export function useProfile() {
     queryFn: async (): Promise<Profile | null> => {
       const { data, error } = await supabase
         .from("profiles")
-        .select("id,email,display_name,avatar_url,plan")
+        .select("id,email,display_name,avatar_url,plan,role")
         .eq("id", userId!)
         .maybeSingle();
       if (error) throw error;
@@ -38,23 +47,40 @@ export function useProfile() {
   });
 }
 
-export function useIsAdmin() {
+/**
+ * Reads the caller's roles straight from user_roles (RLS-protected).
+ * Hiding menus is never the security boundary — every write is also
+ * enforced by row level security and database guards.
+ */
+export function useRoles() {
   const { data: session } = useSession();
   const userId = session?.user?.id;
   return useQuery({
-    queryKey: ["is-admin", userId],
+    queryKey: ["roles", userId],
     enabled: !!userId,
-    queryFn: async () => {
+    queryFn: async (): Promise<AppRole[]> => {
       const { data, error } = await supabase
         .from("user_roles")
         .select("role")
-        .eq("user_id", userId!)
-        .eq("role", "admin")
-        .maybeSingle();
+        .eq("user_id", userId!);
       if (error) throw error;
-      return !!data;
+      return (data ?? []).map((row) => row.role as AppRole);
     },
   });
+}
+
+export function useIsSuperAdmin() {
+  const { data: roles, ...rest } = useRoles();
+  return { ...rest, data: roles?.includes("super_admin") ?? false };
+}
+
+/** Admin console access: admin or super_admin. */
+export function useIsAdmin() {
+  const { data: roles, ...rest } = useRoles();
+  return {
+    ...rest,
+    data: (roles?.includes("admin") || roles?.includes("super_admin")) ?? false,
+  };
 }
 
 export function useAuthListener() {
