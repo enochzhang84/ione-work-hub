@@ -52,7 +52,8 @@ function UnitConverter() {
   const [value, setValue] = useState("1");
 
   const isTemp = category === "Temperature";
-  const keys = isTemp ? ["Celsius", "Fahrenheit", "Kelvin"] : Object.keys(UNITS[category]);
+  const unitsFor = (c: string) => UNITS[c] ?? {};
+  const keys = isTemp ? ["Celsius", "Fahrenheit", "Kelvin"] : Object.keys(unitsFor(category));
 
   const result = useMemo(() => {
     const n = Number(value);
@@ -62,15 +63,16 @@ function UnitConverter() {
       const out = to === "Celsius" ? c : to === "Fahrenheit" ? (c * 9) / 5 + 32 : c + 273.15;
       return out.toFixed(4).replace(/\.?0+$/, "");
     }
-    const base = n * (UNITS[category][from] ?? 1);
-    return (base / (UNITS[category][to] ?? 1)).toFixed(6).replace(/\.?0+$/, "");
+    const base = n * (unitsFor(category)[from] ?? 1);
+    return (base / (unitsFor(category)[to] ?? 1)).toFixed(6).replace(/\.?0+$/, "");
   }, [value, from, to, category, isTemp]);
 
   const changeCategory = (next: string) => {
     setCategory(next);
-    const nextKeys = next === "Temperature" ? ["Celsius", "Fahrenheit", "Kelvin"] : Object.keys(UNITS[next]);
-    setFrom(nextKeys[0]);
-    setTo(nextKeys[1] ?? nextKeys[0]);
+    const nextKeys =
+      next === "Temperature" ? ["Celsius", "Fahrenheit", "Kelvin"] : Object.keys(unitsFor(next));
+    setFrom(nextKeys[0] ?? "");
+    setTo(nextKeys[1] ?? nextKeys[0] ?? "");
   };
 
   return (
@@ -455,7 +457,8 @@ function TimestampConverter() {
 function ipToInt(ip: string) {
   const parts = ip.split(".").map(Number);
   if (parts.length !== 4 || parts.some((p) => !Number.isInteger(p) || p < 0 || p > 255)) return null;
-  return ((parts[0] << 24) | (parts[1] << 16) | (parts[2] << 8) | parts[3]) >>> 0;
+  const [a, b, c, d] = parts as [number, number, number, number];
+  return ((a << 24) | (b << 16) | (c << 8) | d) >>> 0;
 }
 const intToIp = (n: number) => [24, 16, 8, 0].map((s) => (n >>> s) & 255).join(".");
 
