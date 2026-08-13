@@ -1,24 +1,38 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { supabase } from "@/integrations/supabase/client";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  ssr: false,
+  head: () => ({
+    meta: [
+      { title: "ioneApps Toolbox — Your tools. Your data. One workspace." },
+      {
+        name: "description",
+        content:
+          "A personal digital workspace: online tools, your own data, templates and an AI assistant in one calm place.",
+      },
+      { property: "og:title", content: "ioneApps Toolbox" },
+      { property: "og:description", content: "Your tools. Your data. One workspace." },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const navigate = useNavigate();
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      navigate({ to: data.session ? "/app" : "/login", replace: true });
+    });
+  }, [navigate]);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="flex min-h-screen items-center justify-center bg-background px-6 text-center">
+      <div>
+        <h1 className="text-3xl font-semibold tracking-tight">ioneApps Toolbox</h1>
+        <p className="mt-2 text-sm text-muted-foreground">Your tools. Your data. One workspace.</p>
+      </div>
+    </main>
   );
 }
