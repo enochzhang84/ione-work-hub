@@ -4,6 +4,8 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { LanguageSwitch } from "@/components/toolbox/language-switch";
+import { useT } from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 
@@ -23,6 +25,7 @@ export const Route = createFileRoute("/register")({
 });
 
 function RegisterPage() {
+  const t = useT();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -45,7 +48,7 @@ function RegisterPage() {
       toast.error(error.message);
       return;
     }
-    toast.success("Account created. Check your inbox if confirmation is required.");
+    toast.success(t("auth.accountCreated"));
     navigate({ to: "/app" });
   };
 
@@ -54,7 +57,7 @@ function RegisterPage() {
       redirect_uri: window.location.origin,
     });
     if (result.error) {
-      toast.error("Google sign-in failed. Please try again.");
+      toast.error(t("auth.googleFailed"));
       return;
     }
     if (result.redirected) return;
@@ -63,11 +66,14 @@ function RegisterPage() {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-background px-5 py-16">
+      <div className="fixed right-5 top-5">
+        <LanguageSwitch />
+      </div>
       <div className="w-full max-w-[400px]">
         <div className="text-center">
-          <h1 className="text-3xl font-semibold tracking-tight">ioneApps Toolbox</h1>
+          <h1 className="text-3xl font-semibold tracking-tight">{t("brand.name")}</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Your tools. Your data. One workspace.
+            {t("brand.tagline")}
           </p>
         </div>
         <form
@@ -76,13 +82,13 @@ function RegisterPage() {
         >
           <div className="space-y-2">
             <Label htmlFor="name" className="text-xs text-muted-foreground">
-              Name
+              {t("auth.name")}
             </Label>
             <Input id="name" value={name} onChange={(e) => setName(e.target.value)} required />
           </div>
           <div className="space-y-2">
             <Label htmlFor="email" className="text-xs text-muted-foreground">
-              Email
+              {t("auth.email")}
             </Label>
             <Input
               id="email"
@@ -95,7 +101,7 @@ function RegisterPage() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="password" className="text-xs text-muted-foreground">
-              Password
+              {t("auth.password")}
             </Label>
             <Input
               id="password"
@@ -108,15 +114,15 @@ function RegisterPage() {
             />
           </div>
           <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? "Creating..." : "Create Account"}
+            {loading ? t("auth.creating") : t("auth.createAccount")}
           </Button>
           <Button type="button" variant="secondary" className="w-full" onClick={google}>
-            Continue with Google
+            {t("auth.google")}
           </Button>
           <p className="pt-1 text-center text-xs text-muted-foreground">
-            Already have an account?{" "}
+            {t("auth.haveAccount")}{" "}
             <Link to="/login" className="font-medium text-primary hover:underline">
-              Sign in
+              {t("auth.signIn")}
             </Link>
           </p>
         </form>
