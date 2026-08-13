@@ -4,6 +4,7 @@ import { ToolCard } from "@/components/toolbox/tool-card";
 import { EmptyState } from "@/components/toolbox/empty-state";
 import { ToolIcon } from "@/components/toolbox/icon";
 import { useProfile } from "@/hooks/use-auth";
+import { useT, type TranslationKey } from "@/i18n";
 import {
   useFavorites,
   useRecents,
@@ -24,18 +25,18 @@ export const Route = createFileRoute("/_authenticated/app/")({
 });
 
 const WORKSPACE = [
-  { label: "Projects", icon: "FolderKanban", kind: "projects" },
-  { label: "Devices", icon: "Laptop", kind: "devices" },
-  { label: "Servers", icon: "Server", kind: "servers" },
-  { label: "Domains", icon: "Globe", kind: "domains" },
-  { label: "Contacts", icon: "Users", kind: "contacts" },
+  { labelKey: "data.kind.projects", icon: "FolderKanban", kind: "projects" },
+  { labelKey: "data.kind.devices", icon: "Laptop", kind: "devices" },
+  { labelKey: "data.kind.servers", icon: "Server", kind: "servers" },
+  { labelKey: "data.kind.domains", icon: "Globe", kind: "domains" },
+  { labelKey: "data.kind.contacts", icon: "Users", kind: "contacts" },
 ] as const;
 
-function greeting() {
+function greetingKey(): TranslationKey {
   const h = new Date().getHours();
-  if (h < 12) return "Good morning";
-  if (h < 18) return "Good afternoon";
-  return "Good evening";
+  if (h < 12) return "dashboard.morning";
+  if (h < 18) return "dashboard.afternoon";
+  return "dashboard.evening";
 }
 
 function Section({
@@ -47,6 +48,7 @@ function Section({
   children: React.ReactNode;
   to?: "/app/tools" | "/app/favorites" | "/app/recent" | "/app/data";
 }) {
+  const t = useT();
   return (
     <section className="mt-10">
       <div className="mb-4 flex items-center justify-between">
@@ -55,7 +57,7 @@ function Section({
         </h2>
         {to ? (
           <Link to={to} className="text-xs font-medium text-primary hover:underline">
-            View all
+            {t("dashboard.viewAll")}
           </Link>
         ) : null}
       </div>
@@ -65,6 +67,7 @@ function Section({
 }
 
 function Dashboard() {
+  const t = useT();
   const { data: profile } = useProfile();
   const { data: tools = [] } = useTools();
   const { data: favorites = [] } = useFavorites();
@@ -82,16 +85,16 @@ function Dashboard() {
 
   return (
     <div>
-      <p className="text-sm text-muted-foreground">{greeting()}</p>
+      <p className="text-sm text-muted-foreground">{t(greetingKey())}</p>
       <h1 className="mt-1 text-3xl font-semibold tracking-tight">
-        {profile?.display_name ?? "Welcome"}
+        {profile?.display_name ?? t("dashboard.welcome")}
       </h1>
 
       <div className="mt-7 max-w-3xl">
         <GlobalSearch />
       </div>
 
-      <Section title="Recently used" to="/app/recent">
+      <Section title={t("dashboard.recent")} to="/app/recent">
         {recentTools.length ? (
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {recentTools.map((tool) => (
@@ -106,13 +109,13 @@ function Dashboard() {
         ) : (
           <EmptyState
             icon="History"
-            title="Nothing used yet"
-            description="Open a tool and it will show up here for quick access."
+            title={t("dashboard.emptyRecent.title")}
+            description={t("dashboard.emptyRecent.desc")}
           />
         )}
       </Section>
 
-      <Section title="Favorites" to="/app/favorites">
+      <Section title={t("dashboard.favorites")} to="/app/favorites">
         {favoriteTools.length ? (
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {favoriteTools.map((tool) => (
@@ -122,13 +125,13 @@ function Dashboard() {
         ) : (
           <EmptyState
             icon="Star"
-            title="No favorites yet"
-            description="Star the tools you use most and they'll appear here."
+            title={t("dashboard.emptyFav.title")}
+            description={t("dashboard.emptyFav.desc")}
           />
         )}
       </Section>
 
-      <Section title="Popular tools" to="/app/tools">
+      <Section title={t("dashboard.popular")} to="/app/tools">
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
           {tools.slice(0, 8).map((tool) => (
             <ToolCard
@@ -141,7 +144,7 @@ function Dashboard() {
         </div>
       </Section>
 
-      <Section title="My workspace" to="/app/data">
+      <Section title={t("dashboard.workspace")} to="/app/data">
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">
           {WORKSPACE.map((item) => (
             <Link
@@ -151,8 +154,10 @@ function Dashboard() {
               className="rounded-2xl border border-border bg-card p-5 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift"
             >
               <ToolIcon name={item.icon} className="size-5 text-muted-foreground" />
-              <p className="mt-3 text-sm font-semibold">{item.label}</p>
-              <p className="mt-1 text-xs text-muted-foreground">Open workspace</p>
+              <p className="mt-3 text-sm font-semibold">{t(item.labelKey)}</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {t("dashboard.openWorkspace")}
+              </p>
             </Link>
           ))}
         </div>

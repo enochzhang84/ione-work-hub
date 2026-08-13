@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { PageHeader } from "@/components/toolbox/page-header";
 import { ToolCard } from "@/components/toolbox/tool-card";
 import { Input } from "@/components/ui/input";
+import { useT } from "@/i18n";
 import { cn } from "@/lib/utils";
 import {
   useCategories,
@@ -28,6 +29,7 @@ export const Route = createFileRoute("/_authenticated/app/tools/")({
 function AllTools() {
   const { category } = Route.useSearch();
   const [query, setQuery] = useState("");
+  const t = useT();
   const { data: tools = [] } = useTools();
   const { data: categories = [] } = useCategories();
   const { data: favorites = [] } = useFavorites();
@@ -50,15 +52,15 @@ function AllTools() {
   return (
     <div>
       <PageHeader
-        title={activeCategory ? activeCategory.name : "All Tools"}
-        description={activeCategory?.description ?? "Every tool in your workspace."}
+        title={activeCategory ? activeCategory.name : t("tools.title")}
+        description={activeCategory?.description ?? t("tools.desc")}
       />
 
       <div className="mt-6 max-w-md">
         <Input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Filter tools..."
+          placeholder={t("tools.filter")}
         />
       </div>
 
@@ -71,7 +73,7 @@ function AllTools() {
             !category && "bg-accent",
           )}
         >
-          All
+          {t("tools.all")}
         </Link>
         {categories.map((cat) => (
           <Link

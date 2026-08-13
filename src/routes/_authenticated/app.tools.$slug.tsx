@@ -5,6 +5,7 @@ import { ToolIcon } from "@/components/toolbox/icon";
 import { EmptyState } from "@/components/toolbox/empty-state";
 import { TOOL_COMPONENTS } from "@/components/tools/registry";
 import { Button } from "@/components/ui/button";
+import { useT } from "@/i18n";
 import {
   useFavorites,
   useToggleFavorite,
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/_authenticated/app/tools/$slug")({
 function ToolPage() {
   const { slug } = Route.useParams();
   const navigate = useNavigate();
+  const t = useT();
   const { data: tools = [], isLoading } = useTools();
   const { data: favorites = [] } = useFavorites();
   const toggle = useToggleFavorite();
@@ -38,11 +40,11 @@ function ToolPage() {
     return (
       <EmptyState
         icon="SearchX"
-        title="Tool not found"
-        description="This tool is unavailable or has been disabled."
+        title={t("tools.notFound.title")}
+        description={t("tools.notFound.desc")}
         action={
           <Button variant="secondary" onClick={() => navigate({ to: "/app/tools" })}>
-            Back to all tools
+            {t("tools.backAll")}
           </Button>
         }
       />
@@ -56,7 +58,7 @@ function ToolPage() {
         onClick={() => navigate({ to: "/app/tools" })}
         className="mb-6 inline-flex items-center gap-2 text-xs font-medium text-muted-foreground hover:text-foreground"
       >
-        <ArrowLeft className="size-4" /> Back
+        <ArrowLeft className="size-4" /> {t("common.back")}
       </button>
 
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -75,7 +77,7 @@ function ToolPage() {
           onClick={() => toggle.mutate({ slug, isFavorite })}
         >
           <Star className={cn("size-4", isFavorite && "fill-primary text-primary")} />
-          {isFavorite ? "Favorited" : "Favorite"}
+          {isFavorite ? t("tools.favorited") : t("tools.favorite")}
         </Button>
       </div>
 
@@ -84,7 +86,7 @@ function ToolPage() {
           <Component />
         ) : (
           <p className="text-sm text-muted-foreground">
-            This tool is registered but has no interface yet.
+            {t("tools.noUi")}
           </p>
         )}
       </div>
