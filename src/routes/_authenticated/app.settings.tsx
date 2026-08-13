@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/toolbox/page-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useProfile } from "@/hooks/use-auth";
+import { ROLE_LABELS, useProfile } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/app/settings")({
@@ -62,6 +62,10 @@ function SettingsPage() {
         <div className="space-y-2">
           <Label className="text-xs text-muted-foreground">Plan</Label>
           <Input value={profile?.plan ?? "free"} readOnly className="capitalize" />
+        </div>
+        <div className="space-y-2">
+          <Label className="text-xs text-muted-foreground">Role</Label>
+          <Input value={ROLE_LABELS[profile?.role ?? "user"] ?? "User"} readOnly />
         </div>
         <div className="flex gap-2 pt-2">
           <Button onClick={() => save.mutate()} disabled={!name.trim() || save.isPending}>

@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import { EmptyState } from "@/components/toolbox/empty-state";
 import { ToolIcon } from "@/components/toolbox/icon";
 import { Button } from "@/components/ui/button";
-import { useIsAdmin } from "@/hooks/use-auth";
+import { ROLE_LABELS, useIsAdmin, useIsSuperAdmin, useProfile } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -18,13 +18,13 @@ const NAV = [
 ] as const;
 
 const SECTIONS = [
-  { label: "AI", section: "ai", icon: "Sparkles" },
-  { label: "Plans", section: "plans", icon: "Layers" },
-  { label: "Subscriptions", section: "subscriptions", icon: "CreditCard" },
-  { label: "Usage", section: "usage", icon: "Activity" },
-  { label: "Announcements", section: "announcements", icon: "Megaphone" },
-  { label: "System Settings", section: "settings", icon: "Settings" },
-  { label: "Logs", section: "logs", icon: "ScrollText" },
+  { label: "AI", section: "ai", icon: "Sparkles", superOnly: false },
+  { label: "Plans", section: "plans", icon: "Layers", superOnly: true },
+  { label: "Subscriptions", section: "subscriptions", icon: "CreditCard", superOnly: true },
+  { label: "Usage", section: "usage", icon: "Activity", superOnly: false },
+  { label: "Announcements", section: "announcements", icon: "Megaphone", superOnly: false },
+  { label: "System Settings", section: "settings", icon: "Settings", superOnly: true },
+  { label: "Logs", section: "logs", icon: "ScrollText", superOnly: true },
 ] as const;
 
 const itemClass =
@@ -32,6 +32,8 @@ const itemClass =
 
 function AdminLayout() {
   const { data: isAdmin, isLoading } = useIsAdmin();
+  const { data: isSuperAdmin } = useIsSuperAdmin();
+  const { data: profile } = useProfile();
 
   if (isLoading) {
     return <div className="p-10 text-sm text-muted-foreground">Checking permissions...</div>;
@@ -80,7 +82,7 @@ function AdminLayout() {
             </Link>
           ))}
           <div className="my-4 h-px bg-border" />
-          {SECTIONS.map((item) => (
+          {SECTIONS.filter((item) => isSuperAdmin || !item.superOnly).map((item) => (
             <Link
               key={item.section}
               to="/admin/$section"
@@ -94,6 +96,12 @@ function AdminLayout() {
           ))}
         </nav>
         <div className="mt-auto pt-4">
+          <div className="mb-2 rounded-xl border border-border px-3 py-2">
+            <p className="truncate text-xs font-medium">{profile?.display_name ?? profile?.email}</p>
+            <p className="text-[11px] text-muted-foreground">
+              Role: {ROLE_LABELS[profile?.role ?? "user"] ?? "User"}
+            </p>
+          </div>
           <Link to="/app" className={itemClass}>
             <ToolIcon name="ArrowLeft" className="size-[18px]" />
             Back to Toolbox
