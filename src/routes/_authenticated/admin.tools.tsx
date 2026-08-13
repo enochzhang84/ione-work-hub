@@ -1,0 +1,96 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { EmptyState } from "@/components/toolbox/empty-state";
+import { PageHeader } from "@/components/toolbox/page-header";
+import { ToolIcon } from "@/components/toolbox/icon";
+import { Switch } from "@/components/ui/switch";
+import { supabase } from "@/integrations/supabase/client";
+
+export const Route = createFileRoute("/_authenticated/admin/tools")({
+  component: AdminTools,
+});
+
+type Row = {
+  id: string;
+  name: string;
+  slug: string;
+  icon: string | null;
+  description: string | null;
+  enabled: boolean;
+  is_pro: boolean;
+};
+
+function AdminTools() {
+  const queryClient = useQueryClient();
+  const { data: tools = [] } = useQuery({
+    queryKey: ["admin-tools"],
+    queryFn: async (): Promise<Row[]> => {
+      const { data, error } = await supabase
+        .from("tools")
+        .select("id,name,slug,icon,description,enabled,is_pro")
+        .order("sort_order");
+      if (error) throw error;
+      return (data ?? []) as Row[];
+    },
+  });
+
+  const update = useMutation({
+    mutationFn: async ({ id, patch }: { id: string; patch: Partial<Row> }) => {
+      const { error } = await supabase.from("tools").update(patch).eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-tools"] });
+      queryClient.invalidateQueries({ queryKey: ["tools"] });
+      toast.success("Tool updated");
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
+
+  return (
+    <div>
+      <PageHeader title="Tools" description="Enable, disable and gate tools for your users." />
+      <div className="mt-7">
+        {tools.length ? (
+          <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-soft">
+            {tools.map((tool) => (
+              <div
+                key={tool.id}
+                className="flex flex-wrap items-center gap-4 border-b border-border px-5 py-4 last:border-0"
+              >
+                <div className="flex size-9 items-center justify-center rounded-xl bg-accent text-accent-foreground">
+                  <ToolIcon name={tool.icon ?? "Wrench"} className="size-4" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold">{tool.name}</p>
+                  <p className="truncate text-xs text-muted-foreground">/{tool.slug}</p>
+                </div>
+                <label className="flex items-center gap-2 text-xs text-muted-foreground">
+                  Pro
+                  <Switch
+                    checked={tool.is_pro}
+                    onCheckedChange={(value) =>
+                      update.mutate({ id: tool.id, patch: { is_pro: value } })
+                    }
+                  />
+                </label>
+                <label className="flex items-center gap-2 text-xs text-muted-foreground">
+                  Enabled
+                  <Switch
+                    checked={tool.enabled}
+                    onCheckedChange={(value) =>
+                      update.mutate({ id: tool.id, patch: { enabled: value } })
+                    }
+                  />
+                </label>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <EmptyState icon="Wrench" title="No tools yet" description="Add tools to your catalog." />
+        )}
+      </div>
+    </div>
+  );
+}

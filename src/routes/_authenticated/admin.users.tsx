@@ -13,22 +13,31 @@ type Row = {
   email: string | null;
   display_name: string | null;
   plan: string;
-  role: string;
   created_at: string;
 };
 
 function AdminUsers() {
-  const { data: users = [] } = useQuery({
+  const { data } = useQuery({
     queryKey: ["admin-users"],
-    queryFn: async (): Promise<Row[]> => {
-      const { data, error } = await supabase
-        .from("profiles")
-        .select("id,email,display_name,plan,role,created_at")
-        .order("created_at", { ascending: false });
-      if (error) throw error;
-      return (data ?? []) as Row[];
+    queryFn: async () => {
+      const [profiles, roles] = await Promise.all([
+        supabase
+          .from("profiles")
+          .select("id,email,display_name,plan,created_at")
+          .order("created_at", { ascending: false }),
+        supabase.from("user_roles").select("user_id,role"),
+      ]);
+      if (profiles.error) throw profiles.error;
+      const adminIds = new Set(
+        (roles.data ?? []).filter((r) => r.role === "admin").map((r) => r.user_id),
+      );
+      return {
+        users: (profiles.data ?? []) as Row[],
+        adminIds,
+      };
     },
   });
+  const users = data?.users ?? [];
 
   return (
     <div>
@@ -51,7 +60,7 @@ function AdminUsers() {
                   {user.plan}
                 </span>
                 <span className="rounded-full border border-border px-2.5 py-1 text-[11px] font-medium capitalize">
-                  {user.role}
+                  {data?.adminIds.has(user.id) ? "admin" : "user"}
                 </span>
                 <span className="text-xs text-muted-foreground">
                   {new Date(user.created_at).toLocaleDateString()}
