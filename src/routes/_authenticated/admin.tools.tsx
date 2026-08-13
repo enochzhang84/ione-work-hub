@@ -5,6 +5,7 @@ import { EmptyState } from "@/components/toolbox/empty-state";
 import { PageHeader } from "@/components/toolbox/page-header";
 import { ToolIcon } from "@/components/toolbox/icon";
 import { Switch } from "@/components/ui/switch";
+import { useT } from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/admin/tools")({
@@ -30,6 +31,7 @@ type Row = {
 };
 
 function AdminTools() {
+  const t = useT();
   const queryClient = useQueryClient();
   const { data: tools = [] } = useQuery({
     queryKey: ["admin-tools"],
@@ -51,14 +53,14 @@ function AdminTools() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin-tools"] });
       queryClient.invalidateQueries({ queryKey: ["tools"] });
-      toast.success("Tool updated");
+      toast.success(t("admin.tools.updated"));
     },
     onError: (error: Error) => toast.error(error.message),
   });
 
   return (
     <div>
-      <PageHeader title="Tools" description="Enable, disable and gate tools for your users." />
+      <PageHeader title={t("admin.tools")} description={t("admin.tools.desc")} />
       <div className="mt-7">
         {tools.length ? (
           <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-soft">
@@ -75,7 +77,7 @@ function AdminTools() {
                   <p className="truncate text-xs text-muted-foreground">/{tool.slug}</p>
                 </div>
                 <label className="flex items-center gap-2 text-xs text-muted-foreground">
-                  Pro
+                  {t("common.pro")}
                   <Switch
                     checked={tool.is_pro}
                     onCheckedChange={(value) =>
@@ -84,7 +86,7 @@ function AdminTools() {
                   />
                 </label>
                 <label className="flex items-center gap-2 text-xs text-muted-foreground">
-                  Enabled
+                  {t("common.enabled")}
                   <Switch
                     checked={tool.enabled}
                     onCheckedChange={(value) =>
@@ -96,7 +98,11 @@ function AdminTools() {
             ))}
           </div>
         ) : (
-          <EmptyState icon="Wrench" title="No tools yet" description="Add tools to your catalog." />
+          <EmptyState
+            icon="Wrench"
+            title={t("admin.tools.empty.title")}
+            description={t("admin.tools.empty.desc")}
+          />
         )}
       </div>
     </div>
