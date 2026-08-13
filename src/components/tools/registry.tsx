@@ -13,6 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "sonner";
+import { useT, type TranslationKey } from "@/i18n";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -32,9 +33,9 @@ function ResultRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-async function copy(text: string) {
+async function copy(text: string, message = "Copied to clipboard") {
   await navigator.clipboard.writeText(text);
-  toast.success("Copied to clipboard");
+  toast.success(message);
 }
 
 /* ---------------- Unit Converter ---------------- */
@@ -46,6 +47,7 @@ const UNITS: Record<string, Record<string, number>> = {
 };
 
 function UnitConverter() {
+  const t = useT();
   const [category, setCategory] = useState("Length");
   const [from, setFrom] = useState("Meter");
   const [to, setTo] = useState("Foot");
@@ -77,7 +79,7 @@ function UnitConverter() {
 
   return (
     <div className="space-y-6">
-      <Field label="Category">
+      <Field label={t("tool.category")}>
         <Select value={category} onValueChange={changeCategory}>
           <SelectTrigger className="w-full sm:w-64">
             <SelectValue />
@@ -85,17 +87,17 @@ function UnitConverter() {
           <SelectContent>
             {[...Object.keys(UNITS), "Temperature"].map((c) => (
               <SelectItem key={c} value={c}>
-                {c}
+                {t(`tool.unit.${c}` as TranslationKey)}
               </SelectItem>
             ))}
           </SelectContent>
         </Select>
       </Field>
       <div className="grid gap-4 sm:grid-cols-3">
-        <Field label="Value">
+        <Field label={t("tool.value")}>
           <Input value={value} onChange={(e) => setValue(e.target.value)} inputMode="decimal" />
         </Field>
-        <Field label="From">
+        <Field label={t("tool.from")}>
           <Select value={from} onValueChange={setFrom}>
             <SelectTrigger className="w-full">
               <SelectValue />
@@ -109,7 +111,7 @@ function UnitConverter() {
             </SelectContent>
           </Select>
         </Field>
-        <Field label="To">
+        <Field label={t("tool.to")}>
           <Select value={to} onValueChange={setTo}>
             <SelectTrigger className="w-full">
               <SelectValue />
@@ -124,13 +126,14 @@ function UnitConverter() {
           </Select>
         </Field>
       </div>
-      <ResultRow label="Result" value={`${result} ${to}`} />
+      <ResultRow label={t("tool.result")} value={`${result} ${to}`} />
     </div>
   );
 }
 
 /* ---------------- Percentage Calculator ---------------- */
 function PercentageCalculator() {
+  const t = useT();
   const [a, setA] = useState("25");
   const [b, setB] = useState("200");
   const na = Number(a);
@@ -141,23 +144,32 @@ function PercentageCalculator() {
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Value A">
+        <Field label={t("tool.pct.valueA")}>
           <Input value={a} onChange={(e) => setA(e.target.value)} inputMode="decimal" />
         </Field>
-        <Field label="Value B">
+        <Field label={t("tool.pct.valueB")}>
           <Input value={b} onChange={(e) => setB(e.target.value)} inputMode="decimal" />
         </Field>
       </div>
       <div className="space-y-2">
-        <ResultRow label={`${a}% of ${b}`} value={valid ? fmt((na / 100) * nb) : "—"} />
-        <ResultRow label="A is what % of B" value={valid ? `${fmt((na / nb) * 100)}%` : "—"} />
         <ResultRow
-          label="Growth rate A → B"
+          label={t("tool.pct.aOfB", { a, b })}
+          value={valid ? fmt((na / 100) * nb) : "—"}
+        />
+        <ResultRow
+          label={t("tool.pct.aPctOfB")}
+          value={valid ? `${fmt((na / nb) * 100)}%` : "—"}
+        />
+        <ResultRow
+          label={t("tool.pct.growth")}
           value={valid ? `${fmt(((nb - na) / na) * 100)}%` : "—"}
         />
-        <ResultRow label={`B discounted by ${a}%`} value={valid ? fmt(nb * (1 - na / 100)) : "—"} />
         <ResultRow
-          label="Margin (B price, A cost)"
+          label={t("tool.pct.discount", { a })}
+          value={valid ? fmt(nb * (1 - na / 100)) : "—"}
+        />
+        <ResultRow
+          label={t("tool.pct.margin")}
           value={valid ? `${fmt(((nb - na) / nb) * 100)}%` : "—"}
         />
       </div>
@@ -167,6 +179,7 @@ function PercentageCalculator() {
 
 /* ---------------- QR Code Generator ---------------- */
 function QrCodeGenerator() {
+  const t = useT();
   const [type, setType] = useState("URL");
   const [value, setValue] = useState("https://ioneapps.com");
   const [dataUrl, setDataUrl] = useState("");
@@ -197,7 +210,7 @@ function QrCodeGenerator() {
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_auto]">
       <div className="space-y-5">
-        <Field label="Type">
+        <Field label={t("tool.qr.type")}>
           <Select value={type} onValueChange={setType}>
             <SelectTrigger className="w-full sm:w-56">
               <SelectValue />
@@ -211,22 +224,26 @@ function QrCodeGenerator() {
             </SelectContent>
           </Select>
         </Field>
-        <Field label="Content">
+        <Field label={t("tool.qr.content")}>
           <Textarea value={value} onChange={(e) => setValue(e.target.value)} rows={4} />
         </Field>
         {dataUrl ? (
           <Button asChild>
             <a href={dataUrl} download="qr-code.png">
-              Download PNG
+              {t("tool.qr.download")}
             </a>
           </Button>
         ) : null}
       </div>
       <div className="flex items-center justify-center rounded-2xl border border-border bg-surface p-6">
         {dataUrl ? (
-          <img src={dataUrl} alt="Generated QR code" className="size-56 rounded-xl bg-white p-2" />
+          <img
+            src={dataUrl}
+            alt={t("tool.qr.alt")}
+            className="size-56 rounded-xl bg-white p-2"
+          />
         ) : (
-          <p className="text-sm text-muted-foreground">Enter content to generate</p>
+          <p className="text-sm text-muted-foreground">{t("tool.qr.placeholder")}</p>
         )}
       </div>
     </div>
@@ -235,6 +252,7 @@ function QrCodeGenerator() {
 
 /* ---------------- Password Generator ---------------- */
 function PasswordGenerator() {
+  const t = useT();
   const [length, setLength] = useState(16);
   const [opts, setOpts] = useState({ upper: true, lower: true, digits: true, symbols: true });
   const [password, setPassword] = useState("");
@@ -261,14 +279,19 @@ function PasswordGenerator() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3 rounded-xl bg-surface px-4 py-4">
         <span className="flex-1 break-all font-mono text-sm">{password || "—"}</span>
-        <Button variant="secondary" size="sm" onClick={() => copy(password)} disabled={!password}>
-          Copy
+        <Button
+          variant="secondary"
+          size="sm"
+          onClick={() => copy(password, t("common.copied"))}
+          disabled={!password}
+        >
+          {t("common.copy")}
         </Button>
         <Button size="sm" onClick={generate}>
-          Generate
+          {t("tool.pw.generate")}
         </Button>
       </div>
-      <Field label={`Length: ${length}`}>
+      <Field label={t("tool.pw.length", { n: length })}>
         <input
           type="range"
           min={8}
@@ -281,17 +304,17 @@ function PasswordGenerator() {
       <div className="grid gap-3 sm:grid-cols-2">
         {(
           [
-            ["upper", "Uppercase letters"],
-            ["lower", "Lowercase letters"],
-            ["digits", "Numbers"],
-            ["symbols", "Special characters"],
+            ["upper", "tool.pw.upper"],
+            ["lower", "tool.pw.lower"],
+            ["digits", "tool.pw.digits"],
+            ["symbols", "tool.pw.symbols"],
           ] as const
-        ).map(([key, label]) => (
+        ).map(([key, labelKey]) => (
           <div
             key={key}
             className="flex items-center justify-between rounded-xl border border-border px-4 py-3"
           >
-            <span className="text-sm">{label}</span>
+            <span className="text-sm">{t(labelKey)}</span>
             <Switch
               checked={opts[key]}
               onCheckedChange={(v) => setOpts((o) => ({ ...o, [key]: v }))}
