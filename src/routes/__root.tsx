@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { useAuthListener } from "@/hooks/use-auth";
+import { LanguageProvider } from "@/i18n";
 
 function NotFoundComponent() {
   return (
@@ -138,10 +139,10 @@ function RootComponent() {
 function AppRoot() {
   useAuthListener();
   return (
-    <>
+    <LanguageProvider>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <Toaster position="top-center" />
-    </>
+    </LanguageProvider>
   );
 }

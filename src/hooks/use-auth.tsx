@@ -9,6 +9,7 @@ export type Profile = {
   avatar_url: string | null;
   plan: string;
   role: string;
+  language: string;
 };
 
 export type AppRole = "user" | "admin" | "super_admin";
@@ -38,7 +39,7 @@ export function useProfile() {
     queryFn: async (): Promise<Profile | null> => {
       const { data, error } = await supabase
         .from("profiles")
-        .select("id,email,display_name,avatar_url,plan,role")
+        .select("id,email,display_name,avatar_url,plan,role,language")
         .eq("id", userId!)
         .maybeSingle();
       if (error) throw error;
