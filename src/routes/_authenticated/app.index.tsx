@@ -12,6 +12,14 @@ import {
 } from "@/hooks/use-workspace";
 
 export const Route = createFileRoute("/_authenticated/app/")({
+  head: () => ({
+    meta: [
+      { title: "Home Dashboard — ioneApps Toolbox" },
+      { name: "description", content: "Your tools, your data, one workspace. Jump back into recent tools and favorites." },
+      { property: "og:title", content: "Home Dashboard — ioneApps Toolbox" },
+      { property: "og:description", content: "Your tools, your data, one workspace. Jump back into recent tools and favorites." },
+    ],
+  }),
   component: Dashboard,
 });
 
