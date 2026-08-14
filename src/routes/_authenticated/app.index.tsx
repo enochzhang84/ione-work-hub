@@ -5,6 +5,15 @@ import { EmptyState } from "@/components/toolbox/empty-state";
 import { ToolIcon } from "@/components/toolbox/icon";
 import { useProfile } from "@/hooks/use-auth";
 import { useT, type TranslationKey } from "@/i18n";
+import { ResourceCard } from "@/components/toolbox/resource-card";
+import {
+  useResourceCategories,
+  useResourceFavorites,
+  useResourceHistory,
+  useResources,
+  useToggleResourceFavorite,
+  useTrackResourceVisit,
+} from "@/hooks/use-resources";
 import {
   useFavorites,
   useRecents,
@@ -46,7 +55,7 @@ function Section({
 }: {
   title: string;
   children: React.ReactNode;
-  to?: "/app/tools" | "/app/favorites" | "/app/recent" | "/app/data";
+  to?: "/app/tools" | "/app/favorites" | "/app/recent" | "/app/data" | "/app/resources";
 }) {
   const t = useT();
   return (
@@ -73,6 +82,23 @@ function Dashboard() {
   const { data: favorites = [] } = useFavorites();
   const { data: recents = [] } = useRecents();
   const toggle = useToggleFavorite();
+  const { data: resources = [] } = useResources();
+  const { data: resourceCategories = [] } = useResourceCategories();
+  const { data: resourceFavorites = [] } = useResourceFavorites();
+  const { data: resourceHistory = [] } = useResourceHistory();
+  const toggleResource = useToggleResourceFavorite();
+  const trackResource = useTrackResourceVisit();
+
+  const historyOrder = new Map(resourceHistory.map((h, i) => [h.resource_id, i]));
+  const quickWebsites = [
+    ...resources.filter((r) => resourceFavorites.includes(r.id)),
+    ...resources
+      .filter((r) => !resourceFavorites.includes(r.id) && historyOrder.has(r.id))
+      .sort((a, b) => (historyOrder.get(a.id) ?? 0) - (historyOrder.get(b.id) ?? 0)),
+    ...resources.filter(
+      (r) => r.is_featured && !resourceFavorites.includes(r.id) && !historyOrder.has(r.id),
+    ),
+  ].slice(0, 8);
 
   const onToggle = (slug: string, isFavorite: boolean) =>
     toggle.mutate({ slug, isFavorite });
