@@ -20,7 +20,7 @@ export function ResourceCard({
   onVisit,
 }: {
   resource: Resource;
-  categoryName?: string;
+  categoryName?: string | undefined;
   isFavorite?: boolean;
   onToggleFavorite?: (id: string, isFavorite: boolean) => void;
   onVisit?: (id: string) => void;
