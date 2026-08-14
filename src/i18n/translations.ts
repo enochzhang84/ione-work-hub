@@ -298,6 +298,53 @@ export const en = {
   "tool.profit.markup": "Markup %",
 };
 
+const resourcesEn = {
+  "nav.resources": "Web Directory",
+  "res.title": "Web Directory",
+  "res.desc": "Every website you need, in one workspace.",
+  "res.search": "Search websites, categories or tags...",
+  "res.all": "All",
+  "res.featured": "Featured",
+  "res.favorites": "Favorites",
+  "res.recent": "Recently visited",
+  "res.open": "Open in new tab",
+  "res.addFavorite": "Add to favorites",
+  "res.removeFavorite": "Remove from favorites",
+  "res.count": "{count} websites",
+  "res.empty.title": "No websites found",
+  "res.empty.desc": "Try another keyword or pick a different category.",
+  "res.emptyFav.title": "No saved websites yet",
+  "res.emptyFav.desc": "Tap the star on any website to keep it close.",
+  "res.quick.title": "Quick Websites",
+  "dashboard.quickWebsites": "Quick Websites",
+  "cmd.websites": "Websites",
+  "admin.resources": "Web Directory",
+  "admin.resources.desc": "Manage the website catalog, categories and ordering.",
+  "admin.resources.sites": "Websites",
+  "admin.resources.categories": "Categories",
+  "admin.resources.newSite": "New website",
+  "admin.resources.newCategory": "New category",
+  "admin.resources.name": "Name",
+  "admin.resources.url": "URL",
+  "admin.resources.nameEn": "Name (English)",
+  "admin.resources.nameZh": "Name (Chinese)",
+  "admin.resources.descEn": "Description (English)",
+  "admin.resources.descZh": "Description (Chinese)",
+  "admin.resources.icon": "Icon name",
+  "admin.resources.logo": "Logo URL",
+  "admin.resources.tags": "Tags (comma separated)",
+  "admin.resources.saved": "Saved",
+  "admin.resources.deleted": "Deleted",
+  "admin.resources.reordered": "Order updated",
+  "admin.resources.dragHint": "Drag rows to reorder.",
+  "admin.resources.edit": "Edit",
+  "admin.resources.cancel": "Cancel",
+  "admin.resources.filterCategory": "Filter by category",
+  "admin.resources.empty": "Nothing here yet",
+};
+
+Object.assign(en, resourcesEn);
+
 export type TranslationKey = keyof typeof en;
 
 const zhCN: Record<TranslationKey, string> = {
