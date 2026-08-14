@@ -13,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import {
   ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger,
 } from "@/components/ui/context-menu";
-import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
+import { ConfirmDialog } from "@/components/photowall/ConfirmDialog";
 import { assetUrl, hashBlob, putAsset, deleteAsset } from "@/lib/photowall/store";
 import { LAYOUTS, TEMPLATES, TEXT_PRESETS, photosPerPage } from "@/lib/photowall/presets";
 import { ASPECTS, defaultIntro, type LayoutKey, type PWPhoto, type PWText, type TextKind } from "@/lib/photowall/types";
