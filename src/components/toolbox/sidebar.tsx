@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 
 const MAIN = [
   { labelKey: "nav.home", to: "/app", icon: "Home" },
+  { labelKey: "nav.resources", to: "/app/resources", icon: "Globe" },
   { labelKey: "nav.tools", to: "/app/tools", icon: "LayoutGrid" },
   { labelKey: "nav.favorites", to: "/app/favorites", icon: "Star" },
   { labelKey: "nav.data", to: "/app/data", icon: "Database" },
