@@ -9,11 +9,13 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { useFavorites, useRecents, useTools } from "@/hooks/use-workspace";
+import { useResourceCategories, useResources } from "@/hooks/use-resources";
 import { useT, type TranslationKey } from "@/i18n";
 import { ToolIcon } from "./icon";
 
 const PAGES: { labelKey: TranslationKey; to: string; icon: string }[] = [
   { labelKey: "nav.home", to: "/app", icon: "Home" },
+  { labelKey: "nav.resources", to: "/app/resources", icon: "Globe" },
   { labelKey: "nav.tools", to: "/app/tools", icon: "LayoutGrid" },
   { labelKey: "nav.favorites", to: "/app/favorites", icon: "Star" },
   { labelKey: "nav.data", to: "/app/data", icon: "Database" },
@@ -30,6 +32,8 @@ export function CommandBar() {
   const { data: tools = [] } = useTools();
   const { data: favorites = [] } = useFavorites();
   const { data: recents = [] } = useRecents();
+  const { data: resources = [] } = useResources();
+  const { data: resourceCategories = [] } = useResourceCategories();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -122,6 +126,28 @@ export function CommandBar() {
               {t(page.labelKey)}
             </CommandItem>
           ))}
+        </CommandGroup>
+        <CommandGroup heading={t("cmd.websites")}>
+          {resources.map((resource) => {
+            const category = resourceCategories.find((c) => c.id === resource.category_id);
+            return (
+              <CommandItem
+                key={resource.id}
+                value={`web ${resource.name} ${category?.name ?? ""} ${resource.description ?? ""} ${resource.tags.join(" ")}`}
+                onSelect={() =>
+                  go(() => window.open(resource.url, "_blank", "noopener,noreferrer"))
+                }
+              >
+                {resource.icon_url ? (
+                  <img src={resource.icon_url} alt="" className="size-4 rounded" />
+                ) : (
+                  <ToolIcon name="Globe" className="size-4" />
+                )}
+                {resource.name}
+                <span className="ml-auto text-xs text-muted-foreground">{category?.name}</span>
+              </CommandItem>
+            );
+          })}
         </CommandGroup>
       </CommandList>
     </CommandDialog>
