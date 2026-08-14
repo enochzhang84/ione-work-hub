@@ -26,6 +26,7 @@ import { Route as AuthenticatedAppAiRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedAppDataRouteImport } from './routes/_authenticated/app.data'
 import { Route as AuthenticatedAppFavoritesRouteImport } from './routes/_authenticated/app.favorites'
 import { Route as AuthenticatedAppRecentRouteImport } from './routes/_authenticated/app.recent'
+import { Route as AuthenticatedAppResourcesRouteImport } from './routes/_authenticated/app.resources'
 import { Route as AuthenticatedAppSettingsRouteImport } from './routes/_authenticated/app.settings'
 import { Route as AuthenticatedAppTemplatesRouteImport } from './routes/_authenticated/app.templates'
 import { Route as AuthenticatedAppToolsIndexRouteImport } from './routes/_authenticated/app.tools.index'
@@ -122,6 +123,12 @@ const AuthenticatedAppRecentRoute = AuthenticatedAppRecentRouteImport.update({
   path: '/recent',
   getParentRoute: () => AuthenticatedAppRoute,
 } as any)
+const AuthenticatedAppResourcesRoute =
+  AuthenticatedAppResourcesRouteImport.update({
+    id: '/resources',
+    path: '/resources',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
 const AuthenticatedAppSettingsRoute =
   AuthenticatedAppSettingsRouteImport.update({
     id: '/settings',
@@ -180,6 +187,7 @@ export interface FileRoutesByFullPath {
   '/app/data': typeof AuthenticatedAppDataRoute
   '/app/favorites': typeof AuthenticatedAppFavoritesRoute
   '/app/recent': typeof AuthenticatedAppRecentRoute
+  '/app/resources': typeof AuthenticatedAppResourcesRoute
   '/app/settings': typeof AuthenticatedAppSettingsRoute
   '/app/templates': typeof AuthenticatedAppTemplatesRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
@@ -203,6 +211,7 @@ export interface FileRoutesByTo {
   '/app/data': typeof AuthenticatedAppDataRoute
   '/app/favorites': typeof AuthenticatedAppFavoritesRoute
   '/app/recent': typeof AuthenticatedAppRecentRoute
+  '/app/resources': typeof AuthenticatedAppResourcesRoute
   '/app/settings': typeof AuthenticatedAppSettingsRoute
   '/app/templates': typeof AuthenticatedAppTemplatesRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
@@ -229,6 +238,7 @@ export interface FileRoutesById {
   '/_authenticated/app/data': typeof AuthenticatedAppDataRoute
   '/_authenticated/app/favorites': typeof AuthenticatedAppFavoritesRoute
   '/_authenticated/app/recent': typeof AuthenticatedAppRecentRoute
+  '/_authenticated/app/resources': typeof AuthenticatedAppResourcesRoute
   '/_authenticated/app/settings': typeof AuthenticatedAppSettingsRoute
   '/_authenticated/app/templates': typeof AuthenticatedAppTemplatesRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
@@ -256,6 +266,7 @@ export interface FileRouteTypes {
     | '/app/data'
     | '/app/favorites'
     | '/app/recent'
+    | '/app/resources'
     | '/app/settings'
     | '/app/templates'
     | '/admin/'
@@ -279,6 +290,7 @@ export interface FileRouteTypes {
     | '/app/data'
     | '/app/favorites'
     | '/app/recent'
+    | '/app/resources'
     | '/app/settings'
     | '/app/templates'
     | '/admin'
@@ -304,6 +316,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/data'
     | '/_authenticated/app/favorites'
     | '/_authenticated/app/recent'
+    | '/_authenticated/app/resources'
     | '/_authenticated/app/settings'
     | '/_authenticated/app/templates'
     | '/_authenticated/admin/'
@@ -443,6 +456,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppRecentRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/app/resources': {
+      id: '/_authenticated/app/resources'
+      path: '/resources'
+      fullPath: '/app/resources'
+      preLoaderRoute: typeof AuthenticatedAppResourcesRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
     '/_authenticated/app/settings': {
       id: '/_authenticated/app/settings'
       path: '/settings'
@@ -539,6 +559,7 @@ interface AuthenticatedAppRouteChildren {
   AuthenticatedAppDataRoute: typeof AuthenticatedAppDataRoute
   AuthenticatedAppFavoritesRoute: typeof AuthenticatedAppFavoritesRoute
   AuthenticatedAppRecentRoute: typeof AuthenticatedAppRecentRoute
+  AuthenticatedAppResourcesRoute: typeof AuthenticatedAppResourcesRoute
   AuthenticatedAppSettingsRoute: typeof AuthenticatedAppSettingsRoute
   AuthenticatedAppTemplatesRoute: typeof AuthenticatedAppTemplatesRoute
   AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
@@ -552,6 +573,7 @@ const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
   AuthenticatedAppDataRoute: AuthenticatedAppDataRoute,
   AuthenticatedAppFavoritesRoute: AuthenticatedAppFavoritesRoute,
   AuthenticatedAppRecentRoute: AuthenticatedAppRecentRoute,
+  AuthenticatedAppResourcesRoute: AuthenticatedAppResourcesRoute,
   AuthenticatedAppSettingsRoute: AuthenticatedAppSettingsRoute,
   AuthenticatedAppTemplatesRoute: AuthenticatedAppTemplatesRoute,
   AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
