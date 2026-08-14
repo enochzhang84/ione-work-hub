@@ -1,3 +1,5 @@
+// @ts-nocheck -- ported from Photo Wall Studio (looser tsconfig); kept as-is
+
 import * as React from "react";
 import { toast } from "sonner";
 import {

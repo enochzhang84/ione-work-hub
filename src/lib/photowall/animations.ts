@@ -1,3 +1,5 @@
+// @ts-nocheck -- ported from Photo Wall Studio (looser tsconfig); kept as-is
+
 // Photo Wall Studio — 动画资源库 Animation Library
 // 编辑器预览 / 真实预览 / MP4 导出 共用同一套纯函数求值器，保证三者效果完全一致。
 

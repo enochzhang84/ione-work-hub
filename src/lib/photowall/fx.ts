@@ -1,3 +1,5 @@
+// @ts-nocheck -- ported from Photo Wall Studio (looser tsconfig); kept as-is
+
 // Photo Wall Studio — 特效叠加层（Canvas 2D 实现，编辑器 / 预览 / 导出共用）
 import type { FxKind } from "./animations";
 

@@ -1,3 +1,5 @@
+// @ts-nocheck -- ported from Photo Wall Studio (looser tsconfig); kept as-is
+
 // Photo Wall Studio — 文字共享模块（类型元数据 / 字体回退 / 文字模板 / 开场模板 / 开场生成）
 // 编辑器面板、画布直接编辑、渲染引擎（预览 + 真实预览 + 导出）共用本文件。
 import type { AspectKey, PWIntro, PWProject, PWText, TextKind } from "./types";

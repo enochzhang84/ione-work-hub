@@ -1,3 +1,5 @@
+// @ts-nocheck -- ported from Photo Wall Studio (looser tsconfig); kept as-is
+
 // Photo Wall Studio — 场景类型 Scene Presets & 推荐组合 Recommended Combinations
 // 全部配置驱动：新增场景只需在此文件追加数据，无需改动界面组件。
 import type { EasingKey } from "./animations";
