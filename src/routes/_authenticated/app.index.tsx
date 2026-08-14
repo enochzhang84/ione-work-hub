@@ -120,10 +120,25 @@ function Dashboard() {
         <GlobalSearch />
       </div>
 
-      <Section title={t("dashboard.recent")} to="/app/recent">
-        {null}
-      </Section>
-      {null}
+      {quickWebsites.length ? (
+        <Section title={t("dashboard.quickWebsites")} to="/app/resources">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+            {quickWebsites.map((resource) => (
+              <ResourceCard
+                key={resource.id}
+                resource={resource}
+                categoryName={
+                  resourceCategories.find((c) => c.id === resource.category_id)?.name
+                }
+                isFavorite={resourceFavorites.includes(resource.id)}
+                onToggleFavorite={(id, isFavorite) => toggleResource.mutate({ id, isFavorite })}
+                onVisit={(id) => trackResource.mutate(id)}
+              />
+            ))}
+          </div>
+        </Section>
+      ) : null}
+
       <Section title={t("dashboard.recent")} to="/app/recent">
         {recentTools.length ? (
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
