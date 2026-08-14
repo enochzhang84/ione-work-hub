@@ -143,6 +143,162 @@ export type Database = {
         }
         Relationships: []
       }
+      resource_categories: {
+        Row: {
+          created_at: string
+          description_en: string | null
+          description_zh: string | null
+          icon: string | null
+          id: string
+          is_enabled: boolean
+          name_en: string
+          name_zh: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description_en?: string | null
+          description_zh?: string | null
+          icon?: string | null
+          id?: string
+          is_enabled?: boolean
+          name_en: string
+          name_zh: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description_en?: string | null
+          description_zh?: string | null
+          icon?: string | null
+          id?: string
+          is_enabled?: boolean
+          name_en?: string
+          name_zh?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      resource_favorites: {
+        Row: {
+          created_at: string
+          id: string
+          resource_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          resource_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          resource_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "resource_favorites_resource_id_fkey"
+            columns: ["resource_id"]
+            isOneToOne: false
+            referencedRelation: "resources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      resource_history: {
+        Row: {
+          id: string
+          resource_id: string
+          user_id: string
+          visit_count: number
+          visited_at: string
+        }
+        Insert: {
+          id?: string
+          resource_id: string
+          user_id: string
+          visit_count?: number
+          visited_at?: string
+        }
+        Update: {
+          id?: string
+          resource_id?: string
+          user_id?: string
+          visit_count?: number
+          visited_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "resource_history_resource_id_fkey"
+            columns: ["resource_id"]
+            isOneToOne: false
+            referencedRelation: "resources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      resources: {
+        Row: {
+          category_id: string | null
+          created_at: string
+          description_en: string | null
+          description_zh: string | null
+          icon_url: string | null
+          id: string
+          is_enabled: boolean
+          is_featured: boolean
+          name: string
+          sort_order: number
+          tags: string[]
+          updated_at: string
+          url: string
+        }
+        Insert: {
+          category_id?: string | null
+          created_at?: string
+          description_en?: string | null
+          description_zh?: string | null
+          icon_url?: string | null
+          id?: string
+          is_enabled?: boolean
+          is_featured?: boolean
+          name: string
+          sort_order?: number
+          tags?: string[]
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          category_id?: string | null
+          created_at?: string
+          description_en?: string | null
+          description_zh?: string | null
+          icon_url?: string | null
+          id?: string
+          is_enabled?: boolean
+          is_featured?: boolean
+          name?: string
+          sort_order?: number
+          tags?: string[]
+          updated_at?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "resources_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "resource_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       templates: {
         Row: {
           category: string
