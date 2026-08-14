@@ -1,21 +1,26 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useRouterState } from "@tanstack/react-router";
 import { CommandBar } from "@/components/toolbox/command-bar";
 import { Sidebar } from "@/components/toolbox/sidebar";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/app")({
   component: AppLayout,
 });
 
+/** The Web Directory is a full-width launchpad: it brings its own chrome. */
 function AppLayout() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const fullWidth = pathname.startsWith("/app/resources");
+
   return (
     <div className="flex min-h-screen bg-background">
-      <Sidebar />
+      {fullWidth ? null : <Sidebar />}
       <div className="min-w-0 flex-1">
-        <div className="content-shell px-5 py-8 md:px-10 md:py-10">
+        <div className={cn(!fullWidth && "content-shell px-5 py-8 md:px-10 md:py-10")}>
           <Outlet />
         </div>
       </div>
-      <CommandBar />
+      {fullWidth ? null : <CommandBar />}
     </div>
   );
 }
