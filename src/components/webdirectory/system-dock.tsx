@@ -7,6 +7,7 @@ import { useT } from "@/i18n";
 
 const TOOL_LINKS = [
   { to: "/app", labelEn: "Home", icon: "Home" },
+  { to: "/app/resources", labelEn: "Web Directory", icon: "Globe" },
   { to: "/app/tools", labelEn: "All Tools", icon: "LayoutGrid" },
   { to: "/app/favorites", labelEn: "Favorites", icon: "Star" },
   { to: "/app/data", labelEn: "My Data", icon: "Database" },
@@ -17,6 +18,7 @@ const TOOL_LINKS = [
 
 const LABEL_KEYS = {
   "/app": "nav.home",
+  "/app/resources": "nav.resources",
   "/app/tools": "nav.tools",
   "/app/favorites": "nav.favorites",
   "/app/data": "nav.data",

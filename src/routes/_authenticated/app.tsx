@@ -7,10 +7,11 @@ export const Route = createFileRoute("/_authenticated/app")({
   component: AppLayout,
 });
 
-/** The Web Directory is a full-width launchpad: it brings its own chrome. */
+/** Home and the Web Directory are full-width launchpads: they bring their own chrome. */
 function AppLayout() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const fullWidth = pathname.startsWith("/app/resources");
+  const fullWidth =
+    pathname.startsWith("/app/resources") || pathname === "/app" || pathname === "/app/";
 
   return (
     <div className="flex min-h-screen bg-background">
