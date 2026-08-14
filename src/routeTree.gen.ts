@@ -23,6 +23,7 @@ import { Route as AuthenticatedAdminTemplatesRouteImport } from './routes/_authe
 import { Route as AuthenticatedAdminToolsRouteImport } from './routes/_authenticated/admin.tools'
 import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authenticated/admin.users'
 import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticated/app.index'
+import { Route as AuthenticatedAppAccountRouteImport } from './routes/_authenticated/app.account'
 import { Route as AuthenticatedAppAiRouteImport } from './routes/_authenticated/app.ai'
 import { Route as AuthenticatedAppDataRouteImport } from './routes/_authenticated/app.data'
 import { Route as AuthenticatedAppFavoritesRouteImport } from './routes/_authenticated/app.favorites'
@@ -109,6 +110,11 @@ const AuthenticatedAppIndexRoute = AuthenticatedAppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAppRoute,
 } as any)
+const AuthenticatedAppAccountRoute = AuthenticatedAppAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => AuthenticatedAppRoute,
+} as any)
 const AuthenticatedAppAiRoute = AuthenticatedAppAiRouteImport.update({
   id: '/ai',
   path: '/ai',
@@ -191,6 +197,7 @@ export interface FileRoutesByFullPath {
   '/admin/templates': typeof AuthenticatedAdminTemplatesRoute
   '/admin/tools': typeof AuthenticatedAdminToolsRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
+  '/app/account': typeof AuthenticatedAppAccountRoute
   '/app/ai': typeof AuthenticatedAppAiRoute
   '/app/data': typeof AuthenticatedAppDataRoute
   '/app/favorites': typeof AuthenticatedAppFavoritesRoute
@@ -216,6 +223,7 @@ export interface FileRoutesByTo {
   '/admin/templates': typeof AuthenticatedAdminTemplatesRoute
   '/admin/tools': typeof AuthenticatedAdminToolsRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
+  '/app/account': typeof AuthenticatedAppAccountRoute
   '/app/ai': typeof AuthenticatedAppAiRoute
   '/app/data': typeof AuthenticatedAppDataRoute
   '/app/favorites': typeof AuthenticatedAppFavoritesRoute
@@ -244,6 +252,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/templates': typeof AuthenticatedAdminTemplatesRoute
   '/_authenticated/admin/tools': typeof AuthenticatedAdminToolsRoute
   '/_authenticated/admin/users': typeof AuthenticatedAdminUsersRoute
+  '/_authenticated/app/account': typeof AuthenticatedAppAccountRoute
   '/_authenticated/app/ai': typeof AuthenticatedAppAiRoute
   '/_authenticated/app/data': typeof AuthenticatedAppDataRoute
   '/_authenticated/app/favorites': typeof AuthenticatedAppFavoritesRoute
@@ -273,6 +282,7 @@ export interface FileRouteTypes {
     | '/admin/templates'
     | '/admin/tools'
     | '/admin/users'
+    | '/app/account'
     | '/app/ai'
     | '/app/data'
     | '/app/favorites'
@@ -298,6 +308,7 @@ export interface FileRouteTypes {
     | '/admin/templates'
     | '/admin/tools'
     | '/admin/users'
+    | '/app/account'
     | '/app/ai'
     | '/app/data'
     | '/app/favorites'
@@ -325,6 +336,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/templates'
     | '/_authenticated/admin/tools'
     | '/_authenticated/admin/users'
+    | '/_authenticated/app/account'
     | '/_authenticated/app/ai'
     | '/_authenticated/app/data'
     | '/_authenticated/app/favorites'
@@ -446,6 +458,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/app/'
       preLoaderRoute: typeof AuthenticatedAppIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/app/account': {
+      id: '/_authenticated/app/account'
+      path: '/account'
+      fullPath: '/app/account'
+      preLoaderRoute: typeof AuthenticatedAppAccountRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
     '/_authenticated/app/ai': {
@@ -577,6 +596,7 @@ const AuthenticatedAppToolsPhotoWallRouteWithChildren =
   )
 
 interface AuthenticatedAppRouteChildren {
+  AuthenticatedAppAccountRoute: typeof AuthenticatedAppAccountRoute
   AuthenticatedAppAiRoute: typeof AuthenticatedAppAiRoute
   AuthenticatedAppDataRoute: typeof AuthenticatedAppDataRoute
   AuthenticatedAppFavoritesRoute: typeof AuthenticatedAppFavoritesRoute
@@ -591,6 +611,7 @@ interface AuthenticatedAppRouteChildren {
 }
 
 const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
+  AuthenticatedAppAccountRoute: AuthenticatedAppAccountRoute,
   AuthenticatedAppAiRoute: AuthenticatedAppAiRoute,
   AuthenticatedAppDataRoute: AuthenticatedAppDataRoute,
   AuthenticatedAppFavoritesRoute: AuthenticatedAppFavoritesRoute,
