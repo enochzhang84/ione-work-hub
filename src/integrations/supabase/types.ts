@@ -478,6 +478,145 @@ export type Database = {
         }
         Relationships: []
       }
+      user_quick_apps: {
+        Row: {
+          created_at: string
+          icon: string | null
+          id: string
+          item_id: string | null
+          item_type: string
+          name: string
+          name_zh: string | null
+          sort_order: number
+          updated_at: string
+          url: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          icon?: string | null
+          id?: string
+          item_id?: string | null
+          item_type: string
+          name: string
+          name_zh?: string | null
+          sort_order?: number
+          updated_at?: string
+          url?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          icon?: string | null
+          id?: string
+          item_id?: string | null
+          item_type?: string
+          name?: string
+          name_zh?: string | null
+          sort_order?: number
+          updated_at?: string
+          url?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_resource_prefs: {
+        Row: {
+          created_at: string
+          id: string
+          is_hidden: boolean
+          resource_id: string
+          sort_order: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_hidden?: boolean
+          resource_id: string
+          sort_order?: number | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_hidden?: boolean
+          resource_id?: string
+          sort_order?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_resource_prefs_resource_id_fkey"
+            columns: ["resource_id"]
+            isOneToOne: false
+            referencedRelation: "resources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_resources: {
+        Row: {
+          category_id: string | null
+          created_at: string
+          description_en: string | null
+          description_zh: string | null
+          group_id: string | null
+          icon_url: string | null
+          id: string
+          is_hidden: boolean
+          name: string
+          sort_order: number
+          tags: string[]
+          updated_at: string
+          url: string
+          user_id: string
+        }
+        Insert: {
+          category_id?: string | null
+          created_at?: string
+          description_en?: string | null
+          description_zh?: string | null
+          group_id?: string | null
+          icon_url?: string | null
+          id?: string
+          is_hidden?: boolean
+          name: string
+          sort_order?: number
+          tags?: string[]
+          updated_at?: string
+          url: string
+          user_id: string
+        }
+        Update: {
+          category_id?: string | null
+          created_at?: string
+          description_en?: string | null
+          description_zh?: string | null
+          group_id?: string | null
+          icon_url?: string | null
+          id?: string
+          is_hidden?: boolean
+          name?: string
+          sort_order?: number
+          tags?: string[]
+          updated_at?: string
+          url?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_resources_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "resource_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string
