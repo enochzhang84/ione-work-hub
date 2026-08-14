@@ -96,7 +96,10 @@ export function useDirectorySites() {
         description: r.description,
         tags: r.tags ?? [],
         is_featured: r.is_featured,
-        order: prefMap.get(r.id)?.sort_order ?? 100000 + r.sort_order,
+        // Personal order wins; otherwise featured everyday sites lead the launchpad.
+        order:
+          prefMap.get(r.id)?.sort_order ??
+          (r.is_featured ? r.sort_order : 100000 + r.sort_order),
       }));
     const userSites: DirectorySite[] = mine
       .filter((r) => !r.is_hidden)
