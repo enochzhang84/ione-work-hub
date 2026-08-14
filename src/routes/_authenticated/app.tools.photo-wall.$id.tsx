@@ -38,7 +38,7 @@ function EditorPage() {
 
   if (missing) {
     return (
-      <div className="grid h-[100dvh] place-items-center bg-[#0e1117] text-white/70">
+      <div className="fixed inset-0 z-50 grid place-items-center bg-[#0e1117] text-white/70">
         <div className="text-center">
           <p className="text-sm">项目不存在或已被删除。</p>
           <button className="mt-3 text-sm text-primary underline" onClick={() => navigate({ to: "/app/tools/photo-wall" })}>
@@ -51,11 +51,15 @@ function EditorPage() {
 
   if (!project) {
     return (
-      <div className="grid h-[100dvh] place-items-center bg-[#0e1117]">
+      <div className="fixed inset-0 z-50 grid place-items-center bg-[#0e1117]">
         <Loader2 className="h-6 w-6 animate-spin text-primary" />
       </div>
     );
   }
 
-  return <StudioEditor initial={project} />;
+  return (
+    <div className="fixed inset-0 z-50">
+      <StudioEditor initial={project} />
+    </div>
+  );
 }
