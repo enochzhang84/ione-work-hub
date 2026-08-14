@@ -296,9 +296,7 @@ export const en = {
   "tool.profit.profit": "Profit",
   "tool.profit.margin": "Margin %",
   "tool.profit.markup": "Markup %",
-};
 
-const resourcesEn = {
   "nav.resources": "Web Directory",
   "res.title": "Web Directory",
   "res.desc": "Every website you need, in one workspace.",
@@ -342,8 +340,6 @@ const resourcesEn = {
   "admin.resources.filterCategory": "Filter by category",
   "admin.resources.empty": "Nothing here yet",
 };
-
-Object.assign(en, resourcesEn);
 
 export type TranslationKey = keyof typeof en;
 
