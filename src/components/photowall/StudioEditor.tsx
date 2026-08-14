@@ -199,7 +199,7 @@ export function StudioEditor({ initial }: { initial: PWProject }) {
         <div className="flex h-[100dvh] flex-col overflow-hidden bg-[#0e1117]">
           {/* 顶部工具栏 */}
           <header className="flex h-14 shrink-0 items-center gap-3 border-b border-white/10 bg-[#12151c] px-3 text-white">
-            <Button variant="ghost" size="sm" className="gap-1 text-white/70 hover:bg-white/10 hover:text-white" onClick={() => navigate({ to: "/tools/photo-wall" })}>
+            <Button variant="ghost" size="sm" className="gap-1 text-white/70 hover:bg-white/10 hover:text-white" onClick={() => navigate({ to: "/app/tools/photo-wall" })}>
               <ChevronLeft className="h-4 w-4" /> 返回
             </Button>
             <Input
@@ -281,7 +281,7 @@ export function StudioEditor({ initial }: { initial: PWProject }) {
                   <DropdownMenuItem onClick={() => setPanel("export")}>打开导出设置…</DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
-              <IconBtn tip="关闭" onClick={() => navigate({ to: "/tools/photo-wall" })}><X className="h-4 w-4" /></IconBtn>
+              <IconBtn tip="关闭" onClick={() => navigate({ to: "/app/tools/photo-wall" })}><X className="h-4 w-4" /></IconBtn>
 
             </div>
           </header>
