@@ -121,6 +121,10 @@ function Dashboard() {
       </div>
 
       <Section title={t("dashboard.recent")} to="/app/recent">
+        {null}
+      </Section>
+      {null}
+      <Section title={t("dashboard.recent")} to="/app/recent">
         {recentTools.length ? (
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {recentTools.map((tool) => (
