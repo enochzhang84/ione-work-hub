@@ -71,7 +71,7 @@ function PhotoWallHome() {
             ? "批量图片、模板、文字与经文、背景音乐、动画布局、时间轴与 MP4 导出。"
             : "Batch photos, templates, text, music, animated layouts, timeline and MP4 export."
         }
-        action={
+        actions={
           <Button className="gap-2" onClick={() => void create("16:9")}>
             <Plus className="size-4" /> {zh ? "新建项目" : "New project"}
           </Button>

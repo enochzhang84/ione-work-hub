@@ -31,6 +31,7 @@ import { Route as AuthenticatedAppTemplatesRouteImport } from './routes/_authent
 import { Route as AuthenticatedAppToolsIndexRouteImport } from './routes/_authenticated/app.tools.index'
 import { Route as AuthenticatedAppToolsSlugRouteImport } from './routes/_authenticated/app.tools.$slug'
 import { Route as AuthenticatedAppToolsPhotoWallRouteImport } from './routes/_authenticated/app.tools.photo-wall'
+import { Route as AuthenticatedAppToolsPhotoWallIndexRouteImport } from './routes/_authenticated/app.tools.photo-wall.index'
 import { Route as AuthenticatedAppToolsPhotoWallIdRouteImport } from './routes/_authenticated/app.tools.photo-wall.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -151,6 +152,12 @@ const AuthenticatedAppToolsPhotoWallRoute =
     path: '/tools/photo-wall',
     getParentRoute: () => AuthenticatedAppRoute,
   } as any)
+const AuthenticatedAppToolsPhotoWallIndexRoute =
+  AuthenticatedAppToolsPhotoWallIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedAppToolsPhotoWallRoute,
+  } as any)
 const AuthenticatedAppToolsPhotoWallIdRoute =
   AuthenticatedAppToolsPhotoWallIdRouteImport.update({
     id: '/$id',
@@ -181,6 +188,7 @@ export interface FileRoutesByFullPath {
   '/app/tools/photo-wall': typeof AuthenticatedAppToolsPhotoWallRouteWithChildren
   '/app/tools/': typeof AuthenticatedAppToolsIndexRoute
   '/app/tools/photo-wall/$id': typeof AuthenticatedAppToolsPhotoWallIdRoute
+  '/app/tools/photo-wall/': typeof AuthenticatedAppToolsPhotoWallIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -200,9 +208,9 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/app': typeof AuthenticatedAppIndexRoute
   '/app/tools/$slug': typeof AuthenticatedAppToolsSlugRoute
-  '/app/tools/photo-wall': typeof AuthenticatedAppToolsPhotoWallRouteWithChildren
   '/app/tools': typeof AuthenticatedAppToolsIndexRoute
   '/app/tools/photo-wall/$id': typeof AuthenticatedAppToolsPhotoWallIdRoute
+  '/app/tools/photo-wall': typeof AuthenticatedAppToolsPhotoWallIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -229,6 +237,7 @@ export interface FileRoutesById {
   '/_authenticated/app/tools/photo-wall': typeof AuthenticatedAppToolsPhotoWallRouteWithChildren
   '/_authenticated/app/tools/': typeof AuthenticatedAppToolsIndexRoute
   '/_authenticated/app/tools/photo-wall/$id': typeof AuthenticatedAppToolsPhotoWallIdRoute
+  '/_authenticated/app/tools/photo-wall/': typeof AuthenticatedAppToolsPhotoWallIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -255,6 +264,7 @@ export interface FileRouteTypes {
     | '/app/tools/photo-wall'
     | '/app/tools/'
     | '/app/tools/photo-wall/$id'
+    | '/app/tools/photo-wall/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -274,9 +284,9 @@ export interface FileRouteTypes {
     | '/admin'
     | '/app'
     | '/app/tools/$slug'
-    | '/app/tools/photo-wall'
     | '/app/tools'
     | '/app/tools/photo-wall/$id'
+    | '/app/tools/photo-wall'
   id:
     | '__root__'
     | '/'
@@ -302,6 +312,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/tools/photo-wall'
     | '/_authenticated/app/tools/'
     | '/_authenticated/app/tools/photo-wall/$id'
+    | '/_authenticated/app/tools/photo-wall/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -467,6 +478,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppToolsPhotoWallRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/app/tools/photo-wall/': {
+      id: '/_authenticated/app/tools/photo-wall/'
+      path: '/'
+      fullPath: '/app/tools/photo-wall/'
+      preLoaderRoute: typeof AuthenticatedAppToolsPhotoWallIndexRouteImport
+      parentRoute: typeof AuthenticatedAppToolsPhotoWallRoute
+    }
     '/_authenticated/app/tools/photo-wall/$id': {
       id: '/_authenticated/app/tools/photo-wall/$id'
       path: '/$id'
@@ -500,12 +518,15 @@ const AuthenticatedAdminRouteWithChildren =
 
 interface AuthenticatedAppToolsPhotoWallRouteChildren {
   AuthenticatedAppToolsPhotoWallIdRoute: typeof AuthenticatedAppToolsPhotoWallIdRoute
+  AuthenticatedAppToolsPhotoWallIndexRoute: typeof AuthenticatedAppToolsPhotoWallIndexRoute
 }
 
 const AuthenticatedAppToolsPhotoWallRouteChildren: AuthenticatedAppToolsPhotoWallRouteChildren =
   {
     AuthenticatedAppToolsPhotoWallIdRoute:
       AuthenticatedAppToolsPhotoWallIdRoute,
+    AuthenticatedAppToolsPhotoWallIndexRoute:
+      AuthenticatedAppToolsPhotoWallIndexRoute,
   }
 
 const AuthenticatedAppToolsPhotoWallRouteWithChildren =
