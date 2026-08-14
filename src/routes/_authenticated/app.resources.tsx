@@ -59,6 +59,7 @@ function WebDirectory() {
   const [tab, setTab] = useState<"all" | "favorites" | { categoryId: string }>("all");
   const [showAllCategories, setShowAllCategories] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [showAllSites, setShowAllSites] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingSite, setEditingSite] = useState<UserResourceRow | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -127,6 +128,10 @@ function WebDirectory() {
     next.splice(to, 0, moved);
     reorder.mutate(next, { onSuccess: () => toast.success(t("wd.orderSaved")) });
   };
+
+  // The launchpad stays calm by default: a focused first screen, expandable on demand.
+  const collapsed = tab === "all" && !query.trim() && !showAllSites;
+  const visibleSites = collapsed ? filtered.slice(0, 24) : filtered;
 
   const shownCategories = showAllCategories
     ? categories
@@ -245,7 +250,7 @@ function WebDirectory() {
         <section className="mt-8">
           {filtered.length ? (
             <div className="flex flex-wrap justify-start gap-2">
-              {filtered.map((site) => (
+              {visibleSites.map((site) => (
                 <SiteTile
                   key={site.key}
                   site={site}
@@ -311,6 +316,15 @@ function WebDirectory() {
                 </span>
                 <span className="text-[12px] font-medium leading-tight">{t("wd.addWebsite")}</span>
               </button>
+              {tab === "all" && !query.trim() && filtered.length > 24 ? (
+                <button
+                  type="button"
+                  onClick={() => setShowAllSites((v) => !v)}
+                  className="my-auto ml-2 rounded-full border border-border bg-card px-3.5 py-2 text-xs font-medium text-muted-foreground shadow-soft transition-colors hover:text-foreground"
+                >
+                  {showAllSites ? t("res.all") : `${t("wd.more")} · ${filtered.length}`}
+                </button>
+              ) : null}
             </div>
           ) : (
             <p className="py-10 text-center text-sm text-muted-foreground">{t("wd.noSites")}</p>
