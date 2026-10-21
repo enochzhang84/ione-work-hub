@@ -34,18 +34,18 @@ async function list<T>(context: Context, kind: string, pageId?: string): Promise
   if (error) throw new Error(error.message);
   return (data ?? []).map(row => ({ ...(typeof row.fields === 'object' && row.fields !== null ? row.fields : {}), id: row.id })) as T[];
 }
-async function save(context: Context, kind: string, input: { id?: string; title: string; [key: string]: unknown }) {
+async function save(context: Context, kind: string, input: { id?: string | undefined; title: string; [key: string]: unknown }) {
   await ensureAdmin(context);
   const { id, ...fields } = input;
-  if (typeof fields.page_id === 'string') await owned(context, fields.page_id, CMS_KINDS.page);
-  if (typeof fields.category_id === 'string') {
-    const category = await owned(context, fields.category_id, CMS_KINDS.category);
-    if (typeof category.fields !== 'object' || !category.fields || Array.isArray(category.fields) || category.fields.page_id !== fields.page_id) throw new Error('Category belongs to a different page');
+  if (typeof fields['page_id'] === 'string') await owned(context, fields['page_id'], CMS_KINDS.page);
+  if (typeof fields['category_id'] === 'string') {
+    const category = await owned(context, fields['category_id'], CMS_KINDS.category);
+    if (typeof category.fields !== 'object' || !category.fields || Array.isArray(category.fields) || category.fields['page_id'] !== fields['page_id']) throw new Error('Category belongs to a different page');
   }
-  if (typeof fields.parent_id === 'string') {
-    if (fields.parent_id === id) throw new Error('A tool cannot be its own parent');
-    const parent = await owned(context, fields.parent_id, CMS_KINDS.item);
-    if (typeof parent.fields !== 'object' || !parent.fields || Array.isArray(parent.fields) || parent.fields.page_id !== fields.page_id || parent.fields.parent_id) throw new Error('Invalid parent tool');
+  if (typeof fields['parent_id'] === 'string') {
+    if (fields['parent_id'] === id) throw new Error('A tool cannot be its own parent');
+    const parent = await owned(context, fields['parent_id'], CMS_KINDS.item);
+    if (typeof parent.fields !== 'object' || !parent.fields || Array.isArray(parent.fields) || parent.fields['page_id'] !== fields['page_id'] || parent.fields['parent_id']) throw new Error('Invalid parent tool');
   }
   if (id) {
     await owned(context, id, kind);

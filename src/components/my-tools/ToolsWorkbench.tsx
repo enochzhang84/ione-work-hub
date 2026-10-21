@@ -103,7 +103,8 @@ export function ToolsWorkbenchPage() {
   const [pageId, setPageId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!pageId && toolsPages.length > 0) setPageId(toolsPages[0].id);
+    const firstPage = toolsPages[0];
+    if (!pageId && firstPage) setPageId(firstPage.id);
   }, [toolsPages, pageId]);
 
   if (pagesQ.isLoading) {
@@ -173,9 +174,10 @@ function ToolsWorkbench({ pageId }: { pageId: string }) {
 
   useEffect(() => {
     // auto-select first category when data loads
-    if (selection.kind === "none" && cats.length > 0) {
-      setSelection({ kind: "category", id: cats[0].id });
-      setOpenCat((s) => ({ ...s, [cats[0].id]: true }));
+    const firstCategory = cats[0];
+    if (selection.kind === "none" && firstCategory) {
+      setSelection({ kind: "category", id: firstCategory.id });
+      setOpenCat((s) => ({ ...s, [firstCategory.id]: true }));
     }
   }, [cats, selection]);
 
@@ -249,6 +251,7 @@ function ToolsWorkbench({ pageId }: { pageId: string }) {
     if (j < 0 || j >= cats.length) return;
     const a = cats[idx];
     const b = cats[j];
+    if (!a || !b) return;
     mCat.mutate({ data: catPayload(a, pageId, { sort_order: b.sort_order }) });
     mCat.mutate({ data: catPayload(b, pageId, { sort_order: a.sort_order }) });
   }
@@ -257,6 +260,7 @@ function ToolsWorkbench({ pageId }: { pageId: string }) {
     if (j < 0 || j >= catItems.length) return;
     const a = catItems[idx];
     const b = catItems[j];
+    if (!a || !b) return;
     mItem.mutate({ data: itemPayload(a, pageId, { sort_order: b.sort_order }) });
     mItem.mutate({ data: itemPayload(b, pageId, { sort_order: a.sort_order }) });
   }

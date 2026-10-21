@@ -29,6 +29,7 @@ export const downloadModuleExport = createServerFn({method:'POST'})
     if (modules.reduce((sum,m)=>sum+m.bytes,0) > 7_000_000) throw new Error('所选包过大，请分批导出。');
     if (modules.length === 1) {
       const module = modules[0];
+      if (!module) throw new Error('未选择模块。');
       const base64 = exportPayloads[module.id];
       if (!base64) throw new Error('导出包不可用，请重新生成清单。');
       return {base64,filename:`${module.id}-source.zip`};
