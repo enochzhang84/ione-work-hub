@@ -4,5 +4,5 @@
 - [x] Preserve /admin/tools enabled/Pro behavior; add isolated /admin/my-tools with source directory workbench, module reviews and single/batch exports.
 - [x] Integrate current admin access, shared components and Quick Apps shortcut without schema changes.
 - [x] Verify both pages, existing switches with persisted changes/restoration, shortcut, real directory CRUD/readback, source checksums, dependencies, exports and mobile layout.
-- [ ] Review the user's migration document — blocked: no attachment was received.
-- [ ] Import source directory records — blocked: source private database records require a CSV export uploaded by the user.
+- [x] Verify the uploaded migration bundle `LioneApps-MyTools-Migration-v1.0.zip`: archive SHA-256 matched, all manifest per-file checksums passed, 133 overlapping files byte-identical to the checkout copy, 115 new reference files archived under migration-source/lioneapps.
+- [ ] Import source directory records — blocked: the bundle is export-only and contains no record export; source private database records require a per-table CSV export uploaded by the user.

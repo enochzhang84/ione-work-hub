@@ -1,0 +1,2957 @@
+{
+  "formatVersion": "1.0",
+  "name": "LioneApps-MyTools-Migration",
+  "createdAt": "2026-10-21T19:05:25.643268+00:00",
+  "sourceProject": "2d130cc1-09ab-4f39-8d01-2f4f7d2dede4",
+  "targetProject": "28ce92ca-363d-4772-8d83-1057e035fa4a",
+  "sourceRoute": "/admin/tools",
+  "targetRoute": "/admin/my-tools",
+  "exportOnly": true,
+  "installed": false,
+  "sourceProjectModified": false,
+  "moduleCount": 19,
+  "modules": [
+    {
+      "id": "calculator",
+      "name": "计算器中心",
+      "version": "未单独版本化",
+      "entries": [
+        "src/components/calculator/Calculator.tsx"
+      ],
+      "privateFiles": [],
+      "sharedFiles": [
+        "src/components/calculator/Calculator.tsx",
+        "src/components/ui/button.tsx",
+        "src/components/ui/input.tsx",
+        "src/lib/calculators/automotive.ts",
+        "src/lib/calculators/decoration.ts",
+        "src/lib/calculators/finance.ts",
+        "src/lib/calculators/health.ts",
+        "src/lib/calculators/index.ts",
+        "src/lib/calculators/logistics.ts",
+        "src/lib/calculators/nas.ts",
+        "src/lib/calculators/types.ts",
+        "src/lib/calculators/usa.ts",
+        "src/lib/utils.ts"
+      ],
+      "entryCoverage": [
+        {
+          "path": "src/components/calculator/Calculator.tsx",
+          "included": true
+        }
+      ],
+      "sourceCoverage": {
+        "requested": 13,
+        "included": 13
+      },
+      "omittedFiles": [],
+      "tables": [],
+      "rpcs": [],
+      "migrations": [],
+      "warnings": [
+        "基于字面量 import 与调用的静态分析；变量路径、远程资源及运行时配置需人工核对。",
+        "共享 UI、全局 Tailwind 主题、路由、PluginRegistry 与 Platform Core 不属于独立模块包。",
+        "表与 SQL 函数统计包含共享文件的传递引用，并不等于模块专属数据库依赖。"
+      ]
+    },
+    {
+      "id": "converter",
+      "name": "单位换算",
+      "version": "未单独版本化",
+      "entries": [
+        "src/components/converter/UnitConverter.tsx"
+      ],
+      "privateFiles": [],
+      "sharedFiles": [
+        "src/components/converter/UnitConverter.tsx",
+        "src/components/ui/button.tsx",
+        "src/components/ui/input.tsx",
+        "src/lib/converters/area.ts",
+        "src/lib/converters/fuel.ts",
+        "src/lib/converters/index.ts",
+        "src/lib/converters/length.ts",
+        "src/lib/converters/number.ts",
+        "src/lib/converters/power.ts",
+        "src/lib/converters/pressure.ts",
+        "src/lib/converters/speed.ts",
+        "src/lib/converters/storage.ts",
+        "src/lib/converters/temperature.ts",
+        "src/lib/converters/types.ts",
+        "src/lib/converters/units.ts",
+        "src/lib/converters/volume.ts",
+        "src/lib/converters/weight.ts",
+        "src/lib/utils.ts"
+      ],
+      "entryCoverage": [
+        {
+          "path": "src/components/converter/UnitConverter.tsx",
+          "included": true
+        }
+      ],
+      "sourceCoverage": {
+        "requested": 18,
+        "included": 18
+      },
+      "omittedFiles": [],
+      "tables": [],
+      "rpcs": [],
+      "migrations": [],
+      "warnings": [
+        "基于字面量 import 与调用的静态分析；变量路径、远程资源及运行时配置需人工核对。",
+        "共享 UI、全局 Tailwind 主题、路由、PluginRegistry 与 Platform Core 不属于独立模块包。",
+        "表与 SQL 函数统计包含共享文件的传递引用，并不等于模块专属数据库依赖。"
+      ]
+    },
+    {
+      "id": "currency",
+      "name": "汇率换算",
+      "version": "未单独版本化",
+      "entries": [
+        "src/components/currency/CurrencyConverter.tsx"
+      ],
+      "privateFiles": [
+        "src/components/currency/CurrencyConverter.tsx"
+      ],
+      "sharedFiles": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/input.tsx",
+        "src/lib/utils.ts"
+      ],
+      "entryCoverage": [
+        {
+          "path": "src/components/currency/CurrencyConverter.tsx",
+          "included": true
+        }
+      ],
+      "sourceCoverage": {
+        "requested": 4,
+        "included": 4
+      },
+      "omittedFiles": [],
+      "tables": [],
+      "rpcs": [],
+      "migrations": [],
+      "warnings": [
+        "基于字面量 import 与调用的静态分析；变量路径、远程资源及运行时配置需人工核对。",
+        "共享 UI、全局 Tailwind 主题、路由、PluginRegistry 与 Platform Core 不属于独立模块包。",
+        "表与 SQL 函数统计包含共享文件的传递引用，并不等于模块专属数据库依赖。",
+        "依赖外部查询服务可用性与跨域访问；需在目标平台验证。"
+      ]
+    },
+    {
+      "id": "bible",
+      "name": "圣经阅读器",
+      "version": "未单独版本化",
+      "entries": [
+        "src/components/bible/BibleCUV.tsx",
+        "src/components/bible/BibleCUNP.tsx",
+        "src/components/bible/BibleKJV.tsx"
+      ],
+      "privateFiles": [
+        "src/components/bible/BibleCUNP.tsx",
+        "src/components/bible/BibleCUV.tsx",
+        "src/components/bible/BibleKJV.tsx",
+        "src/components/bible/BibleReader.tsx"
+      ],
+      "sharedFiles": [
+        "src/components/ui/button.tsx",
+        "src/lib/utils.ts"
+      ],
+      "entryCoverage": [
+        {
+          "path": "src/components/bible/BibleCUV.tsx",
+          "included": true
+        },
+        {
+          "path": "src/components/bible/BibleCUNP.tsx",
+          "included": true
+        },
+        {
+          "path": "src/components/bible/BibleKJV.tsx",
+          "included": true
+        }
+      ],
+      "sourceCoverage": {
+        "requested": 6,
+        "included": 6
+      },
+      "omittedFiles": [],
+      "tables": [],
+      "rpcs": [],
+      "migrations": [],
+      "warnings": [
+        "基于字面量 import 与调用的静态分析；变量路径、远程资源及运行时配置需人工核对。",
+        "共享 UI、全局 Tailwind 主题、路由、PluginRegistry 与 Platform Core 不属于独立模块包。",
+        "表与 SQL 函数统计包含共享文件的传递引用，并不等于模块专属数据库依赖。",
+        "依赖外部查询服务可用性与跨域访问；需在目标平台验证。"
+      ]
+    },
+    {
+      "id": "c1-exam",
+      "name": "C1 模拟考试",
+      "version": "未单独版本化",
+      "entries": [
+        "src/components/exam/C1MockExamHub.tsx"
+      ],
+      "privateFiles": [
+        "src/components/exam/C1MockExamHub.tsx",
+        "src/hooks/use-auth.ts",
+        "src/lib/ai-knowledge.functions.ts",
+        "src/lib/ai-quota.functions.ts",
+        "src/lib/translate.functions.ts",
+        "src/routes/p.drive.c1.tsx"
+      ],
+      "sharedFiles": [
+        "src/assets/service-business-platforms.jpg",
+        "src/assets/service-cloud-deployment.jpg",
+        "src/assets/service-custom-software.jpg",
+        "src/assets/service-home-media.jpg",
+        "src/assets/service-home-network.jpg",
+        "src/assets/service-nas.jpg",
+        "src/assets/service-smart-home.jpg",
+        "src/assets/service-websites.jpg",
+        "src/components/SiteLayout.tsx",
+        "src/components/exam/ExamOptionList.tsx",
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx",
+        "src/components/ui/dialog.tsx",
+        "src/components/ui/input.tsx",
+        "src/components/ui/label.tsx",
+        "src/components/ui/navigation-menu.tsx",
+        "src/components/ui/sheet.tsx",
+        "src/components/ui/sonner.tsx",
+        "src/integrations/supabase/auth-middleware.ts",
+        "src/integrations/supabase/client.server.ts",
+        "src/integrations/supabase/client.ts",
+        "src/integrations/supabase/previewAuthStorage.ts",
+        "src/integrations/supabase/public-server.ts",
+        "src/integrations/supabase/types.ts",
+        "src/lib/cms.functions.ts",
+        "src/lib/i18n.tsx",
+        "src/lib/platform-bootstrap.tsx",
+        "src/lib/quiz.functions.ts",
+        "src/lib/services-data.ts",
+        "src/lib/utils.ts"
+      ],
+      "entryCoverage": [
+        {
+          "path": "src/components/exam/C1MockExamHub.tsx",
+          "included": true
+        }
+      ],
+      "sourceCoverage": {
+        "requested": 36,
+        "included": 32
+      },
+      "omittedFiles": [
+        "src/components/SiteLayout.tsx",
+        "src/integrations/supabase/client.server.ts",
+        "src/integrations/supabase/client.ts",
+        "src/integrations/supabase/previewAuthStorage.ts"
+      ],
+      "tables": [
+        {
+          "name": "ai_cache",
+          "files": [
+            "src/lib/ai-knowledge.functions.ts"
+          ]
+        },
+        {
+          "name": "quiz_questions",
+          "files": [
+            "src/lib/ai-knowledge.functions.ts",
+            "src/lib/quiz.functions.ts"
+          ]
+        },
+        {
+          "name": "ai_usage_daily",
+          "files": [
+            "src/lib/ai-quota.functions.ts"
+          ]
+        },
+        {
+          "name": "ai_usage_logs",
+          "files": [
+            "src/lib/ai-quota.functions.ts"
+          ]
+        },
+        {
+          "name": "products",
+          "files": [
+            "src/lib/cms.functions.ts"
+          ]
+        },
+        {
+          "name": "cases",
+          "files": [
+            "src/lib/cms.functions.ts"
+          ]
+        },
+        {
+          "name": "site_settings",
+          "files": [
+            "src/lib/cms.functions.ts"
+          ]
+        },
+        {
+          "name": "pages",
+          "files": [
+            "src/lib/cms.functions.ts"
+          ]
+        },
+        {
+          "name": "tool_categories",
+          "files": [
+            "src/lib/cms.functions.ts"
+          ]
+        },
+        {
+          "name": "tool_items",
+          "files": [
+            "src/lib/cms.functions.ts"
+          ]
+        },
+        {
+          "name": "question_bank_nodes",
+          "files": [
+            "src/lib/quiz.functions.ts"
+          ]
+        }
+      ],
+      "rpcs": [
+        {
+          "name": "has_role",
+          "files": [
+            "src/lib/ai-knowledge.functions.ts"
+          ]
+        },
+        {
+          "name": "list_practice_questions",
+          "files": [
+            "src/lib/quiz.functions.ts"
+          ]
+        },
+        {
+          "name": "check_quiz_answer",
+          "files": [
+            "src/lib/quiz.functions.ts"
+          ]
+        },
+        {
+          "name": "grade_quiz_questions",
+          "files": [
+            "src/lib/quiz.functions.ts"
+          ]
+        }
+      ],
+      "migrations": [
+        "supabase/migrations/20260605025102_b5a1855f-984a-411a-a705-bf46012dc5b6.sql",
+        "supabase/migrations/20260605025137_857d9b46-525b-4a9e-8754-8b1ea06ffc5f.sql",
+        "supabase/migrations/20260605041915_f2084296-4115-4972-9522-4f2f8b6d2663.sql",
+        "supabase/migrations/20260605042145_9830a646-87e5-4bb2-9cba-3b95566dffee.sql",
+        "supabase/migrations/20260701150020_80a3f5d8-f7c2-4c48-a7a7-2167b418c679.sql",
+        "supabase/migrations/20260701155726_58964244-bc02-4244-8029-cb2bbb228957.sql",
+        "supabase/migrations/20260701161506_bf4d7def-5e05-41ba-84d7-4e99337f4f76.sql",
+        "supabase/migrations/20260701195651_d1d7d914-47a0-40ee-8505-7c28c3e8b4ff.sql",
+        "supabase/migrations/20260701200509_6225bdc7-d2b4-4fb7-b94d-3eed26d19051.sql",
+        "supabase/migrations/20260701202716_c2df0eab-ffd2-4b59-b687-4ee2f8433e55.sql",
+        "supabase/migrations/20260701210729_fcbce524-68f8-48a6-8bc2-1b360d9efe14.sql",
+        "supabase/migrations/20260701214137_aead1765-5198-4547-8484-28d09b8d7032.sql",
+        "supabase/migrations/20260701215012_6ba6ffd4-687d-4966-8afd-fa0b11393e46.sql",
+        "supabase/migrations/20260701215650_2d93edf6-6bd2-4504-aace-8f74f08c67f8.sql",
+        "supabase/migrations/20260702034259_23a6e4cd-698a-468c-bac0-47945cfcc239.sql",
+        "supabase/migrations/20260702040233_9fa40e10-e794-4996-9c5a-5ae919df5f58.sql",
+        "supabase/migrations/20260702040522_9726a31b-c54d-4b9b-b41b-c792287e7a4b.sql",
+        "supabase/migrations/20260702042637_542dff2e-393a-46a7-8641-645e31e04e3b.sql",
+        "supabase/migrations/20260702044522_ba96bfb8-52a3-43ce-9e51-40a410ad49e8.sql",
+        "supabase/migrations/20260702044927_af2e4621-3eeb-4d52-be59-ee5dfa9f8433.sql",
+        "supabase/migrations/20260702045449_160b3d53-8ed5-41ae-8622-72724f49f1d5.sql",
+        "supabase/migrations/20260702050253_0249cd05-9bd8-4fb3-bfb4-9caabeb03807.sql",
+        "supabase/migrations/20260702050635_9928d381-059e-49cc-9704-4f9a137bb863.sql",
+        "supabase/migrations/20260702051702_6b3de6b6-253b-42a7-a251-612c146ee6d9.sql",
+        "supabase/migrations/20260702052021_ad015fd7-f374-4b7e-93cb-fb6605b50587.sql",
+        "supabase/migrations/20260702052320_ecc42f51-8864-49e7-960d-2abbac4f0f68.sql",
+        "supabase/migrations/20260702151720_5e9bd5c8-a46b-4742-934a-947a53544dba.sql",
+        "supabase/migrations/20260702152539_b8e92111-20f3-4aa2-861d-62bd6c8624c9.sql",
+        "supabase/migrations/20260702155037_2de0ab0a-a246-4a7f-9886-8adc549c3889.sql",
+        "supabase/migrations/20260702161556_28cbbee8-acc3-4b6f-adda-afccbf660122.sql",
+        "supabase/migrations/20260702163515_de9164e5-8670-4aa6-ba4b-6882c157d750.sql",
+        "supabase/migrations/20260702171839_ec000826-f903-4cf6-a156-9058e8311965.sql",
+        "supabase/migrations/20260702175343_acd997e7-995f-41a6-b717-37159802e0a4.sql",
+        "supabase/migrations/20260702193734_dbbf5a06-1887-4837-bcec-c040c4ccdaaf.sql",
+        "supabase/migrations/20260702194639_24255401-3ea4-435f-8637-382da617bcc4.sql",
+        "supabase/migrations/20260702195319_14b26a0b-80bb-4062-99ec-fd176c54e684.sql",
+        "supabase/migrations/20260702204434_3ba0bda5-3c2c-469a-a2bb-21f7ff6bd9b3.sql",
+        "supabase/migrations/20260702222447_db9f1590-7e56-4b51-8308-15b1fe909720.sql",
+        "supabase/migrations/20260703045414_457a0784-3a23-4a76-acdd-802280a2fbf5.sql",
+        "supabase/migrations/20260706161829_eb8b618f-3bd9-467c-8f65-9e69559f32c1.sql",
+        "supabase/migrations/20260706213857_0a448fd2-0a80-4403-8652-24163babc902.sql",
+        "supabase/migrations/20260708073238_2fe825bc-d1a1-4063-a570-2b1b02463c54.sql",
+        "supabase/migrations/20260724040204_83ce723c-5a79-4fe7-acd0-57139228372f.sql",
+        "supabase/migrations/20260724043025_d9a89132-189e-4df5-af6c-1cf1fcdd8798.sql",
+        "supabase/migrations/20260724060831_8909ced7-d162-4511-ad54-88aa195c037c.sql",
+        "supabase/migrations/20260724064024_8885f743-d651-4f09-a4c7-fbd768e31651.sql",
+        "supabase/migrations/20260730150450_0a91a860-1371-4f70-b372-b844650dfd7a.sql",
+        "supabase/migrations/20260730151005_b5cc659a-e44e-4253-8fca-e3645ac6305e.sql"
+      ],
+      "warnings": [
+        "基于字面量 import 与调用的静态分析；变量路径、远程资源及运行时配置需人工核对。",
+        "共享 UI、全局 Tailwind 主题、路由、PluginRegistry 与 Platform Core 不属于独立模块包。",
+        "表与 SQL 函数统计包含共享文件的传递引用，并不等于模块专属数据库依赖。",
+        "需要核对 Lovable Cloud 表结构、SQL 函数、RLS 与历史迁移；不包含任何记录。",
+        "包含登录或管理员权限依赖；目标项目需提供兼容的认证及角色机制。"
+      ]
+    },
+    {
+      "id": "c1-bank",
+      "name": "C1 顺序题库",
+      "version": "未单独版本化",
+      "entries": [
+        "src/components/exam/C1QuestionBank.tsx",
+        "src/routes/dmv.c1.question-bank.tsx"
+      ],
+      "privateFiles": [
+        "src/components/exam/C1QuestionBank.tsx",
+        "src/routes/dmv.c1.question-bank.tsx"
+      ],
+      "sharedFiles": [
+        "src/components/exam/ExamOptionList.tsx",
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx",
+        "src/components/ui/input.tsx",
+        "src/integrations/supabase/public-server.ts",
+        "src/integrations/supabase/types.ts",
+        "src/lib/quiz.functions.ts",
+        "src/lib/utils.ts"
+      ],
+      "entryCoverage": [
+        {
+          "path": "src/components/exam/C1QuestionBank.tsx",
+          "included": true
+        },
+        {
+          "path": "src/routes/dmv.c1.question-bank.tsx",
+          "included": true
+        }
+      ],
+      "sourceCoverage": {
+        "requested": 10,
+        "included": 10
+      },
+      "omittedFiles": [],
+      "tables": [
+        {
+          "name": "question_bank_nodes",
+          "files": [
+            "src/lib/quiz.functions.ts"
+          ]
+        },
+        {
+          "name": "quiz_questions",
+          "files": [
+            "src/lib/quiz.functions.ts"
+          ]
+        }
+      ],
+      "rpcs": [
+        {
+          "name": "list_practice_questions",
+          "files": [
+            "src/lib/quiz.functions.ts"
+          ]
+        },
+        {
+          "name": "check_quiz_answer",
+          "files": [
+            "src/lib/quiz.functions.ts"
+          ]
+        },
+        {
+          "name": "grade_quiz_questions",
+          "files": [
+            "src/lib/quiz.functions.ts"
+          ]
+        }
+      ],
+      "migrations": [
+        "supabase/migrations/20260701214137_aead1765-5198-4547-8484-28d09b8d7032.sql",
+        "supabase/migrations/20260701215012_6ba6ffd4-687d-4966-8afd-fa0b11393e46.sql",
+        "supabase/migrations/20260702040233_9fa40e10-e794-4996-9c5a-5ae919df5f58.sql",
+        "supabase/migrations/20260702040522_9726a31b-c54d-4b9b-b41b-c792287e7a4b.sql",
+        "supabase/migrations/20260702042637_542dff2e-393a-46a7-8641-645e31e04e3b.sql",
+        "supabase/migrations/20260702151720_5e9bd5c8-a46b-4742-934a-947a53544dba.sql",
+        "supabase/migrations/20260702152539_b8e92111-20f3-4aa2-861d-62bd6c8624c9.sql",
+        "supabase/migrations/20260702155037_2de0ab0a-a246-4a7f-9886-8adc549c3889.sql",
+        "supabase/migrations/20260702163515_de9164e5-8670-4aa6-ba4b-6882c157d750.sql",
+        "supabase/migrations/20260702171839_ec000826-f903-4cf6-a156-9058e8311965.sql",
+        "supabase/migrations/20260730150450_0a91a860-1371-4f70-b372-b844650dfd7a.sql",
+        "supabase/migrations/20260730151005_b5cc659a-e44e-4253-8fca-e3645ac6305e.sql"
+      ],
+      "warnings": [
+        "基于字面量 import 与调用的静态分析；变量路径、远程资源及运行时配置需人工核对。",
+        "共享 UI、全局 Tailwind 主题、路由、PluginRegistry 与 Platform Core 不属于独立模块包。",
+        "表与 SQL 函数统计包含共享文件的传递引用，并不等于模块专属数据库依赖。",
+        "需要核对 Lovable Cloud 表结构、SQL 函数、RLS 与历史迁移；不包含任何记录。"
+      ]
+    },
+    {
+      "id": "automotive",
+      "name": "汽车工具中心",
+      "version": "未单独版本化",
+      "entries": [
+        "src/components/automotive/AutomotiveHub.tsx"
+      ],
+      "privateFiles": [
+        "src/components/automotive/AutomotiveHub.tsx"
+      ],
+      "sharedFiles": [
+        "src/components/calculator/Calculator.tsx",
+        "src/components/converter/UnitConverter.tsx",
+        "src/components/ui/button.tsx",
+        "src/components/ui/input.tsx",
+        "src/lib/calculators/automotive.ts",
+        "src/lib/calculators/decoration.ts",
+        "src/lib/calculators/finance.ts",
+        "src/lib/calculators/health.ts",
+        "src/lib/calculators/index.ts",
+        "src/lib/calculators/logistics.ts",
+        "src/lib/calculators/nas.ts",
+        "src/lib/calculators/types.ts",
+        "src/lib/calculators/usa.ts",
+        "src/lib/converters/area.ts",
+        "src/lib/converters/fuel.ts",
+        "src/lib/converters/index.ts",
+        "src/lib/converters/length.ts",
+        "src/lib/converters/number.ts",
+        "src/lib/converters/power.ts",
+        "src/lib/converters/pressure.ts",
+        "src/lib/converters/speed.ts",
+        "src/lib/converters/storage.ts",
+        "src/lib/converters/temperature.ts",
+        "src/lib/converters/types.ts",
+        "src/lib/converters/units.ts",
+        "src/lib/converters/volume.ts",
+        "src/lib/converters/weight.ts",
+        "src/lib/utils.ts"
+      ],
+      "entryCoverage": [
+        {
+          "path": "src/components/automotive/AutomotiveHub.tsx",
+          "included": true
+        }
+      ],
+      "sourceCoverage": {
+        "requested": 29,
+        "included": 29
+      },
+      "omittedFiles": [],
+      "tables": [],
+      "rpcs": [],
+      "migrations": [],
+      "warnings": [
+        "基于字面量 import 与调用的静态分析；变量路径、远程资源及运行时配置需人工核对。",
+        "共享 UI、全局 Tailwind 主题、路由、PluginRegistry 与 Platform Core 不属于独立模块包。",
+        "表与 SQL 函数统计包含共享文件的传递引用，并不等于模块专属数据库依赖。"
+      ]
+    },
+    {
+      "id": "photo-wall",
+      "name": "Photo Wall Studio",
+      "version": "未单独版本化",
+      "entries": [
+        "src/routes/tools.photo-wall.index.tsx",
+        "src/components/photowall/StudioEditor.tsx",
+        "src/routes/tools.photo-wall.$id.tsx",
+        "src/routes/display.photo-wall-preview.$id.tsx"
+      ],
+      "privateFiles": [
+        "src/components/admin/ConfirmDialog.tsx",
+        "src/components/photowall/AnimationLibrary.tsx",
+        "src/components/photowall/Inspector.tsx",
+        "src/components/photowall/LeftPanels.tsx",
+        "src/components/photowall/PlaybackBar.tsx",
+        "src/components/photowall/PreviewCanvas.tsx",
+        "src/components/photowall/StudioEditor.tsx",
+        "src/components/photowall/Timeline.tsx",
+        "src/components/photowall/ctx.ts",
+        "src/components/photowall/rail.ts",
+        "src/lib/photowall/animations.ts",
+        "src/lib/photowall/audio.ts",
+        "src/lib/photowall/export.ts",
+        "src/lib/photowall/fx.ts",
+        "src/lib/photowall/poster.functions.ts",
+        "src/lib/photowall/poster.server.ts",
+        "src/lib/photowall/presets.ts",
+        "src/lib/photowall/render.ts",
+        "src/lib/photowall/scenes.ts",
+        "src/lib/photowall/store.ts",
+        "src/lib/photowall/text.ts",
+        "src/lib/photowall/types.ts",
+        "src/routes/display.photo-wall-preview.$id.tsx",
+        "src/routes/tools.photo-wall.$id.tsx",
+        "src/routes/tools.photo-wall.index.tsx"
+      ],
+      "sharedFiles": [
+        "src/assets/service-business-platforms.jpg",
+        "src/assets/service-cloud-deployment.jpg",
+        "src/assets/service-custom-software.jpg",
+        "src/assets/service-home-media.jpg",
+        "src/assets/service-home-network.jpg",
+        "src/assets/service-nas.jpg",
+        "src/assets/service-smart-home.jpg",
+        "src/assets/service-websites.jpg",
+        "src/components/SiteLayout.tsx",
+        "src/components/ui/alert-dialog.tsx",
+        "src/components/ui/button.tsx",
+        "src/components/ui/context-menu.tsx",
+        "src/components/ui/dialog.tsx",
+        "src/components/ui/dropdown-menu.tsx",
+        "src/components/ui/input.tsx",
+        "src/components/ui/label.tsx",
+        "src/components/ui/navigation-menu.tsx",
+        "src/components/ui/progress.tsx",
+        "src/components/ui/select.tsx",
+        "src/components/ui/sheet.tsx",
+        "src/components/ui/slider.tsx",
+        "src/components/ui/sonner.tsx",
+        "src/components/ui/switch.tsx",
+        "src/components/ui/textarea.tsx",
+        "src/components/ui/tooltip.tsx",
+        "src/integrations/supabase/public-server.ts",
+        "src/integrations/supabase/types.ts",
+        "src/lib/cms.functions.ts",
+        "src/lib/i18n.tsx",
+        "src/lib/platform-bootstrap.tsx",
+        "src/lib/services-data.ts",
+        "src/lib/utils.ts"
+      ],
+      "entryCoverage": [
+        {
+          "path": "src/routes/tools.photo-wall.index.tsx",
+          "included": true
+        },
+        {
+          "path": "src/components/photowall/StudioEditor.tsx",
+          "included": true
+        },
+        {
+          "path": "src/routes/tools.photo-wall.$id.tsx",
+          "included": true
+        },
+        {
+          "path": "src/routes/display.photo-wall-preview.$id.tsx",
+          "included": true
+        }
+      ],
+      "sourceCoverage": {
+        "requested": 57,
+        "included": 56
+      },
+      "omittedFiles": [
+        "src/components/SiteLayout.tsx"
+      ],
+      "tables": [
+        {
+          "name": "products",
+          "files": [
+            "src/lib/cms.functions.ts"
+          ]
+        },
+        {
+          "name": "cases",
+          "files": [
+            "src/lib/cms.functions.ts"
+          ]
+        },
+        {
+          "name": "site_settings",
+          "files": [
+            "src/lib/cms.functions.ts"
+          ]
+        },
+        {
+          "name": "pages",
+          "files": [
+            "src/lib/cms.functions.ts"
+          ]
+        },
+        {
+          "name": "tool_categories",
+          "files": [
+            "src/lib/cms.functions.ts"
+          ]
+        },
+        {
+          "name": "tool_items",
+          "files": [
+            "src/lib/cms.functions.ts"
+          ]
+        }
+      ],
+      "rpcs": [],
+      "migrations": [
+        "supabase/migrations/20260605025102_b5a1855f-984a-411a-a705-bf46012dc5b6.sql",
+        "supabase/migrations/20260605042145_9830a646-87e5-4bb2-9cba-3b95566dffee.sql",
+        "supabase/migrations/20260701150020_80a3f5d8-f7c2-4c48-a7a7-2167b418c679.sql",
+        "supabase/migrations/20260701155726_58964244-bc02-4244-8029-cb2bbb228957.sql",
+        "supabase/migrations/20260701161506_bf4d7def-5e05-41ba-84d7-4e99337f4f76.sql",
+        "supabase/migrations/20260701195651_d1d7d914-47a0-40ee-8505-7c28c3e8b4ff.sql",
+        "supabase/migrations/20260701200509_6225bdc7-d2b4-4fb7-b94d-3eed26d19051.sql",
+        "supabase/migrations/20260701202716_c2df0eab-ffd2-4b59-b687-4ee2f8433e55.sql",
+        "supabase/migrations/20260701210729_fcbce524-68f8-48a6-8bc2-1b360d9efe14.sql",
+        "supabase/migrations/20260701215650_2d93edf6-6bd2-4504-aace-8f74f08c67f8.sql",
+        "supabase/migrations/20260702034259_23a6e4cd-698a-468c-bac0-47945cfcc239.sql",
+        "supabase/migrations/20260702044927_af2e4621-3eeb-4d52-be59-ee5dfa9f8433.sql",
+        "supabase/migrations/20260702050253_0249cd05-9bd8-4fb3-bfb4-9caabeb03807.sql",
+        "supabase/migrations/20260702052021_ad015fd7-f374-4b7e-93cb-fb6605b50587.sql",
+        "supabase/migrations/20260702171839_ec000826-f903-4cf6-a156-9058e8311965.sql",
+        "supabase/migrations/20260702175343_acd997e7-995f-41a6-b717-37159802e0a4.sql",
+        "supabase/migrations/20260702193734_dbbf5a06-1887-4837-bcec-c040c4ccdaaf.sql",
+        "supabase/migrations/20260702194639_24255401-3ea4-435f-8637-382da617bcc4.sql",
+        "supabase/migrations/20260702195319_14b26a0b-80bb-4062-99ec-fd176c54e684.sql",
+        "supabase/migrations/20260702204434_3ba0bda5-3c2c-469a-a2bb-21f7ff6bd9b3.sql",
+        "supabase/migrations/20260702222447_db9f1590-7e56-4b51-8308-15b1fe909720.sql",
+        "supabase/migrations/20260706213857_0a448fd2-0a80-4403-8652-24163babc902.sql",
+        "supabase/migrations/20260724060831_8909ced7-d162-4511-ad54-88aa195c037c.sql"
+      ],
+      "warnings": [
+        "基于字面量 import 与调用的静态分析；变量路径、远程资源及运行时配置需人工核对。",
+        "共享 UI、全局 Tailwind 主题、路由、PluginRegistry 与 Platform Core 不属于独立模块包。",
+        "表与 SQL 函数统计包含共享文件的传递引用，并不等于模块专属数据库依赖。",
+        "依赖浏览器 IndexedDB、图片/音乐资源与浏览器视频编码能力；清单不包含用户项目或媒体。",
+        "需要核对 Lovable Cloud 表结构、SQL 函数、RLS 与历史迁移；不包含任何记录。"
+      ]
+    },
+    {
+      "id": "solution-builder",
+      "name": "Solution Builder",
+      "version": "未单独版本化",
+      "entries": [
+        "src/components/solution-builder/BuilderShell.tsx",
+        "src/routes/tools.solution-builder.index.tsx",
+        "src/lib/solution-builder.functions.ts"
+      ],
+      "privateFiles": [
+        "src/components/solution-builder/BuilderShell.tsx",
+        "src/components/solution-builder/SubmitDialog.tsx",
+        "src/components/solution-builder/builderHelpers.ts",
+        "src/components/solution-builder/pdf.ts",
+        "src/components/solution-builder/pdfFontLoader.ts",
+        "src/lib/solution-builder.functions.ts",
+        "src/lib/solution-builder/calc.ts",
+        "src/lib/solution-builder/compat.ts",
+        "src/lib/solution-builder/i18n.ts",
+        "src/lib/solution-builder/types.ts",
+        "src/routes/tools.solution-builder.index.tsx"
+      ],
+      "sharedFiles": [
+        "src/assets/service-business-platforms.jpg",
+        "src/assets/service-cloud-deployment.jpg",
+        "src/assets/service-custom-software.jpg",
+        "src/assets/service-home-media.jpg",
+        "src/assets/service-home-network.jpg",
+        "src/assets/service-nas.jpg",
+        "src/assets/service-smart-home.jpg",
+        "src/assets/service-websites.jpg",
+        "src/components/SiteLayout.tsx",
+        "src/components/ui/button.tsx",
+        "src/components/ui/dialog.tsx",
+        "src/components/ui/input.tsx",
+        "src/components/ui/label.tsx",
+        "src/components/ui/navigation-menu.tsx",
+        "src/components/ui/sheet.tsx",
+        "src/components/ui/sonner.tsx",
+        "src/components/ui/textarea.tsx",
+        "src/integrations/supabase/auth-middleware.ts",
+        "src/integrations/supabase/client.server.ts",
+        "src/integrations/supabase/client.ts",
+        "src/integrations/supabase/previewAuthStorage.ts",
+        "src/integrations/supabase/public-server.ts",
+        "src/integrations/supabase/types.ts",
+        "src/lib/cms.functions.ts",
+        "src/lib/i18n.tsx",
+        "src/lib/platform-bootstrap.tsx",
+        "src/lib/platform.ts",
+        "src/lib/services-data.ts",
+        "src/lib/utils.ts"
+      ],
+      "entryCoverage": [
+        {
+          "path": "src/components/solution-builder/BuilderShell.tsx",
+          "included": true
+        },
+        {
+          "path": "src/routes/tools.solution-builder.index.tsx",
+          "included": true
+        },
+        {
+          "path": "src/lib/solution-builder.functions.ts",
+          "included": true
+        }
+      ],
+      "sourceCoverage": {
+        "requested": 40,
+        "included": 36
+      },
+      "omittedFiles": [
+        "src/components/SiteLayout.tsx",
+        "src/integrations/supabase/client.server.ts",
+        "src/integrations/supabase/client.ts",
+        "src/integrations/supabase/previewAuthStorage.ts"
+      ],
+      "tables": [
+        {
+          "name": "sb_products",
+          "files": [
+            "src/lib/solution-builder.functions.ts"
+          ]
+        },
+        {
+          "name": "solution_compatibility_rules",
+          "files": [
+            "src/lib/solution-builder.functions.ts"
+          ]
+        },
+        {
+          "name": "sb_settings",
+          "files": [
+            "src/lib/solution-builder.functions.ts"
+          ]
+        },
+        {
+          "name": "sb_solutions",
+          "files": [
+            "src/lib/solution-builder.functions.ts"
+          ]
+        },
+        {
+          "name": "solution_product_brands",
+          "files": [
+            "src/lib/solution-builder.functions.ts"
+          ]
+        },
+        {
+          "name": "solution_product_categories",
+          "files": [
+            "src/lib/solution-builder.functions.ts"
+          ]
+        },
+        {
+          "name": "solution_price_history",
+          "files": [
+            "src/lib/solution-builder.functions.ts"
+          ]
+        },
+        {
+          "name": "user_roles",
+          "files": [
+            "src/lib/platform.ts"
+          ]
+        },
+        {
+          "name": "products",
+          "files": [
+            "src/lib/cms.functions.ts"
+          ]
+        },
+        {
+          "name": "cases",
+          "files": [
+            "src/lib/cms.functions.ts"
+          ]
+        },
+        {
+          "name": "site_settings",
+          "files": [
+            "src/lib/cms.functions.ts"
+          ]
+        },
+        {
+          "name": "pages",
+          "files": [
+            "src/lib/cms.functions.ts"
+          ]
+        },
+        {
+          "name": "tool_categories",
+          "files": [
+            "src/lib/cms.functions.ts"
+          ]
+        },
+        {
+          "name": "tool_items",
+          "files": [
+            "src/lib/cms.functions.ts"
+          ]
+        }
+      ],
+      "rpcs": [],
+      "migrations": [
+        "supabase/migrations/20260605025102_b5a1855f-984a-411a-a705-bf46012dc5b6.sql",
+        "supabase/migrations/20260605041821_89193d7f-8534-4876-9f51-9d5b4f24528c.sql",
+        "supabase/migrations/20260605041915_f2084296-4115-4972-9522-4f2f8b6d2663.sql",
+        "supabase/migrations/20260605042003_6cd94604-6df1-416c-96e1-e1d8258c5bb8.sql",
+        "supabase/migrations/20260605042145_9830a646-87e5-4bb2-9cba-3b95566dffee.sql",
+        "supabase/migrations/20260701150020_80a3f5d8-f7c2-4c48-a7a7-2167b418c679.sql",
+        "supabase/migrations/20260701155726_58964244-bc02-4244-8029-cb2bbb228957.sql",
+        "supabase/migrations/20260701161506_bf4d7def-5e05-41ba-84d7-4e99337f4f76.sql",
+        "supabase/migrations/20260701195651_d1d7d914-47a0-40ee-8505-7c28c3e8b4ff.sql",
+        "supabase/migrations/20260701200509_6225bdc7-d2b4-4fb7-b94d-3eed26d19051.sql",
+        "supabase/migrations/20260701202716_c2df0eab-ffd2-4b59-b687-4ee2f8433e55.sql",
+        "supabase/migrations/20260701210729_fcbce524-68f8-48a6-8bc2-1b360d9efe14.sql",
+        "supabase/migrations/20260701215012_6ba6ffd4-687d-4966-8afd-fa0b11393e46.sql",
+        "supabase/migrations/20260701215650_2d93edf6-6bd2-4504-aace-8f74f08c67f8.sql",
+        "supabase/migrations/20260702034259_23a6e4cd-698a-468c-bac0-47945cfcc239.sql",
+        "supabase/migrations/20260702044927_af2e4621-3eeb-4d52-be59-ee5dfa9f8433.sql",
+        "supabase/migrations/20260702050253_0249cd05-9bd8-4fb3-bfb4-9caabeb03807.sql",
+        "supabase/migrations/20260702052021_ad015fd7-f374-4b7e-93cb-fb6605b50587.sql",
+        "supabase/migrations/20260702171839_ec000826-f903-4cf6-a156-9058e8311965.sql",
+        "supabase/migrations/20260702175343_acd997e7-995f-41a6-b717-37159802e0a4.sql",
+        "supabase/migrations/20260702193734_dbbf5a06-1887-4837-bcec-c040c4ccdaaf.sql",
+        "supabase/migrations/20260702194639_24255401-3ea4-435f-8637-382da617bcc4.sql",
+        "supabase/migrations/20260702195319_14b26a0b-80bb-4062-99ec-fd176c54e684.sql",
+        "supabase/migrations/20260702204434_3ba0bda5-3c2c-469a-a2bb-21f7ff6bd9b3.sql",
+        "supabase/migrations/20260702222447_db9f1590-7e56-4b51-8308-15b1fe909720.sql",
+        "supabase/migrations/20260702222743_c25634c7-0413-4941-b766-81e586bb9565.sql",
+        "supabase/migrations/20260706213857_0a448fd2-0a80-4403-8652-24163babc902.sql",
+        "supabase/migrations/20260724043025_d9a89132-189e-4df5-af6c-1cf1fcdd8798.sql",
+        "supabase/migrations/20260724060831_8909ced7-d162-4511-ad54-88aa195c037c.sql",
+        "supabase/migrations/20260724063833_3e42d9ad-4623-406c-9cd0-f5029f794c2c.sql",
+        "supabase/migrations/20260724064024_8885f743-d651-4f09-a4c7-fbd768e31651.sql",
+        "supabase/migrations/20260724070041_f40d8a2b-e2ef-480b-9465-bb7e207baed7.sql",
+        "supabase/migrations/20260724071106_3866f694-58e0-4151-b479-106095a4f81f.sql"
+      ],
+      "warnings": [
+        "基于字面量 import 与调用的静态分析；变量路径、远程资源及运行时配置需人工核对。",
+        "共享 UI、全局 Tailwind 主题、路由、PluginRegistry 与 Platform Core 不属于独立模块包。",
+        "表与 SQL 函数统计包含共享文件的传递引用，并不等于模块专属数据库依赖。",
+        "需要核对 Lovable Cloud 表结构、SQL 函数、RLS 与历史迁移；不包含任何记录。",
+        "包含登录或管理员权限依赖；目标项目需提供兼容的认证及角色机制。"
+      ]
+    },
+    {
+      "id": "ai-tools",
+      "name": "AI 助手",
+      "version": "未单独版本化",
+      "entries": [
+        "src/components/ai/AiToolByKey.tsx"
+      ],
+      "privateFiles": [
+        "src/components/ai/AiToolByKey.tsx",
+        "src/lib/ai.functions.ts"
+      ],
+      "sharedFiles": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/input.tsx",
+        "src/components/ui/label.tsx",
+        "src/components/ui/textarea.tsx",
+        "src/lib/utils.ts"
+      ],
+      "entryCoverage": [
+        {
+          "path": "src/components/ai/AiToolByKey.tsx",
+          "included": true
+        }
+      ],
+      "sourceCoverage": {
+        "requested": 7,
+        "included": 7
+      },
+      "omittedFiles": [],
+      "tables": [],
+      "rpcs": [],
+      "migrations": [],
+      "warnings": [
+        "基于字面量 import 与调用的静态分析；变量路径、远程资源及运行时配置需人工核对。",
+        "共享 UI、全局 Tailwind 主题、路由、PluginRegistry 与 Platform Core 不属于独立模块包。",
+        "表与 SQL 函数统计包含共享文件的传递引用，并不等于模块专属数据库依赖。",
+        "依赖目标平台的 AI Gateway 凭据与服务额度；清单不包含密钥。"
+      ]
+    },
+    {
+      "id": "dev-tools",
+      "name": "开发工具",
+      "version": "未单独版本化",
+      "entries": [
+        "src/components/tools/DevTool.tsx"
+      ],
+      "privateFiles": [
+        "src/components/tools/DevTool.tsx"
+      ],
+      "sharedFiles": [
+        "src/components/tools/ToolShell.tsx",
+        "src/components/ui/button.tsx",
+        "src/components/ui/input.tsx",
+        "src/components/ui/textarea.tsx",
+        "src/lib/utils.ts"
+      ],
+      "entryCoverage": [
+        {
+          "path": "src/components/tools/DevTool.tsx",
+          "included": true
+        }
+      ],
+      "sourceCoverage": {
+        "requested": 6,
+        "included": 6
+      },
+      "omittedFiles": [],
+      "tables": [],
+      "rpcs": [],
+      "migrations": [],
+      "warnings": [
+        "基于字面量 import 与调用的静态分析；变量路径、远程资源及运行时配置需人工核对。",
+        "共享 UI、全局 Tailwind 主题、路由、PluginRegistry 与 Platform Core 不属于独立模块包。",
+        "表与 SQL 函数统计包含共享文件的传递引用，并不等于模块专属数据库依赖。"
+      ]
+    },
+    {
+      "id": "text-tools",
+      "name": "文本工具",
+      "version": "未单独版本化",
+      "entries": [
+        "src/components/tools/TextTool.tsx"
+      ],
+      "privateFiles": [
+        "src/components/tools/TextTool.tsx"
+      ],
+      "sharedFiles": [
+        "src/components/tools/ToolShell.tsx",
+        "src/components/ui/button.tsx",
+        "src/components/ui/textarea.tsx",
+        "src/lib/utils.ts"
+      ],
+      "entryCoverage": [
+        {
+          "path": "src/components/tools/TextTool.tsx",
+          "included": true
+        }
+      ],
+      "sourceCoverage": {
+        "requested": 5,
+        "included": 5
+      },
+      "omittedFiles": [],
+      "tables": [],
+      "rpcs": [],
+      "migrations": [],
+      "warnings": [
+        "基于字面量 import 与调用的静态分析；变量路径、远程资源及运行时配置需人工核对。",
+        "共享 UI、全局 Tailwind 主题、路由、PluginRegistry 与 Platform Core 不属于独立模块包。",
+        "表与 SQL 函数统计包含共享文件的传递引用，并不等于模块专属数据库依赖。"
+      ]
+    },
+    {
+      "id": "image-tools",
+      "name": "图片工具",
+      "version": "未单独版本化",
+      "entries": [
+        "src/components/tools/ImageTool.tsx"
+      ],
+      "privateFiles": [
+        "src/components/tools/ImageTool.tsx",
+        "src/lib/tools/ico.ts"
+      ],
+      "sharedFiles": [
+        "src/components/tools/FileDrop.tsx",
+        "src/components/tools/ToolShell.tsx",
+        "src/components/ui/button.tsx",
+        "src/lib/utils.ts"
+      ],
+      "entryCoverage": [
+        {
+          "path": "src/components/tools/ImageTool.tsx",
+          "included": true
+        }
+      ],
+      "sourceCoverage": {
+        "requested": 6,
+        "included": 6
+      },
+      "omittedFiles": [],
+      "tables": [],
+      "rpcs": [],
+      "migrations": [],
+      "warnings": [
+        "基于字面量 import 与调用的静态分析；变量路径、远程资源及运行时配置需人工核对。",
+        "共享 UI、全局 Tailwind 主题、路由、PluginRegistry 与 Platform Core 不属于独立模块包。",
+        "表与 SQL 函数统计包含共享文件的传递引用，并不等于模块专属数据库依赖。"
+      ]
+    },
+    {
+      "id": "pdf-tools",
+      "name": "PDF 工具",
+      "version": "未单独版本化",
+      "entries": [
+        "src/components/tools/PdfTool.tsx"
+      ],
+      "privateFiles": [
+        "src/components/tools/PdfTool.tsx",
+        "src/lib/tools/pdfjs.ts"
+      ],
+      "sharedFiles": [
+        "src/components/tools/FileDrop.tsx",
+        "src/components/tools/ToolShell.tsx",
+        "src/components/ui/button.tsx",
+        "src/lib/utils.ts"
+      ],
+      "entryCoverage": [
+        {
+          "path": "src/components/tools/PdfTool.tsx",
+          "included": true
+        }
+      ],
+      "sourceCoverage": {
+        "requested": 6,
+        "included": 6
+      },
+      "omittedFiles": [],
+      "tables": [],
+      "rpcs": [],
+      "migrations": [],
+      "warnings": [
+        "基于字面量 import 与调用的静态分析；变量路径、远程资源及运行时配置需人工核对。",
+        "共享 UI、全局 Tailwind 主题、路由、PluginRegistry 与 Platform Core 不属于独立模块包。",
+        "表与 SQL 函数统计包含共享文件的传递引用，并不等于模块专属数据库依赖。"
+      ]
+    },
+    {
+      "id": "file-hash",
+      "name": "文件哈希",
+      "version": "未单独版本化",
+      "entries": [
+        "src/components/tools/FileHashTool.tsx"
+      ],
+      "privateFiles": [
+        "src/components/tools/FileHashTool.tsx"
+      ],
+      "sharedFiles": [
+        "src/components/tools/ToolShell.tsx",
+        "src/components/ui/button.tsx",
+        "src/components/ui/input.tsx",
+        "src/lib/utils.ts"
+      ],
+      "entryCoverage": [
+        {
+          "path": "src/components/tools/FileHashTool.tsx",
+          "included": true
+        }
+      ],
+      "sourceCoverage": {
+        "requested": 5,
+        "included": 5
+      },
+      "omittedFiles": [],
+      "tables": [],
+      "rpcs": [],
+      "migrations": [],
+      "warnings": [
+        "基于字面量 import 与调用的静态分析；变量路径、远程资源及运行时配置需人工核对。",
+        "共享 UI、全局 Tailwind 主题、路由、PluginRegistry 与 Platform Core 不属于独立模块包。",
+        "表与 SQL 函数统计包含共享文件的传递引用，并不等于模块专属数据库依赖。"
+      ]
+    },
+    {
+      "id": "network-tools",
+      "name": "网络工具",
+      "version": "未单独版本化",
+      "entries": [
+        "src/components/tools/NetworkTool.tsx"
+      ],
+      "privateFiles": [
+        "src/components/tools/NetworkTool.tsx",
+        "src/lib/network.functions.ts"
+      ],
+      "sharedFiles": [
+        "src/components/tools/LookupTool.tsx",
+        "src/components/tools/ToolShell.tsx",
+        "src/components/ui/button.tsx",
+        "src/lib/utils.ts"
+      ],
+      "entryCoverage": [
+        {
+          "path": "src/components/tools/NetworkTool.tsx",
+          "included": true
+        }
+      ],
+      "sourceCoverage": {
+        "requested": 6,
+        "included": 6
+      },
+      "omittedFiles": [],
+      "tables": [],
+      "rpcs": [],
+      "migrations": [],
+      "warnings": [
+        "基于字面量 import 与调用的静态分析；变量路径、远程资源及运行时配置需人工核对。",
+        "共享 UI、全局 Tailwind 主题、路由、PluginRegistry 与 Platform Core 不属于独立模块包。",
+        "表与 SQL 函数统计包含共享文件的传递引用，并不等于模块专属数据库依赖。"
+      ]
+    },
+    {
+      "id": "lookup-tools",
+      "name": "查询工具",
+      "version": "未单独版本化",
+      "entries": [
+        "src/components/tools/LookupTool.tsx"
+      ],
+      "privateFiles": [],
+      "sharedFiles": [
+        "src/components/tools/LookupTool.tsx",
+        "src/components/tools/ToolShell.tsx",
+        "src/components/ui/button.tsx",
+        "src/lib/utils.ts"
+      ],
+      "entryCoverage": [
+        {
+          "path": "src/components/tools/LookupTool.tsx",
+          "included": true
+        }
+      ],
+      "sourceCoverage": {
+        "requested": 4,
+        "included": 4
+      },
+      "omittedFiles": [],
+      "tables": [],
+      "rpcs": [],
+      "migrations": [],
+      "warnings": [
+        "基于字面量 import 与调用的静态分析；变量路径、远程资源及运行时配置需人工核对。",
+        "共享 UI、全局 Tailwind 主题、路由、PluginRegistry 与 Platform Core 不属于独立模块包。",
+        "表与 SQL 函数统计包含共享文件的传递引用，并不等于模块专属数据库依赖。"
+      ]
+    },
+    {
+      "id": "time-tools",
+      "name": "时间工具",
+      "version": "未单独版本化",
+      "entries": [
+        "src/components/tools/TimeTool.tsx"
+      ],
+      "privateFiles": [
+        "src/components/tools/TimeTool.tsx"
+      ],
+      "sharedFiles": [
+        "src/components/tools/ToolShell.tsx",
+        "src/components/ui/button.tsx",
+        "src/components/ui/input.tsx",
+        "src/lib/utils.ts"
+      ],
+      "entryCoverage": [
+        {
+          "path": "src/components/tools/TimeTool.tsx",
+          "included": true
+        }
+      ],
+      "sourceCoverage": {
+        "requested": 5,
+        "included": 5
+      },
+      "omittedFiles": [],
+      "tables": [],
+      "rpcs": [],
+      "migrations": [],
+      "warnings": [
+        "基于字面量 import 与调用的静态分析；变量路径、远程资源及运行时配置需人工核对。",
+        "共享 UI、全局 Tailwind 主题、路由、PluginRegistry 与 Platform Core 不属于独立模块包。",
+        "表与 SQL 函数统计包含共享文件的传递引用，并不等于模块专属数据库依赖。"
+      ]
+    },
+    {
+      "id": "simple-tools",
+      "name": "通用实用工具",
+      "version": "未单独版本化",
+      "entries": [
+        "src/components/tools/SimpleTool.tsx"
+      ],
+      "privateFiles": [
+        "src/components/tools/SimpleTool.tsx"
+      ],
+      "sharedFiles": [
+        "src/components/tools/ToolShell.tsx",
+        "src/components/ui/button.tsx",
+        "src/components/ui/input.tsx",
+        "src/lib/utils.ts"
+      ],
+      "entryCoverage": [
+        {
+          "path": "src/components/tools/SimpleTool.tsx",
+          "included": true
+        }
+      ],
+      "sourceCoverage": {
+        "requested": 5,
+        "included": 5
+      },
+      "omittedFiles": [],
+      "tables": [],
+      "rpcs": [],
+      "migrations": [],
+      "warnings": [
+        "基于字面量 import 与调用的静态分析；变量路径、远程资源及运行时配置需人工核对。",
+        "共享 UI、全局 Tailwind 主题、路由、PluginRegistry 与 Platform Core 不属于独立模块包。",
+        "表与 SQL 函数统计包含共享文件的传递引用，并不等于模块专属数据库依赖。"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "DEPENDENCIES.md",
+      "bytes": 1586,
+      "sha256": "fd0b2756ecc2fe835ff9ce7ddc5b5702d0ef4a93e712b331539ab9c407af20df",
+      "kind": "export-documentation"
+    },
+    {
+      "path": "INSTALL.md",
+      "bytes": 4130,
+      "sha256": "9c12972e7cf63fcc4d0026e511ff2784afee8e9e8081ff812a779bec1bc3f67c",
+      "kind": "export-documentation"
+    },
+    {
+      "path": "MODULE_MANAGER_V1_1_REPORT.md",
+      "bytes": 2592,
+      "sha256": "a3f72b199becd2601ececfe78e0d888eebeccf109f51133b9b108b64d660d237",
+      "kind": "original-source"
+    },
+    {
+      "path": "MODULE_MANAGER_V1_REPORT.md",
+      "bytes": 3824,
+      "sha256": "6006787853c3744be7685d3412fc7d827db6a40b372e4515d9dd850d06fca808",
+      "kind": "original-source"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3256,
+      "sha256": "6860e3a59a1ba235132313d7ed755cbcd175d24332e91b6d4fa322e2b2263239",
+      "kind": "export-documentation"
+    },
+    {
+      "path": "components.json",
+      "bytes": 443,
+      "sha256": "37c484818824d2521eee3367e7aa2c2abbd19635d8103d19734b6e24603d0292",
+      "kind": "original-source"
+    },
+    {
+      "path": "database/extraction-report.json",
+      "bytes": 29548,
+      "sha256": "3e203df50dbd650fd3f500b92248c2a5fcff5a8747281092a2ca70870cb60247",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260605025102_b5a1855f-984a-411a-a705-bf46012dc5b6.sql",
+      "bytes": 3250,
+      "sha256": "7e4429da4af22a6d3048bbc09d9876bc128172571f853b86df4fd723953e3f73",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260605041821_89193d7f-8534-4876-9f51-9d5b4f24528c.sql",
+      "bytes": 922,
+      "sha256": "9f8b3010c7f7ebf3c5357b2b0e00a1d7bf6388161fd5a97067f663b61def7d2d",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260605041915_f2084296-4115-4972-9522-4f2f8b6d2663.sql",
+      "bytes": 1674,
+      "sha256": "d3baa10e61faf0bb3efa12338e8fe8a4bdffa28938716047fbf684cbc200fdae",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260605042003_6cd94604-6df1-416c-96e1-e1d8258c5bb8.sql",
+      "bytes": 1045,
+      "sha256": "377c703966c2e1b5ee0191074f42f8f3e2d0fb7eb7fce5d613d2fbdf7a244a83",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260605042145_9830a646-87e5-4bb2-9cba-3b95566dffee.sql",
+      "bytes": 671,
+      "sha256": "282bff673fc3d7ce4cc13b8fd81d1ed6033ce4941f1c1ed4c79d8b68805a33f2",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260701150020_80a3f5d8-f7c2-4c48-a7a7-2167b418c679.sql",
+      "bytes": 1014,
+      "sha256": "355d64d735b1488e0459cdbddea64256737f3ae4f60e9c9bf9088a7cd14f5f68",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260701155726_58964244-bc02-4244-8029-cb2bbb228957.sql",
+      "bytes": 2287,
+      "sha256": "d6d0d7f412fb50e3aafa6002dca907ed4964d5891bf8e83769d87723760b8bb5",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260701161506_bf4d7def-5e05-41ba-84d7-4e99337f4f76.sql",
+      "bytes": 210,
+      "sha256": "e7b6dd02b56d8cfa3130c7e57f355bc6d48622aa7d4f9cbeb992c24c5a53c48f",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260701200509_6225bdc7-d2b4-4fb7-b94d-3eed26d19051.sql",
+      "bytes": 158,
+      "sha256": "bebec736b91e98c69df2b610f3288d5adf4b4531e9a17183c64d19583e67672b",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260701210729_fcbce524-68f8-48a6-8bc2-1b360d9efe14.sql",
+      "bytes": 303,
+      "sha256": "03a06f7ef479f29c4712743c7217c43be68a6600f53af99486a2150d3b35cc19",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260701214137_aead1765-5198-4547-8484-28d09b8d7032.sql",
+      "bytes": 1125,
+      "sha256": "b739f900f605a9f823b4c1c8c930696e5a7706ac1e62e8007adc62942e91fb91",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260701215012_6ba6ffd4-687d-4966-8afd-fa0b11393e46.sql",
+      "bytes": 400,
+      "sha256": "1496a48e5e2393111453f8daf21de45607df2aa64cf6827d51dbe6594012d746",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260702034259_23a6e4cd-698a-468c-bac0-47945cfcc239.sql",
+      "bytes": 320,
+      "sha256": "4c5ce7d6c0523fe85d43bec0bb2696fe4d1550eb03a152305c5a8ece65ce5e4c",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260702040233_9fa40e10-e794-4996-9c5a-5ae919df5f58.sql",
+      "bytes": 399,
+      "sha256": "ac40f2954016df81c7b30b6c582d53f2886cc8b42155d1eade70a71fb9b83de0",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260702040522_9726a31b-c54d-4b9b-b41b-c792287e7a4b.sql",
+      "bytes": 205,
+      "sha256": "e9eb2f6ffe98c9afa4925b4761f34eb2735082c509a128f23e6129e866adc70b",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260702042637_542dff2e-393a-46a7-8641-645e31e04e3b.sql",
+      "bytes": 406,
+      "sha256": "8f972a7659c0dacccdfd77f01b0e95c0f7049cced1dfa671b7b319fb20f96a81",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260702044522_ba96bfb8-52a3-43ce-9e51-40a410ad49e8.sql",
+      "bytes": 1104,
+      "sha256": "b364377ee22de7c4e9fe071606dec22bef37ed2d8a80633a074cd29144fd6be4",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260702044927_af2e4621-3eeb-4d52-be59-ee5dfa9f8433.sql",
+      "bytes": 2093,
+      "sha256": "2143b32022f4cd5b32f1b6db73c7e0e06c7e53a4cd7a9da41744ac5c7b756ab4",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260702045449_160b3d53-8ed5-41ae-8622-72724f49f1d5.sql",
+      "bytes": 2831,
+      "sha256": "fc8678c4508a9f2ec64fa850cfd5113380c23b755dcea929b14d34594d2c8b14",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260702050253_0249cd05-9bd8-4fb3-bfb4-9caabeb03807.sql",
+      "bytes": 197,
+      "sha256": "ae72e59e9b05566623237eb41fa4c8cb637561486be05f6acdd505d273bd3038",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260702050635_9928d381-059e-49cc-9704-4f9a137bb863.sql",
+      "bytes": 1779,
+      "sha256": "b66d70559cc851a041aa8b5b5e20b22a6157896a8de3d2930a1555b048828232",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260702051702_6b3de6b6-253b-42a7-a251-612c146ee6d9.sql",
+      "bytes": 861,
+      "sha256": "96156993447e88101ae87a521160b15237e1ff602254c59c2a80e15bea2cfd56",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260702052021_ad015fd7-f374-4b7e-93cb-fb6605b50587.sql",
+      "bytes": 1103,
+      "sha256": "df91a85dc6e853751197c9e696d1f817eca517199cbc404db30449027a2fbf23",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260702052320_ecc42f51-8864-49e7-960d-2abbac4f0f68.sql",
+      "bytes": 957,
+      "sha256": "a7410f245c794775823c73df325a1c5ba3cb8ff971e6f8b6fbdf8fb4bceaa18b",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260702151720_5e9bd5c8-a46b-4742-934a-947a53544dba.sql",
+      "bytes": 167,
+      "sha256": "b0523be141275883f9986196cad9e7eb1b649bc1aa7624586fe0d410d45fae8d",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260702152539_b8e92111-20f3-4aa2-861d-62bd6c8624c9.sql",
+      "bytes": 249,
+      "sha256": "e6f382a3905e0afbbd4b04c7afb82a6898e4a2063605627835b7032617dfcb4b",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260702155037_2de0ab0a-a246-4a7f-9886-8adc549c3889.sql",
+      "bytes": 1762,
+      "sha256": "0a60ece623c1dbbc3c35cffc5ee0ff3502dc0917619d8805ab6fb289ab83d2c4",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260702161556_28cbbee8-acc3-4b6f-adda-afccbf660122.sql",
+      "bytes": 173,
+      "sha256": "cd19a074d17ba29fef89c09c7a518afbf0ae38c0eb82e5a2141c3414730ebf71",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260702163515_de9164e5-8670-4aa6-ba4b-6882c157d750.sql",
+      "bytes": 676,
+      "sha256": "e7fd9b6ecddbc2873a4be4ddb750390d4fdee26c7a7c0d428f8eadd788c74c4a",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260702171839_ec000826-f903-4cf6-a156-9058e8311965.sql",
+      "bytes": 284,
+      "sha256": "c2ed35656b4788493ad50ca3bdaef62bc7b333fac3ea65d7e9549939ce6b7802",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260702204434_3ba0bda5-3c2c-469a-a2bb-21f7ff6bd9b3.sql",
+      "bytes": 406,
+      "sha256": "564d68b42f75f4e28f225af549860a0a441b36bf4753d68a85abe9d058c795e5",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260702222743_c25634c7-0413-4941-b766-81e586bb9565.sql",
+      "bytes": 251,
+      "sha256": "765bc4f6a053303f16d64f3f4d385fa2dda488fac1a538a5fdaca10eb30c7276",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260703045414_457a0784-3a23-4a76-acdd-802280a2fbf5.sql",
+      "bytes": 232,
+      "sha256": "14eab983b7272adc5b704db01899d716a68939a1c41c9e97c85330857a41e1d0",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260706161829_eb8b618f-3bd9-467c-8f65-9e69559f32c1.sql",
+      "bytes": 1421,
+      "sha256": "4b69e8ba348d66de2271072ce98c3464cc3fe5195d7a0343c0cb912a99697099",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260706213857_0a448fd2-0a80-4403-8652-24163babc902.sql",
+      "bytes": 1461,
+      "sha256": "b7d7685af6cf891ac6a96c90614f0c5f6cff9ccf2c0430c21446e4b3abb95479",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260708073238_2fe825bc-d1a1-4063-a570-2b1b02463c54.sql",
+      "bytes": 260,
+      "sha256": "03869799f5a04c37de779ebb559b8570c247694a1deb6528d229b0be575b482b",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260724040204_83ce723c-5a79-4fe7-acd0-57139228372f.sql",
+      "bytes": 4204,
+      "sha256": "663366051a9b200a7590d801130605dc82cb4c57c68526e6994cd60bb289381a",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260724043025_d9a89132-189e-4df5-af6c-1cf1fcdd8798.sql",
+      "bytes": 5297,
+      "sha256": "b88faf7183477662b588008e1e275ecc96fdd1c222e5d08146b47cadcdf4689f",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260724060831_8909ced7-d162-4511-ad54-88aa195c037c.sql",
+      "bytes": 6374,
+      "sha256": "58289d1f8470c83aca092102e4e87bd74b2d32b252e272417ee28ea02875dd96",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260724060847_6f647861-37c0-4171-9042-74c05c6eb165.sql",
+      "bytes": 192,
+      "sha256": "b4ab04056e28ee5e4ba3de5361fdeb2620ad9538a3176ea96920ff43ec312649",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260724063833_3e42d9ad-4623-406c-9cd0-f5029f794c2c.sql",
+      "bytes": 1153,
+      "sha256": "bdb91815aa2107e461b938af5b9532b17fdd016dde7c3e4fcde07330176e6d77",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260724064024_8885f743-d651-4f09-a4c7-fbd768e31651.sql",
+      "bytes": 2838,
+      "sha256": "f309a8b276ca60c2036be3c2e295da3504dbdaf57e81d19c0e8cedb0901c91eb",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260724070041_f40d8a2b-e2ef-480b-9465-bb7e207baed7.sql",
+      "bytes": 404,
+      "sha256": "89c64e19816f7bc3dcb3857e59ae6ee0fdccb3e8401f399dbbaa949721cec6d2",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260730150450_0a91a860-1371-4f70-b372-b844650dfd7a.sql",
+      "bytes": 1418,
+      "sha256": "d3835abee915b369835c0f57c2d53b5996f06916dc90ffa97f9c6a7363eada41",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "database/schema-reference/20260730151005_b5cc659a-e44e-4253-8fca-e3645ac6305e.sql",
+      "bytes": 878,
+      "sha256": "260c10afde2a0ebec5f9a9bfc006cb4cf9c91b46ef1ac6a3f17392c732c63382",
+      "kind": "schema-extract"
+    },
+    {
+      "path": "package.json",
+      "bytes": 3770,
+      "sha256": "0b592290fd4bae9f08eb94b69efb131c535fa497cdc2e120a0337aa348ecc407",
+      "kind": "original-source"
+    },
+    {
+      "path": "scripts/build-module-exports.ts",
+      "bytes": 8969,
+      "sha256": "b9d6647a805fa929ed0911e2d4569997e215cc49fe7204450d97732f05d7c6ae",
+      "kind": "original-source"
+    },
+    {
+      "path": "scripts/module-export-archive.test.ts",
+      "bytes": 1928,
+      "sha256": "ca5fe86ba8f8aac3e57339d2306381850c73721fc5879388aee22e5512df1b7e",
+      "kind": "original-source"
+    },
+    {
+      "path": "scripts/module-export-lib.test.ts",
+      "bytes": 2453,
+      "sha256": "01c4039dfdf1aa67d1e789bd21730d18d67763865d4bc20f0f6adb41ab36d1e3",
+      "kind": "original-source"
+    },
+    {
+      "path": "scripts/module-export-lib.ts",
+      "bytes": 2466,
+      "sha256": "466ca3070e68f8388ae5657d4014c66995bc4592e01132d9b77ad295c13addaf",
+      "kind": "original-source"
+    },
+    {
+      "path": "scripts/module-manager-auth.test.ts",
+      "bytes": 1046,
+      "sha256": "6473430ded7af13c51e1944a14d907ab69ab6a3c07fe24cde26c68bba732a10d",
+      "kind": "original-source"
+    },
+    {
+      "path": "scripts/module-scan-lib.test.ts",
+      "bytes": 1269,
+      "sha256": "243734a41b93990043a91105c42f3c7b1c91450f6503d65e911b2dad686e7ff4",
+      "kind": "original-source"
+    },
+    {
+      "path": "scripts/module-scan-lib.ts",
+      "bytes": 1549,
+      "sha256": "0d6548c370467ce543f856d0692fedf7b733aac46fe9cab6ee29dccd367ee7bc",
+      "kind": "original-source"
+    },
+    {
+      "path": "scripts/scan-modules.ts",
+      "bytes": 8753,
+      "sha256": "994f78736d807a61cb7a56ec09336834ffe8b546ccd62de2a68cec02071f3b09",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/assets/sb-full-solution.jpg",
+      "bytes": 72705,
+      "sha256": "e065edeb609602a759339a2a6648b3142e41db70ebb495a2f3b7c592fffef41a",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/assets/sb-nas-builder.jpg",
+      "bytes": 45765,
+      "sha256": "047525466ab6ac4bbfddfc33ce2ad1057ec12a08067a48a0f2a02f44694e3e70",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/assets/sb-network-planner.jpg",
+      "bytes": 51115,
+      "sha256": "e2abdb93219886efb2f7cf3549ce1034538d1fb4023bc837e6ba7cb68d56d4ad",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/assets/sb-pc-builder.jpg",
+      "bytes": 77352,
+      "sha256": "d72c51bb7b682b81177aeb709fe4dae66c71b602abbd1b7f9ef998284db03c52",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/assets/service-business-platforms.jpg",
+      "bytes": 140119,
+      "sha256": "4733e025a724357656c376b61adfa2f7ff4d7575708936c99170fe73ec32e96a",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/assets/service-cloud-deployment.jpg",
+      "bytes": 137121,
+      "sha256": "09e7a5f28857547a68f15211f1484d98b5a813a4b46e67b2a43da99585462f04",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/assets/service-custom-software.jpg",
+      "bytes": 131429,
+      "sha256": "94d6fc2e364c17e9162ff5977d79ac08c06d691820388fc9e5ab7871f008b576",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/assets/service-home-media.jpg",
+      "bytes": 153051,
+      "sha256": "5ab29a1cd169fbdc917f713d59cd543cd81f976982ddaf8a718d3fe5380871c9",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/assets/service-home-network.jpg",
+      "bytes": 136120,
+      "sha256": "bba6cf864bd2a22c5533320e29a9ce2104c34799833c885885d29b4d4e43e4dc",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/assets/service-nas.jpg",
+      "bytes": 147867,
+      "sha256": "d0761bb6777ca8537bc80096818aae86833ab29ae06bb071c07062122f3e8a7f",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/assets/service-smart-home.jpg",
+      "bytes": 123936,
+      "sha256": "e6b54101a27c481fe46dbacf71738c07e9174e36acbae64ff4ee66b545338ba8",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/assets/service-websites.jpg",
+      "bytes": 165323,
+      "sha256": "c925841def888e21a5007873612a45cdadc8806c7176638f9e40ac0b60882029",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/admin/AdminShell.tsx",
+      "bytes": 11195,
+      "sha256": "9091bc3bf325c42c46b601d4b9d4547cfaf41f69d66018b8f0ba967992cddb07",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/admin/ConfirmDialog.tsx",
+      "bytes": 1346,
+      "sha256": "e863132fdca3174c8c43ac868084a9059a26a70866c3336a9fcf3583951a598f",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/admin/DataTable.tsx",
+      "bytes": 9652,
+      "sha256": "622c31f926a82041a3b2fa8290d9af4978d5efb6075e8df1716940b97d2a9b37",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/admin/EmojiPicker.tsx",
+      "bytes": 8925,
+      "sha256": "2a104c4310721e0cda24a73e8e58603b13bce4a66bf1efd64f6aa5e59257a6c3",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/admin/EmptyState.tsx",
+      "bytes": 791,
+      "sha256": "691600157dcbb26630c631db28ca056f2c49a63b50e826501ca0b5890d15e58a",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/admin/FormPanel.tsx",
+      "bytes": 1504,
+      "sha256": "34c6934ed3ccf655955e3e70aa3b1ad78cac4a6ce1e52d2a2d3109b1bcf77cbb",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/admin/ImageUpload.tsx",
+      "bytes": 2947,
+      "sha256": "bf637e78f1a44ec5082ccc78bca56a3ff5b9ad791ccaa59761c5d035bc5a4189",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/admin/ModuleExportDialog.tsx",
+      "bytes": 6139,
+      "sha256": "5110f3e0679bd9d7dc8892a32250b798763a0f2bf40d8780bc9899629a63d3f7",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/admin/ModuleManager.tsx",
+      "bytes": 11093,
+      "sha256": "556ac0974fb609ce42d31e386cb390d38d0f2156f4f27a117c3adfc8330d8559",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/admin/PageHeader.tsx",
+      "bytes": 557,
+      "sha256": "ea3f25edf7f213f20c08a766706d2307017333619c5ac5b9d83c72052bdfb5cc",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/ai/AiToolByKey.tsx",
+      "bytes": 19651,
+      "sha256": "4b4874d0c0b1b5e24b696ec3bc442fd4113fb99f74eb30c802d88af0b365b487",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/automotive/AutomotiveHub.tsx",
+      "bytes": 3008,
+      "sha256": "54f08ff81685d1b6bbfd06d51b8c69e9ee04326d226657382fa7dd9ff01b862b",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/bible/BibleCUNP.tsx",
+      "bytes": 1833,
+      "sha256": "bdcd39dc559c47f827db424b91dd63e86c0223fef6d41533d708f0b078fbb931",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/bible/BibleCUV.tsx",
+      "bytes": 1834,
+      "sha256": "8ca9329866b962a4932392ced8fb88fd3143eebec2020760a0e6e801105e97af",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/bible/BibleKJV.tsx",
+      "bytes": 1550,
+      "sha256": "c1e291211f1f55e2be146a4a3a81c5bbc867131f9b0454c44065c66cd60d0b24",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/bible/BibleReader.tsx",
+      "bytes": 7099,
+      "sha256": "16fa4a0f31278120b76a7bac95d823475734c68cad9b62d3e50037cdb25b98b5",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/calculator/Calculator.tsx",
+      "bytes": 9398,
+      "sha256": "1a719d0a0beb4199dc8092c45ea73e1ed517f50d28b9900096d38c3c13d05206",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/converter/UnitConverter.tsx",
+      "bytes": 8556,
+      "sha256": "299c9e703f7b1112606a81aec0cdeb7afaae82c1372fd4e35d6768a11e0d9c93",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/currency/CurrencyConverter.tsx",
+      "bytes": 13745,
+      "sha256": "18933c6e5984bbd509da0ce71e17eadd8a1a74625d4dfff79768f0931ec7c7f5",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/exam/C1MockExamHub.tsx",
+      "bytes": 3895,
+      "sha256": "1852dd930777d1310bea8a72ec8a8e546f71e1f13274e4eff3a514c49a8a6dc6",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/exam/C1QuestionBank.tsx",
+      "bytes": 35734,
+      "sha256": "ff02e056ba4b2e31dc6d46185a20ab041de36f5182f7d641283e8fd383d373cc",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/exam/ExamOptionList.tsx",
+      "bytes": 4094,
+      "sha256": "c878afbde49a58b63d04deffa432a26dd2ca85f3c03cc713aade33c753f789ca",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/photowall/AnimationLibrary.tsx",
+      "bytes": 31783,
+      "sha256": "4486d7d3bc38f73aae90c28222d187a67db0b7ccd38e79bfdf3f71403c93e4ec",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/photowall/Inspector.tsx",
+      "bytes": 23505,
+      "sha256": "498dbb4e8d5cd055241a067667d18289a028e62758956279b13b42a39d59228a",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/photowall/LeftPanels.tsx",
+      "bytes": 63748,
+      "sha256": "5aa59608bdbdaf5980d97afc3dbe4dd91759773eababadeac6a00fde73e18cce",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/photowall/PlaybackBar.tsx",
+      "bytes": 2384,
+      "sha256": "134171ee81222eebd80ee91c8cbb00d64abc3f5781ab4e89c57702f9a6a306c0",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/photowall/PreviewCanvas.tsx",
+      "bytes": 9583,
+      "sha256": "78959c1e9fad4a108c41f2889b6f4c71a33664bf0e991c3e835dc17e0ed3efbb",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/photowall/StudioEditor.tsx",
+      "bytes": 15416,
+      "sha256": "69c27c52d9bcdcf5df69dd2081b6ccbe512a232425450c15ada5b53817439ae4",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/photowall/Timeline.tsx",
+      "bytes": 21939,
+      "sha256": "eeff94db4c1f9d99fef7c77089fe13fbf0c1628fb8510841c8de2436e10637ae",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/photowall/ctx.ts",
+      "bytes": 2411,
+      "sha256": "edd374f555affaa6dc2c1538889bc0d58ad677e0aef41b4cc9538c5b86243f7f",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/photowall/rail.ts",
+      "bytes": 892,
+      "sha256": "afa5aef81c13522aa1dd5650da3bf2212d8af05926e2f46905a55a5a884ca091",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/solution-builder/BuilderShell.tsx",
+      "bytes": 21538,
+      "sha256": "a25d49efb30181115c63d2672ff84472342b8b3aa460886ed91db9adf9b5b744",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/solution-builder/SubmitDialog.tsx",
+      "bytes": 3811,
+      "sha256": "b33b6d940a6ff27034daf8965e350b88e981e3092e255bbff4964caf2104b0b0",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/solution-builder/builderHelpers.ts",
+      "bytes": 2422,
+      "sha256": "3bb1903488bcfd243ee530316286d1ba5e8639f3d676d06b3cab76fd97b11c12",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/solution-builder/pdf.ts",
+      "bytes": 9334,
+      "sha256": "55c083db2f4bd81971e18318abd9131e935112aa28a0bbf948b9259ea197d2cc",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/solution-builder/pdfFontLoader.ts",
+      "bytes": 2517,
+      "sha256": "cff239eef6e1a09cfdcac8172d6adf6a52543c06d7938d50c5352aaad337f719",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/tools/DevTool.tsx",
+      "bytes": 28073,
+      "sha256": "ad643df44c89ce872f3de89f00bc6fdfc3f4d19b80d38adbe6d46fdd2bfe47d2",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/tools/FileDrop.tsx",
+      "bytes": 3253,
+      "sha256": "101845f6010db365232ebed3e4fca2faf975fbb214fc517bd30388df150bac57",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/tools/FileHashTool.tsx",
+      "bytes": 5637,
+      "sha256": "e5093ae550d0cf78625b4f0d72e043bda229a58ba8ecd2f741ebd76c7edea695",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/tools/ImageTool.tsx",
+      "bytes": 21525,
+      "sha256": "7ce815739b7107d113ef4eb72bf362fcfc51c5041ad399e4548eb0a6f0ede088",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/tools/LookupTool.tsx",
+      "bytes": 5035,
+      "sha256": "5e9435f8c412b542a749d55582ba91401610bbcfd1fa719e726656f9fc3694a5",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/tools/NetworkTool.tsx",
+      "bytes": 13264,
+      "sha256": "e00437af8a5f78ebba346e085921289a2d02fcbeea9ca3c70f4c170380d237aa",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/tools/PdfTool.tsx",
+      "bytes": 13533,
+      "sha256": "92e20334ff16045e57bf7bf1cccf5402d812ce5be4e31d9e16862557714d8f11",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/tools/SimpleTool.tsx",
+      "bytes": 20775,
+      "sha256": "b25f4e9d8e3e998cae74088ceff92bf36c1f114c237110567c32f2c8980c8ade",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/tools/TextTool.tsx",
+      "bytes": 17800,
+      "sha256": "280947a85c5e823f9161166e24785bc6c43124d0537f74887fbd424a4ac4b4f8",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/tools/TimeTool.tsx",
+      "bytes": 19504,
+      "sha256": "cd56b2822d4091374bd32207b46f1d8a206d1c9f6e9ebda335b627bac680c890",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/tools/ToolShell.tsx",
+      "bytes": 2768,
+      "sha256": "24227b64a014adc82ed8ed4cd463d2fef1a33a46d9ad3c41f39f90fea73ed2c3",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/ui/alert-dialog.tsx",
+      "bytes": 4183,
+      "sha256": "ee4d7f3341a1e5592787b7dac8e924bd226189492819f6704d8a7faf8fe64d20",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "bytes": 1894,
+      "sha256": "e39813b666ba434660ec088356a0349246b6803a4e99961295d0c82bab1ab862",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/ui/card.tsx",
+      "bytes": 1817,
+      "sha256": "f13878a0078a5ef9f3e92af29259fc1e93ea56ea80cb992e0c4dea4e35396459",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/ui/checkbox.tsx",
+      "bytes": 1043,
+      "sha256": "c44d02535d5c9c92807576804407dd63d01e7189dbde526e925b53885e645fd4",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/ui/context-menu.tsx",
+      "bytes": 7391,
+      "sha256": "9ba8c0fc29c25f440a1d8806e16d42c1083e9909e7ed1f1b9b0deb2ae00e1d13",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/ui/dialog.tsx",
+      "bytes": 3648,
+      "sha256": "e3a6de153fb15597ea95be9c4549211a297c060267787915599e3d680d476bd9",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/ui/dropdown-menu.tsx",
+      "bytes": 7596,
+      "sha256": "c6eb5ff28e5bc3cdbe38a11d680aae56d885285e4aca7c8288609811effc04cb",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/ui/input.tsx",
+      "bytes": 776,
+      "sha256": "92debb7d6d2d96d9e607a42d5ce8f37b2d63384ae5dd9ffbbf5f047b680ffb85",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/ui/label.tsx",
+      "bytes": 716,
+      "sha256": "9f72e2ecf16206593aa9e3c4fbc14cd8e81aa8488d57d92d4a950b30935a9fa9",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/ui/navigation-menu.tsx",
+      "bytes": 5152,
+      "sha256": "755aecc77b7911ab61159c9fbb9b25254009eb4c32c95b1430b6b5b7d37ed8f0",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/ui/popover.tsx",
+      "bytes": 1352,
+      "sha256": "861c18577ea5988c6f5ca00d1c677200319fd427cf8b424e59a5cca6ff24f830",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/ui/progress.tsx",
+      "bytes": 781,
+      "sha256": "418f612946a520d1380b7a0d058185bb6a6d09846846dd6d6904a0016152dd4a",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/ui/select.tsx",
+      "bytes": 5749,
+      "sha256": "6d4deee18cf7ced0354eb719300833a83caf46400de6ee9c3d1942fa4c579ad4",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/ui/sheet.tsx",
+      "bytes": 4248,
+      "sha256": "a82f9341962e766ee925a2fe883b0a9ab5d5dd8475c402ac8e491ee37dc95fde",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/ui/slider.tsx",
+      "bytes": 1025,
+      "sha256": "d307cf3ff05b54be4a04389ef4379f9e8b4dc49720197937991ce843a8d4b5ec",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/ui/sonner.tsx",
+      "bytes": 734,
+      "sha256": "3ad40f66c339e799b1a57c00e10b4627294c7d580d99d8a48ae0d8d4c13cf931",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/ui/switch.tsx",
+      "bytes": 1156,
+      "sha256": "c3c298df4ffb56695e4a8f0ff3e37eee08437dec542a677153ec16bed0820107",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/ui/tabs.tsx",
+      "bytes": 1934,
+      "sha256": "e9b454d2f987c83b36cc8870bba47d9355db4e8f5c733b310dbc1119a7d27654",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/ui/textarea.tsx",
+      "bytes": 677,
+      "sha256": "35617a2cf053e52c9e56983bde82d556861d38e462f9e578876c8e99a0432687",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/components/ui/tooltip.tsx",
+      "bytes": 1278,
+      "sha256": "9682690fc3755d0f4b8684f2d7b1f77945876d41a45b723d0761b26804ad5010",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/hooks/use-auth.ts",
+      "bytes": 706,
+      "sha256": "9c2aeec8d472f771f2dc39db3134642cc76d30ddba5225bf18a8e01624043860",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/integrations/supabase/auth-attacher.ts",
+      "bytes": 611,
+      "sha256": "24d0dbdf8dc0fd49b391a948bd04e1db43b97a1d851acc391dd3d1b13b9797fd",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/integrations/supabase/auth-middleware.ts",
+      "bytes": 2269,
+      "sha256": "97fa7bfced309f47c17feeeca6a72bb50a308fb0bee26be2ad0faf78a342789b",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/integrations/supabase/public-server.ts",
+      "bytes": 1171,
+      "sha256": "1a44598b82acc169655a4d16603a326df963a53be23a1a5893c7096f1b51d712",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/integrations/supabase/types.ts",
+      "bytes": 58421,
+      "sha256": "6df7e8a41adfe62b43f6f6311968afcbd233baf69af4d97a9a9e4e78cb1570b0",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/ai-knowledge.functions.ts",
+      "bytes": 19408,
+      "sha256": "220e29e0c2143f9519e8c1dcd6b3afb57a4aaf7f21e68122d0774608aef347e3",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/ai-quota.functions.ts",
+      "bytes": 4096,
+      "sha256": "a12c15237af6224bf423de01f0bfa06ab4c4cbb1024c9a30e42ad50a7687a71b",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/ai.functions.ts",
+      "bytes": 2099,
+      "sha256": "b5f792edfd887cbccb6f99a8540741b35efb13d50c248ef7c4ec74228d212133",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/analytics.functions.ts",
+      "bytes": 6264,
+      "sha256": "2dc3c3b77200895cf4c3a2e3c072e1f56933a085773535e635e1486c590bf55a",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/bootstrap.functions.ts",
+      "bytes": 2016,
+      "sha256": "66284e24ea83de6ee8cb9ad7324fcc03e8da43c524c0fd2950e02f810dd8ad0b",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/calculators/automotive.ts",
+      "bytes": 2541,
+      "sha256": "358ba31e97bf15e6070b1a8edc7591c2b5a5f8d20afe3708621083c8e211d117",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/calculators/decoration.ts",
+      "bytes": 7566,
+      "sha256": "06fe9165953f422f29ce3e064d6006cc13a19c643d32325b8094ff5cbb14185e",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/calculators/finance.ts",
+      "bytes": 14072,
+      "sha256": "1b7e5d3b99bb16fc9e0b0bc3302fde39f873f5e8dc7bea4a7108cda6c084140d",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/calculators/health.ts",
+      "bytes": 8472,
+      "sha256": "8575f3427956fd2d85544711b4ca08eda2b7b7128e28057e05b256a9a8fb78ba",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/calculators/index.ts",
+      "bytes": 819,
+      "sha256": "030ab3475b9ce006a4f5f04ff60e670e62f08f41791bdf749fb901cb92c3ca79",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/calculators/logistics.ts",
+      "bytes": 5347,
+      "sha256": "4174507cbbcb52dcf861c8c280fe4a2fc4232715619072350dec0c7bf4281b4c",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/calculators/nas.ts",
+      "bytes": 5835,
+      "sha256": "935aeb14e1b5b2dd7486c0c0278d13e2dc4828231ff0b62ddc75fd630cf96feb",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/calculators/types.ts",
+      "bytes": 1180,
+      "sha256": "bb7ddab8c875ef5e06e345f4f1ca197467ba463771429ef97dba4d4a9e9e9038",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/calculators/usa.ts",
+      "bytes": 3567,
+      "sha256": "07693c4aff5b17caf2867db3e7555302e7f08c55cb796ed10670ac9a32ca2424",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/cms-admin.functions.ts",
+      "bytes": 11243,
+      "sha256": "657fa7d3ef06b21a62c419bbed2dbbde23e05075c0305c87b9eaef5bea320622",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/cms.functions.ts",
+      "bytes": 9457,
+      "sha256": "0a9390bc00c78f23850bc6909946f54d3f4b461df56f70f090e866ed4db1db1d",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/converters/area.ts",
+      "bytes": 2276,
+      "sha256": "1ac5e8fd11b032adcebd46f058ee4761ac1ff81250ce7198cdf0de7b01f212ba",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/converters/fuel.ts",
+      "bytes": 1921,
+      "sha256": "24afb3ed2639b3bc527b7629d13ee8bc01aef323a65719c6d5d1f8a465a28215",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/converters/index.ts",
+      "bytes": 1266,
+      "sha256": "1707146b17f5c3edfa33f6f1325c6a74132f3a3690b8a9c43bce1be995526a7f",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/converters/length.ts",
+      "bytes": 3098,
+      "sha256": "df3a1f2bb5fd1498ec69fc49ad2849bd13e8469ec08277fbcffd59af46e35676",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/converters/number.ts",
+      "bytes": 2098,
+      "sha256": "3cbbb015655359d0782e1986458e138307a44407db0bc66df4e72bc82fc3a7c7",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/converters/power.ts",
+      "bytes": 1977,
+      "sha256": "8fa0fa68161c32de70d5032245dec676c400d55490a77ef53fce5e7869258e5c",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/converters/pressure.ts",
+      "bytes": 1860,
+      "sha256": "6052463630dfe27c90f2dbc098c7f992b95de1b122e5e7e2088192db4ff7b95f",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/converters/speed.ts",
+      "bytes": 1638,
+      "sha256": "a3e0db881b658fdcd9ee2321f147136e38d5b2441e1b3e105f1409b7e2df641a",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/converters/storage.ts",
+      "bytes": 1888,
+      "sha256": "e64de03fbc0b871ca75575ed5f4422e0887b69e5e0a4bd6500589d9507d62f2e",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/converters/temperature.ts",
+      "bytes": 2269,
+      "sha256": "8c5efd736d61f4b5f18ceeb403eb463d70cd1701896b76ea4a10cb1f575210c6",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/converters/types.ts",
+      "bytes": 1358,
+      "sha256": "b657932d617a0250e229908f7404911c1fda904e4e2233424ddb9058a3f5af10",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/converters/units.ts",
+      "bytes": 8643,
+      "sha256": "7322c70904e2b3fd3e9d1287f666f8699fbfb8dd88dde6b27ab134284d7e0391",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/converters/volume.ts",
+      "bytes": 2520,
+      "sha256": "670a93f4754ff03b299b7ad28994f06075cf0d0406b2938475bd9fa97cdc6005",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/converters/weight.ts",
+      "bytes": 2119,
+      "sha256": "558caa719a933d34ecd9d2d317feea4d26d09d2a96ca0b328e21a44e62789637",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/download-file.ts",
+      "bytes": 884,
+      "sha256": "9c31bd39406c996d3fa0c4bd134109135959f343b2fa3ff832899e8f42f2c44a",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/error-capture.ts",
+      "bytes": 906,
+      "sha256": "adc4f6f1c8bdae036c9605b2db8372f2c6ed9fa037487ce288e2947472cfc568",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/error-page.ts",
+      "bytes": 1371,
+      "sha256": "635915886f5d44a18b6add2a53959dbe2e8ba1bb3f7e597fc714650e74157bb6",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/exams.functions.ts",
+      "bytes": 6046,
+      "sha256": "cf2d4df69d3120ec2b670368afeaa4d44c558f6dd2a6eb7a2e88b41cc8ea1e82",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/i18n.tsx",
+      "bytes": 12454,
+      "sha256": "15d6ec8a275563b5578c5a65d060b22b25879bb4f269baba6597c924453a2697",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/lovable-error-reporting.ts",
+      "bytes": 830,
+      "sha256": "ff65950d5e47a0ee77eb0ca989ca86a6749703afb56e464f5eaeaf313405321e",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/media.ts",
+      "bytes": 444,
+      "sha256": "308291aa372310843e5ae26325ceedbb80901ea014a41d0b32c0d2e727e25fe0",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/module-export-payloads.server.ts",
+      "bytes": 4836021,
+      "sha256": "b942da52e898e52e57979aeae8ab7164e1f3525ec3950b88db17d8ba64fe5da9",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/module-export-policy.ts",
+      "bytes": 1100,
+      "sha256": "94aba8704f8bbd2d9aba3db34634ae9bd9b20c5b50e43c709896a0eeab651508",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/module-export-snapshot.server.ts",
+      "bytes": 188081,
+      "sha256": "88fe60eb12ee11d686e832daab65e5b83ad055919d585d28abb57bf7fc86ec4e",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/module-export.functions.ts",
+      "bytes": 2452,
+      "sha256": "01cb69013763a6653c5069b8ecd58e4abaaeafa1ab0201de93626ed07078a63f",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/module-export.types.ts",
+      "bytes": 732,
+      "sha256": "1bb4e671dd715b59bbe260b7a8cf65ba5c16c521672927618aba37ac8ef03d22",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/module-inventory.server.ts",
+      "bytes": 91929,
+      "sha256": "2ede91bee5ffe76178d3d08d854f1fdffbb3cbf6a3ed3ce46634b311272aab03",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/module-manager.functions.ts",
+      "bytes": 463,
+      "sha256": "40fc742686992ee9ac23800c995aade9e5d9bb3ccd5ec82af0ed0fcc1cb3a7f5",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/module-manager.types.ts",
+      "bytes": 703,
+      "sha256": "8471cfa6c6d470240d24d745effdc5cef9c97294f1fa85d33810465b2d9dcdf1",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/nav-visibility.functions.ts",
+      "bytes": 1792,
+      "sha256": "8d7a43794e444e5718b5b57c1980f5aac47425cbb500692697b9463d8d8bbc4a",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/network.functions.ts",
+      "bytes": 10399,
+      "sha256": "1d863b896e8181b10e01bfea3972a6e4e00e4c9b65ad2ef46a7f0603d22789db",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/pages-admin.functions.ts",
+      "bytes": 5656,
+      "sha256": "51d2b64bf23bc29ea3280d19896eebdd5e4134de9c05643236727fbb97c2c618",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/photowall/animations.ts",
+      "bytes": 63498,
+      "sha256": "0b89acd1249394655f9cddf6fd49c41d9b207b96e68d6cc7d8f5ffaaf241d47d",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/photowall/audio.ts",
+      "bytes": 1991,
+      "sha256": "78e3850561a7947e63ab75fc21690564d1be3614f7af04f4318a8d8a5f7fadb0",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/photowall/export.ts",
+      "bytes": 5328,
+      "sha256": "af8dadcc8e0c3bc7f4c657036b4fd0e070da2d2da9aa8542d18fa807ac08bf6a",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/photowall/fx.ts",
+      "bytes": 21227,
+      "sha256": "9e468fb5b2d8e7ce3bfef9ee3c416bd9340d225671d934857df55d8644f53329",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/photowall/poster.functions.ts",
+      "bytes": 815,
+      "sha256": "16fb17efb15ed031460e995b947c4ac92507f6eddd807bcde7da530c49e14663",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/photowall/poster.server.ts",
+      "bytes": 2856,
+      "sha256": "e1327c1094193bfaf78b3b9cc058da142b2f83733d42fb053e60a1cb698b3087",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/photowall/presets.ts",
+      "bytes": 5224,
+      "sha256": "4f5861e1d0a0377a72e0f419f8ed06a937dce9f4c2c904e991cddc48f8e97ec6",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/photowall/render.ts",
+      "bytes": 36636,
+      "sha256": "a4d693633ea289f6a41366eb25b5b77f0c7e7ac6ba08e206c41ed8701e887a31",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/photowall/scenes.ts",
+      "bytes": 26715,
+      "sha256": "715e89a226271c0afd1f6a5eca56dc98e140528ab06057a9786197e8a4f8541b",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/photowall/store.ts",
+      "bytes": 3057,
+      "sha256": "7c5185d5da99727e077f1c9c9783a65c0067699ff90942f867a56eedd3b5c1a1",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/photowall/text.ts",
+      "bytes": 23546,
+      "sha256": "e48a1ca169902579ee820b0799fe0f2f824ca8f9f429a2e2cd3ce3f63e36c6bf",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/photowall/types.ts",
+      "bytes": 9842,
+      "sha256": "8db118a554bca8f20cf326628415fc69adb964abc739164a3523c558015f9ae7",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/platform-bootstrap.tsx",
+      "bytes": 2943,
+      "sha256": "d73032adeff5e437abfe228493afaccee42ba374f9e7d63a2e09687be8283a43",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/platform.ts",
+      "bytes": 849,
+      "sha256": "39b54b38469b810cf0c79ad371c71c3d697f28b847b8b1eddfebd8eb0a80a081",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/quiz.functions.ts",
+      "bytes": 14800,
+      "sha256": "f1c05840490ee36ad63eb0ee7695b8abb1db9b857e66d6ff126a6bfd8de9909b",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/services-data.ts",
+      "bytes": 16228,
+      "sha256": "626b414329846937b859c9244df323b968aabf431f0c1cf84cf3683e5bccb676",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/solution-builder/calc.ts",
+      "bytes": 5005,
+      "sha256": "848503f022f95ce240a703594e31d5d01c2db2ed2239c13b421a5f85b5f2031e",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/solution-builder/compat.ts",
+      "bytes": 13445,
+      "sha256": "ef6138eac98b6408af7d8cd88782aa2150023c82754c223b4a9e21ac0756418c",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/solution-builder/i18n.ts",
+      "bytes": 4533,
+      "sha256": "94a31480ccbb41ffa49b306300965a9a226ad66650ce5f78d500501f23932baa",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/solution-builder/types.ts",
+      "bytes": 5239,
+      "sha256": "bec552c9f44402fe94b221578e9ddca7c8a98dd8b0084f41f54a01b0ae852c80",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/solution-builder.functions.ts",
+      "bytes": 36623,
+      "sha256": "7cf37017fbd2a6b9849e30ef31e6502d6370d8e61e8811701266e38d6040428c",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/tools/ico.ts",
+      "bytes": 1225,
+      "sha256": "8e470eb492e6e74718c793d616fff2031a36bac810287895167fd63e7cf52a8c",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/tools/pdfjs.ts",
+      "bytes": 809,
+      "sha256": "7f229a80b28066bc6729adb19f3544931abf936bf0b55d6510cd8061fd46bb3c",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/tools-admin.functions.ts",
+      "bytes": 6794,
+      "sha256": "4b9b18134e8ed2a12e3ca7f16884e922045ece69a170f006027ad81bb86bff75",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/translate.functions.ts",
+      "bytes": 2458,
+      "sha256": "52aa3fcef1710b6253dc3fc1fabeae86f9e3f992941249ab55f4641ea15a9c4a",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "bytes": 169,
+      "sha256": "d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/router.tsx",
+      "bytes": 455,
+      "sha256": "32ba08cfe42ffbab12ffabc304d3f9686b9e8a1ea3f42299cde64267c06a70d3",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/routes/__root.tsx",
+      "bytes": 5625,
+      "sha256": "ef98a426ec417cbab7aff516337df73595996e3d8b31e123582f1c949af91df7",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/routes/_authenticated/admin.tools.index.tsx",
+      "bytes": 40297,
+      "sha256": "196f18c9080e9687500530b6c92b4692b62ead05f084f0c98c836eb754924b21",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/routes/_authenticated/admin.tools.tsx",
+      "bytes": 172,
+      "sha256": "14e6f3f40f18368956fe12ee4e70cb79d5f31725486d8236052bf8a986f01ab3",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/routes/_authenticated/admin.tsx",
+      "bytes": 332,
+      "sha256": "a9ddad249230f0dd78987c520a488d561bcf83c074a501de33ce7f06221ba58f",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/routes/_authenticated.tsx",
+      "bytes": 2383,
+      "sha256": "7d568b9b77e29f37d3b4ace2b4e80b78b656876f3595424bbd809ad83ecb325d",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/routes/display.photo-wall-preview.$id.tsx",
+      "bytes": 10216,
+      "sha256": "90da3e970c1513c72fb9734db4487d89e45b7968e5aeb933244b7da2e2098943",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/routes/dmv.c1.question-bank.tsx",
+      "bytes": 986,
+      "sha256": "6eedf59fdedf283d6bf94e764110bb8de1300f3552999f45b4d7a11ad99463a4",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/routes/p.$slug.i.$itemSlug.tsx",
+      "bytes": 14721,
+      "sha256": "a119ad1f4fd5c6e2e1ac21ed809354045fece60fc535975ea9145c4ac7575c8f",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/routes/p.$slug.index.tsx",
+      "bytes": 29217,
+      "sha256": "6df50429e0fd2520e5a11d3b273926c3f4b9b01a95495278570b84d6aa33b41e",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/routes/p.drive.c1.tsx",
+      "bytes": 96476,
+      "sha256": "5c1f349baaecfd6b62e178e8c8b65f537ff9b33923221a2d051bbe7a154407a3",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/routes/tools.index.tsx",
+      "bytes": 264,
+      "sha256": "f3cdd1140bd305e7b975bd1d7c9432920d148967fe097ee2079fc98d72fff546",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/routes/tools.photo-wall.$id.tsx",
+      "bytes": 2175,
+      "sha256": "f7efdb13a0f1ffe0d40b2664240a7ab7f97017d123859bf33c2d8d27b755b46f",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/routes/tools.photo-wall.index.tsx",
+      "bytes": 7698,
+      "sha256": "52ebb1ca97dff109b416e718e75a703bbec65cff4a87aadeca3b712d4950575c",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/routes/tools.photo-wall.tsx",
+      "bytes": 162,
+      "sha256": "d8114477935049a54536a5358522318af4f643ae3ac53e8c3274ac4294494ce1",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/routes/tools.solution-builder.full-solution.tsx",
+      "bytes": 8175,
+      "sha256": "b2aec0c81cf3a5213f7cd9beb99f01e1dd14fd910175207a9c70c78d9f82d5ef",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/routes/tools.solution-builder.home-network.tsx",
+      "bytes": 10499,
+      "sha256": "3ae202948f202b5e8defa4c40b922716102880f420ff240be45268a1aba3ddec",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/routes/tools.solution-builder.index.tsx",
+      "bytes": 3596,
+      "sha256": "797bc7e2b96b65c41c93d7c7cc0c999a5c2ab755029f0119bfeada7195d8fafc",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/routes/tools.solution-builder.nas.tsx",
+      "bytes": 10343,
+      "sha256": "15d9661ec3e677eacab223d25ed274040793431ed888f5d0ec033668b1607ffe",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/routes/tools.solution-builder.pc.tsx",
+      "bytes": 9897,
+      "sha256": "cfed1029cea31bd996c5c88b748f3a84fbc60f468a90904934d15e98ddfb7af2",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/routes/tools.solution-builder.s.$token.tsx",
+      "bytes": 6892,
+      "sha256": "7da66c6fa840b4ead2e66652b9f9bfb9ed3f81347387074c02c374483d6f825d",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/routes/tools.solution-builder.tsx",
+      "bytes": 675,
+      "sha256": "a7dfcd0148ca4f1cf5d24a7229fc97aaf6070289658f3602a4a3b36f172116e3",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/routes/tools.tsx",
+      "bytes": 271,
+      "sha256": "2c11680c9e7f07c175dd5c725cdf4939f0287baa4486914978524003df78de78",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/server.ts",
+      "bytes": 1846,
+      "sha256": "1900b5e54d8ca6c4ae8229a2875e1791ab9752f4123b864acc2b3b60f53a74f1",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/start.ts",
+      "bytes": 739,
+      "sha256": "14a377e6b881f57c252819c5c5d254f89d8c916f0090837224df4a8d5a0f608e",
+      "kind": "original-source"
+    },
+    {
+      "path": "src/styles.css",
+      "bytes": 5655,
+      "sha256": "29f12b25c7c28934469eaf4924edc1ff43e31d36cbf7b1314ef36351c850e99f",
+      "kind": "original-source"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 672,
+      "sha256": "8f085c1d4841928370f6922fc9b8cabe3dfe84d266fc734a08d3e0dc3f92490d",
+      "kind": "original-source"
+    },
+    {
+      "path": "vite.config.ts",
+      "bytes": 811,
+      "sha256": "bbaf99aca461074821d30d8fb96cc3ed36066caa534f66134a0f8220c37b5a62",
+      "kind": "original-source"
+    }
+  ],
+  "fileCount": 248,
+  "originalSourceFileCount": 198,
+  "checksumScope": "files array covers all files except manifest.json itself; ZIP SHA-256 supplied separately",
+  "dependencies": {
+    "@fontsource/noto-sans-sc": "^5.3.0",
+    "@hookform/resolvers": "^5.2.2",
+    "@radix-ui/react-accordion": "^1.2.12",
+    "@radix-ui/react-alert-dialog": "^1.1.15",
+    "@radix-ui/react-aspect-ratio": "^1.1.8",
+    "@radix-ui/react-avatar": "^1.1.11",
+    "@radix-ui/react-checkbox": "^1.3.3",
+    "@radix-ui/react-collapsible": "^1.1.12",
+    "@radix-ui/react-context-menu": "^2.2.16",
+    "@radix-ui/react-dialog": "^1.1.15",
+    "@radix-ui/react-dropdown-menu": "^2.1.16",
+    "@radix-ui/react-hover-card": "^1.1.15",
+    "@radix-ui/react-label": "^2.1.8",
+    "@radix-ui/react-menubar": "^1.1.16",
+    "@radix-ui/react-navigation-menu": "^1.2.14",
+    "@radix-ui/react-popover": "^1.1.15",
+    "@radix-ui/react-progress": "^1.1.8",
+    "@radix-ui/react-radio-group": "^1.3.8",
+    "@radix-ui/react-scroll-area": "^1.2.10",
+    "@radix-ui/react-select": "^2.2.6",
+    "@radix-ui/react-separator": "^1.1.8",
+    "@radix-ui/react-slider": "^1.3.6",
+    "@radix-ui/react-slot": "^1.2.4",
+    "@radix-ui/react-switch": "^1.2.6",
+    "@radix-ui/react-tabs": "^1.1.13",
+    "@radix-ui/react-toggle": "^1.1.10",
+    "@radix-ui/react-toggle-group": "^1.1.11",
+    "@radix-ui/react-tooltip": "^1.2.8",
+    "@supabase/supabase-js": "^2.107.0",
+    "@tailwindcss/vite": "^4.2.1",
+    "@tanstack/react-query": "^5.83.0",
+    "@tanstack/react-router": "1.170.41",
+    "@tanstack/react-router-with-query": "^1.130.17",
+    "@tanstack/react-start": "1.168.60",
+    "@tanstack/router-plugin": "1.168.42",
+    "browser-image-compression": "^2.0.2",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "cronstrue": "^3.24.0",
+    "date-fns": "^4.1.0",
+    "diff": "^9.0.0",
+    "embla-carousel-react": "^8.6.0",
+    "file-saver": "^2.0.5",
+    "html2canvas-pro": "^2.3.1",
+    "input-otp": "^1.4.2",
+    "isomorphic-dompurify": "^3.19.0",
+    "js-yaml": "^5.2.0",
+    "jsbarcode": "^3.12.3",
+    "jspdf": "^4.2.1",
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.575.0",
+    "marked": "^18.0.7",
+    "opencc-js": "^1.3.2",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.1.200",
+    "qrcode": "^1.5.4",
+    "react": "^19.2.0",
+    "react-day-picker": "^9.14.0",
+    "react-dom": "^19.2.0",
+    "react-hook-form": "^7.71.2",
+    "react-resizable-panels": "^4.6.5",
+    "recharts": "^2.15.4",
+    "sonner": "^2.0.7",
+    "spark-md5": "^3.0.2",
+    "tailwind-merge": "^3.5.0",
+    "tailwindcss": "^4.2.1",
+    "tw-animate-css": "^1.3.4",
+    "ua-parser-js": "^2.0.10",
+    "vaul": "^1.1.2",
+    "vite-tsconfig-paths": "^6.0.2",
+    "xml-formatter": "^3.7.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.32.0",
+    "@lovable.dev/vite-tanstack-config": "2.26.5",
+    "@types/file-saver": "^2.0.7",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.16.5",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/spark-md5": "^3.0.5",
+    "@vitejs/plugin-react": "^5.0.4",
+    "eslint": "^9.32.0",
+    "eslint-config-prettier": "^10.1.1",
+    "eslint-plugin-prettier": "^5.2.6",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^15.15.0",
+    "nitro": "3.0.260603-beta",
+    "prettier": "^3.7.3",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.56.1",
+    "vite": "^7.3.1"
+  },
+  "missingTargetPackages": [
+    "@fontsource/noto-sans-sc",
+    "browser-image-compression",
+    "cronstrue",
+    "diff",
+    "file-saver",
+    "html2canvas-pro",
+    "js-yaml",
+    "jsbarcode",
+    "jspdf",
+    "jszip",
+    "marked",
+    "opencc-js",
+    "pdf-lib",
+    "pdfjs-dist",
+    "spark-md5",
+    "ua-parser-js",
+    "xml-formatter"
+  ],
+  "excludedFiles": [
+    {
+      "path": "src/integrations/supabase/client.server.ts",
+      "reason": "Source-project generated connection/session configuration; use target generated client"
+    },
+    {
+      "path": "src/integrations/supabase/client.ts",
+      "reason": "Source-project generated connection/session configuration; use target generated client"
+    },
+    {
+      "path": "src/components/SiteLayout.tsx",
+      "reason": "硬编码敏感凭据"
+    },
+    {
+      "path": "src/integrations/supabase/previewAuthStorage.ts",
+      "reason": "Source-project generated connection/session configuration; use target generated client"
+    },
+    {
+      "path": "src/assets/favicon.png.asset.json",
+      "reason": "Source-scoped asset pointer; original media bytes not included"
+    },
+    {
+      "path": "src/routeTree.gen.ts",
+      "reason": "Generated routing / configuration / forbidden artifact"
+    }
+  ],
+  "unresolvedLiteralImportsBeforeExclusions": [],
+  "embeddedArchiveModules": [
+    "calculator",
+    "converter",
+    "currency",
+    "bible",
+    "c1-exam",
+    "c1-bank",
+    "automotive",
+    "photo-wall",
+    "solution-builder",
+    "ai-tools",
+    "dev-tools",
+    "text-tools",
+    "image-tools",
+    "pdf-tools",
+    "file-hash",
+    "network-tools",
+    "lookup-tools",
+    "time-tools",
+    "simple-tools"
+  ],
+  "embeddedArchiveFileCount": 449,
+  "limits": [
+    "Not self-contained: omitted sensitive layout, target-generated clients, generated route tree and scoped favicon require adaptation.",
+    "Database SQL is structure reference only, not ready-to-apply migration history.",
+    "Target integration, auth behavior, providers and database CRUD not verified.",
+    "Static credential screening is not a complete security audit."
+  ]
+}
