@@ -59,6 +59,748 @@ export type Database = {
         }
         Relationships: []
       }
+      mytools_import_batches: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          id: string
+          record_counts: Json
+          source_archive_sha256: string
+          status: string
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          id: string
+          record_counts?: Json
+          source_archive_sha256: string
+          status?: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          record_counts?: Json
+          source_archive_sha256?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      mytools_question_bank_nodes: {
+        Row: {
+          created_at: string
+          description: string | null
+          icon: string | null
+          id: string
+          import_batch_id: string | null
+          include_in_exam: boolean
+          is_active: boolean
+          legacy_category: string | null
+          metadata: Json
+          name: string
+          name_en: string | null
+          node_type: string
+          notes: string | null
+          parent_id: string | null
+          slug: string
+          sort_order: number
+          source: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          icon?: string | null
+          id?: string
+          import_batch_id?: string | null
+          include_in_exam?: boolean
+          is_active?: boolean
+          legacy_category?: string | null
+          metadata?: Json
+          name: string
+          name_en?: string | null
+          node_type: string
+          notes?: string | null
+          parent_id?: string | null
+          slug: string
+          sort_order?: number
+          source?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          icon?: string | null
+          id?: string
+          import_batch_id?: string | null
+          include_in_exam?: boolean
+          is_active?: boolean
+          legacy_category?: string | null
+          metadata?: Json
+          name?: string
+          name_en?: string | null
+          node_type?: string
+          notes?: string | null
+          parent_id?: string | null
+          slug?: string
+          sort_order?: number
+          source?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mytools_question_bank_nodes_import_batch_id_fkey"
+            columns: ["import_batch_id"]
+            isOneToOne: false
+            referencedRelation: "mytools_import_batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mytools_question_bank_nodes_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "mytools_question_bank_nodes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mytools_quiz_exams: {
+        Row: {
+          back_href: string | null
+          back_label: string | null
+          bilingual: boolean
+          category: string
+          created_at: string
+          id: string
+          import_batch_id: string | null
+          is_active: boolean
+          pass_count: number
+          sort_order: number
+          subtitle: string | null
+          time_seconds: number
+          title: string
+          total_questions: number
+          updated_at: string
+        }
+        Insert: {
+          back_href?: string | null
+          back_label?: string | null
+          bilingual?: boolean
+          category: string
+          created_at?: string
+          id?: string
+          import_batch_id?: string | null
+          is_active?: boolean
+          pass_count?: number
+          sort_order?: number
+          subtitle?: string | null
+          time_seconds?: number
+          title: string
+          total_questions?: number
+          updated_at?: string
+        }
+        Update: {
+          back_href?: string | null
+          back_label?: string | null
+          bilingual?: boolean
+          category?: string
+          created_at?: string
+          id?: string
+          import_batch_id?: string | null
+          is_active?: boolean
+          pass_count?: number
+          sort_order?: number
+          subtitle?: string | null
+          time_seconds?: number
+          title?: string
+          total_questions?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mytools_quiz_exams_import_batch_id_fkey"
+            columns: ["import_batch_id"]
+            isOneToOne: false
+            referencedRelation: "mytools_import_batches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mytools_quiz_questions: {
+        Row: {
+          category: string
+          correct_answer: string
+          created_at: string
+          difficulty: string | null
+          explanation: string | null
+          explanation_en: string | null
+          google_keywords: string | null
+          id: string
+          image_url: string | null
+          import_batch_id: string | null
+          is_active: boolean
+          manual_chapter: string | null
+          manual_name: string | null
+          manual_page: string | null
+          manual_url: string | null
+          official_source: string | null
+          option_a: string
+          option_a_en: string | null
+          option_b: string
+          option_b_en: string | null
+          option_c: string | null
+          option_c_en: string | null
+          option_d: string | null
+          option_d_en: string | null
+          question: string
+          question_bank_id: string | null
+          question_en: string | null
+          question_type: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          category?: string
+          correct_answer: string
+          created_at?: string
+          difficulty?: string | null
+          explanation?: string | null
+          explanation_en?: string | null
+          google_keywords?: string | null
+          id?: string
+          image_url?: string | null
+          import_batch_id?: string | null
+          is_active?: boolean
+          manual_chapter?: string | null
+          manual_name?: string | null
+          manual_page?: string | null
+          manual_url?: string | null
+          official_source?: string | null
+          option_a: string
+          option_a_en?: string | null
+          option_b: string
+          option_b_en?: string | null
+          option_c?: string | null
+          option_c_en?: string | null
+          option_d?: string | null
+          option_d_en?: string | null
+          question: string
+          question_bank_id?: string | null
+          question_en?: string | null
+          question_type?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          correct_answer?: string
+          created_at?: string
+          difficulty?: string | null
+          explanation?: string | null
+          explanation_en?: string | null
+          google_keywords?: string | null
+          id?: string
+          image_url?: string | null
+          import_batch_id?: string | null
+          is_active?: boolean
+          manual_chapter?: string | null
+          manual_name?: string | null
+          manual_page?: string | null
+          manual_url?: string | null
+          official_source?: string | null
+          option_a?: string
+          option_a_en?: string | null
+          option_b?: string
+          option_b_en?: string | null
+          option_c?: string | null
+          option_c_en?: string | null
+          option_d?: string | null
+          option_d_en?: string | null
+          question?: string
+          question_bank_id?: string | null
+          question_en?: string | null
+          question_type?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mytools_quiz_questions_import_batch_id_fkey"
+            columns: ["import_batch_id"]
+            isOneToOne: false
+            referencedRelation: "mytools_import_batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mytools_quiz_questions_question_bank_id_fkey"
+            columns: ["question_bank_id"]
+            isOneToOne: false
+            referencedRelation: "mytools_question_bank_nodes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mytools_sb_brands: {
+        Row: {
+          brand_code: string
+          country: string | null
+          created_at: string
+          description: string | null
+          id: string
+          import_batch_id: string | null
+          is_active: boolean
+          logo_url: string | null
+          name: string
+          name_en: string | null
+          name_zh: string | null
+          sort_order: number
+          updated_at: string
+          website_url: string | null
+        }
+        Insert: {
+          brand_code: string
+          country?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          import_batch_id?: string | null
+          is_active?: boolean
+          logo_url?: string | null
+          name: string
+          name_en?: string | null
+          name_zh?: string | null
+          sort_order?: number
+          updated_at?: string
+          website_url?: string | null
+        }
+        Update: {
+          brand_code?: string
+          country?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          import_batch_id?: string | null
+          is_active?: boolean
+          logo_url?: string | null
+          name?: string
+          name_en?: string | null
+          name_zh?: string | null
+          sort_order?: number
+          updated_at?: string
+          website_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mytools_sb_brands_import_batch_id_fkey"
+            columns: ["import_batch_id"]
+            isOneToOne: false
+            referencedRelation: "mytools_import_batches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mytools_sb_categories: {
+        Row: {
+          builder_type: string
+          code: string
+          created_at: string
+          description: string | null
+          icon: string | null
+          id: string
+          import_batch_id: string | null
+          is_active: boolean
+          name_en: string
+          name_zh: string
+          parent_code: string | null
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          builder_type: string
+          code: string
+          created_at?: string
+          description?: string | null
+          icon?: string | null
+          id?: string
+          import_batch_id?: string | null
+          is_active?: boolean
+          name_en: string
+          name_zh: string
+          parent_code?: string | null
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          builder_type?: string
+          code?: string
+          created_at?: string
+          description?: string | null
+          icon?: string | null
+          id?: string
+          import_batch_id?: string | null
+          is_active?: boolean
+          name_en?: string
+          name_zh?: string
+          parent_code?: string | null
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mytools_sb_categories_import_batch_id_fkey"
+            columns: ["import_batch_id"]
+            isOneToOne: false
+            referencedRelation: "mytools_import_batches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mytools_sb_products: {
+        Row: {
+          annual_fee: number
+          architecture: string | null
+          brand: string | null
+          brand_id: string | null
+          builder_types: string[]
+          category: string
+          category_id: string | null
+          codename: string | null
+          compat: Json
+          cost_price: number | null
+          created_at: string
+          currency: string
+          data_completeness: string
+          deleted_at: string | null
+          description_en: string | null
+          description_zh: string | null
+          gallery_urls: string[]
+          generation: string | null
+          id: string
+          image_url: string | null
+          import_batch_id: string | null
+          install_fee: number
+          internal_notes: string | null
+          is_sample: boolean
+          is_visible: boolean
+          launch_date: string | null
+          launch_year: number | null
+          lead_time_days: number | null
+          list_price: number
+          manufacturer_url: string | null
+          model: string | null
+          monthly_fee: number
+          name_en: string
+          name_zh: string
+          performance_scores: Json
+          price_updated_at: string
+          product_code: string | null
+          series: string | null
+          short_description_en: string | null
+          short_description_zh: string | null
+          sku: string | null
+          slug: string
+          sort_order: number
+          specification_pdf_url: string | null
+          specs: Json
+          stock_quantity: number | null
+          stock_status: string
+          subcategory: string | null
+          updated_at: string
+          usage_tags: string[]
+          warranty_months: number | null
+        }
+        Insert: {
+          annual_fee?: number
+          architecture?: string | null
+          brand?: string | null
+          brand_id?: string | null
+          builder_types?: string[]
+          category: string
+          category_id?: string | null
+          codename?: string | null
+          compat?: Json
+          cost_price?: number | null
+          created_at?: string
+          currency?: string
+          data_completeness?: string
+          deleted_at?: string | null
+          description_en?: string | null
+          description_zh?: string | null
+          gallery_urls?: string[]
+          generation?: string | null
+          id?: string
+          image_url?: string | null
+          import_batch_id?: string | null
+          install_fee?: number
+          internal_notes?: string | null
+          is_sample?: boolean
+          is_visible?: boolean
+          launch_date?: string | null
+          launch_year?: number | null
+          lead_time_days?: number | null
+          list_price?: number
+          manufacturer_url?: string | null
+          model?: string | null
+          monthly_fee?: number
+          name_en: string
+          name_zh: string
+          performance_scores?: Json
+          price_updated_at?: string
+          product_code?: string | null
+          series?: string | null
+          short_description_en?: string | null
+          short_description_zh?: string | null
+          sku?: string | null
+          slug: string
+          sort_order?: number
+          specification_pdf_url?: string | null
+          specs?: Json
+          stock_quantity?: number | null
+          stock_status?: string
+          subcategory?: string | null
+          updated_at?: string
+          usage_tags?: string[]
+          warranty_months?: number | null
+        }
+        Update: {
+          annual_fee?: number
+          architecture?: string | null
+          brand?: string | null
+          brand_id?: string | null
+          builder_types?: string[]
+          category?: string
+          category_id?: string | null
+          codename?: string | null
+          compat?: Json
+          cost_price?: number | null
+          created_at?: string
+          currency?: string
+          data_completeness?: string
+          deleted_at?: string | null
+          description_en?: string | null
+          description_zh?: string | null
+          gallery_urls?: string[]
+          generation?: string | null
+          id?: string
+          image_url?: string | null
+          import_batch_id?: string | null
+          install_fee?: number
+          internal_notes?: string | null
+          is_sample?: boolean
+          is_visible?: boolean
+          launch_date?: string | null
+          launch_year?: number | null
+          lead_time_days?: number | null
+          list_price?: number
+          manufacturer_url?: string | null
+          model?: string | null
+          monthly_fee?: number
+          name_en?: string
+          name_zh?: string
+          performance_scores?: Json
+          price_updated_at?: string
+          product_code?: string | null
+          series?: string | null
+          short_description_en?: string | null
+          short_description_zh?: string | null
+          sku?: string | null
+          slug?: string
+          sort_order?: number
+          specification_pdf_url?: string | null
+          specs?: Json
+          stock_quantity?: number | null
+          stock_status?: string
+          subcategory?: string | null
+          updated_at?: string
+          usage_tags?: string[]
+          warranty_months?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mytools_sb_products_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "mytools_sb_brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mytools_sb_products_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "mytools_sb_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mytools_sb_products_import_batch_id_fkey"
+            columns: ["import_batch_id"]
+            isOneToOne: false
+            referencedRelation: "mytools_import_batches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mytools_sb_rules: {
+        Row: {
+          created_at: string
+          id: string
+          import_batch_id: string | null
+          is_active: boolean
+          message_en: string | null
+          message_zh: string | null
+          params: Json
+          rule_code: string
+          rule_type: string
+          severity: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          import_batch_id?: string | null
+          is_active?: boolean
+          message_en?: string | null
+          message_zh?: string | null
+          params?: Json
+          rule_code: string
+          rule_type: string
+          severity?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          import_batch_id?: string | null
+          is_active?: boolean
+          message_en?: string | null
+          message_zh?: string | null
+          params?: Json
+          rule_code?: string
+          rule_type?: string
+          severity?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mytools_sb_rules_import_batch_id_fkey"
+            columns: ["import_batch_id"]
+            isOneToOne: false
+            referencedRelation: "mytools_import_batches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mytools_sb_settings: {
+        Row: {
+          contact_email: string | null
+          contact_phone: string | null
+          currency: string
+          default_service_fee: number
+          disclaimer_en: string
+          disclaimer_zh: string
+          discount_rate: number
+          id: number
+          import_batch_id: string | null
+          margin_rate: number
+          proposal_validity_days: number
+          tax_rate: number
+          updated_at: string
+        }
+        Insert: {
+          contact_email?: string | null
+          contact_phone?: string | null
+          currency?: string
+          default_service_fee?: number
+          disclaimer_en?: string
+          disclaimer_zh?: string
+          discount_rate?: number
+          id?: number
+          import_batch_id?: string | null
+          margin_rate?: number
+          proposal_validity_days?: number
+          tax_rate?: number
+          updated_at?: string
+        }
+        Update: {
+          contact_email?: string | null
+          contact_phone?: string | null
+          currency?: string
+          default_service_fee?: number
+          disclaimer_en?: string
+          disclaimer_zh?: string
+          discount_rate?: number
+          id?: number
+          import_batch_id?: string | null
+          margin_rate?: number
+          proposal_validity_days?: number
+          tax_rate?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mytools_sb_settings_import_batch_id_fkey"
+            columns: ["import_batch_id"]
+            isOneToOne: false
+            referencedRelation: "mytools_import_batches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mytools_sb_vendors: {
+        Row: {
+          country: string | null
+          created_at: string
+          id: string
+          import_batch_id: string | null
+          is_active: boolean
+          name: string
+          name_zh: string | null
+          sort_order: number
+          updated_at: string
+          vendor_code: string
+          vendor_type: string | null
+          website_url: string | null
+        }
+        Insert: {
+          country?: string | null
+          created_at?: string
+          id?: string
+          import_batch_id?: string | null
+          is_active?: boolean
+          name: string
+          name_zh?: string | null
+          sort_order?: number
+          updated_at?: string
+          vendor_code: string
+          vendor_type?: string | null
+          website_url?: string | null
+        }
+        Update: {
+          country?: string | null
+          created_at?: string
+          id?: string
+          import_batch_id?: string | null
+          is_active?: boolean
+          name?: string
+          name_zh?: string | null
+          sort_order?: number
+          updated_at?: string
+          vendor_code?: string
+          vendor_type?: string | null
+          website_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mytools_sb_vendors_import_batch_id_fkey"
+            columns: ["import_batch_id"]
+            isOneToOne: false
+            referencedRelation: "mytools_import_batches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null
