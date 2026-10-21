@@ -2,12 +2,12 @@ import { test, expect } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import JSZip from 'jszip';
-import { isMyToolsAdmin, ensureAdmin } from './admin-access';
-import { belongsToMyToolsRecord, CMS_KINDS } from './cms-policy';
-import { authorizeExport, reviewSelection } from './module-export-policy';
-import { moduleInventory } from './module-inventory.server';
-import { exportSnapshot } from './module-export-snapshot.server';
-import { exportPayloads } from './module-export-payloads.server';
+import { isMyToolsAdmin, ensureAdmin } from '../src/lib/my-tools/admin-access';
+import { belongsToMyToolsRecord, CMS_KINDS } from '../src/lib/my-tools/cms-policy';
+import { authorizeExport, reviewSelection } from '../src/lib/my-tools/module-export-policy';
+import { moduleInventory } from '../src/lib/my-tools/module-inventory.server';
+import { exportSnapshot } from '../src/lib/my-tools/module-export-snapshot.server';
+import { exportPayloads } from '../src/lib/my-tools/module-export-payloads.server';
 
 test('migration retains exactly the nineteen real candidate modules', () => {
   const expected = ['calculator','converter','currency','bible','c1-exam','c1-bank','automotive','photo-wall','solution-builder','ai-tools','dev-tools','text-tools','image-tools','pdf-tools','file-hash','network-tools','lookup-tools','time-tools','simple-tools'];
