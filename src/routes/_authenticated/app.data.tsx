@@ -37,6 +37,8 @@ export const Route = createFileRoute("/_authenticated/app/data")({
       { name: "description", content: "Projects, devices, servers, domains and contacts saved in your workspace." },
       { property: "og:title", content: "My Data — ioneApps Toolbox" },
       { property: "og:description", content: "Projects, devices, servers, domains and contacts saved in your workspace." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   validateSearch: (search: Record<string, unknown>): { kind?: string } =>

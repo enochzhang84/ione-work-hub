@@ -25,6 +25,8 @@ export const Route = createFileRoute("/_authenticated/admin/templates")({
       { name: "description", content: "Publish templates to the template center." },
       { property: "og:title", content: "Templates — Admin Console" },
       { property: "og:description", content: "Publish templates to the template center." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AdminTemplates,

@@ -26,6 +26,8 @@ export const Route = createFileRoute("/_authenticated/admin/resources")({
       { name: "description", content: "Manage the website catalog, categories and ordering." },
       { property: "og:title", content: "Web Directory — Admin Console" },
       { property: "og:description", content: "Manage the website catalog, categories and ordering." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AdminResources,

@@ -21,6 +21,8 @@ export const Route = createFileRoute("/_authenticated/admin/users")({
       { name: "description", content: "Manage ioneApps Toolbox user accounts." },
       { property: "og:title", content: "Users — Admin Console" },
       { property: "og:description", content: "Manage ioneApps Toolbox user accounts." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AdminUsers,
