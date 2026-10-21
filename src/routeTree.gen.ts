@@ -15,6 +15,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/app'
+import { Route as AuthenticatedMyToolsRouteImport } from './routes/_authenticated/my-tools'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminSectionRouteImport } from './routes/_authenticated/admin.$section'
 import { Route as AuthenticatedAdminCategoriesRouteImport } from './routes/_authenticated/admin.categories'
@@ -65,6 +66,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
 const AuthenticatedAppRoute = AuthenticatedAppRouteImport.update({
   id: '/app',
   path: '/app',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMyToolsRoute = AuthenticatedMyToolsRouteImport.update({
+  id: '/my-tools',
+  path: '/my-tools',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
@@ -198,6 +204,7 @@ export interface FileRoutesByFullPath {
   '/register': typeof RegisterRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/app': typeof AuthenticatedAppRouteWithChildren
+  '/my-tools': typeof AuthenticatedMyToolsRoute
   '/admin/$section': typeof AuthenticatedAdminSectionRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/my-tools': typeof AuthenticatedAdminMyToolsRoute
@@ -225,6 +232,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/my-tools': typeof AuthenticatedMyToolsRoute
   '/admin/$section': typeof AuthenticatedAdminSectionRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/my-tools': typeof AuthenticatedAdminMyToolsRoute
@@ -255,6 +263,7 @@ export interface FileRoutesById {
   '/register': typeof RegisterRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/app': typeof AuthenticatedAppRouteWithChildren
+  '/_authenticated/my-tools': typeof AuthenticatedMyToolsRoute
   '/_authenticated/admin/$section': typeof AuthenticatedAdminSectionRoute
   '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/_authenticated/admin/my-tools': typeof AuthenticatedAdminMyToolsRoute
@@ -286,6 +295,7 @@ export interface FileRouteTypes {
     | '/register'
     | '/admin'
     | '/app'
+    | '/my-tools'
     | '/admin/$section'
     | '/admin/categories'
     | '/admin/my-tools'
@@ -313,6 +323,7 @@ export interface FileRouteTypes {
     | '/'
     | '/login'
     | '/register'
+    | '/my-tools'
     | '/admin/$section'
     | '/admin/categories'
     | '/admin/my-tools'
@@ -342,6 +353,7 @@ export interface FileRouteTypes {
     | '/register'
     | '/_authenticated/admin'
     | '/_authenticated/app'
+    | '/_authenticated/my-tools'
     | '/_authenticated/admin/$section'
     | '/_authenticated/admin/categories'
     | '/_authenticated/admin/my-tools'
@@ -415,6 +427,13 @@ declare module '@tanstack/react-router' {
       path: '/app'
       fullPath: '/app'
       preLoaderRoute: typeof AuthenticatedAppRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/my-tools': {
+      id: '/_authenticated/my-tools'
+      path: '/my-tools'
+      fullPath: '/my-tools'
+      preLoaderRoute: typeof AuthenticatedMyToolsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/admin/': {
@@ -654,11 +673,13 @@ const AuthenticatedAppRouteWithChildren =
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
   AuthenticatedAppRoute: typeof AuthenticatedAppRouteWithChildren
+  AuthenticatedMyToolsRoute: typeof AuthenticatedMyToolsRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
   AuthenticatedAppRoute: AuthenticatedAppRouteWithChildren,
+  AuthenticatedMyToolsRoute: AuthenticatedMyToolsRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
