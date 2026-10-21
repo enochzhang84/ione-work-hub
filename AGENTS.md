@@ -14,3 +14,4 @@
 - Preserve source module inventory, dependency metadata and prebuilt ZIP payloads as immutable server-only snapshots; serve them only after current-user admin/super_admin authorization and digest-bound confirmation because deployed Workers cannot scan a source filesystem.
 - Store migrated CMS pages, categories and items as owner-scoped namespaced records in existing user_data.fields; never change schema, seed source database records or write to the existing tools/tool_categories catalog.
 - Source-module archives are review packages, not installed plugins; keep source repository/install placeholders disabled and disclose missing runtime/database dependencies.
+- Keep preserved upstream source under migration-source outside the compiled and served app, and migration integrity tests under scripts; archive-only dependencies must not enter the current client or server graph.
