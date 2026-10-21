@@ -15,6 +15,8 @@ export const Route = createFileRoute("/_authenticated/admin/tools")({
       { name: "description", content: "Enable, disable and gate workspace tools." },
       { property: "og:title", content: "Tools — Admin Console" },
       { property: "og:description", content: "Enable, disable and gate workspace tools." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AdminTools,

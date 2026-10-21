@@ -13,6 +13,8 @@ export const Route = createFileRoute("/_authenticated/app/favorites")({
       { name: "description", content: "The tools you starred, always one click away." },
       { property: "og:title", content: "Favorites — ioneApps Toolbox" },
       { property: "og:description", content: "The tools you starred, always one click away." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: FavoritesPage,

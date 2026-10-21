@@ -18,6 +18,8 @@ export const Route = createFileRoute("/_authenticated/app/settings")({
       { name: "description", content: "Manage your ioneApps Toolbox account and preferences." },
       { property: "og:title", content: "Settings — ioneApps Toolbox" },
       { property: "og:description", content: "Manage your ioneApps Toolbox account and preferences." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: SettingsPage,

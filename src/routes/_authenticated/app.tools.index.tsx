@@ -19,6 +19,8 @@ export const Route = createFileRoute("/_authenticated/app/tools/")({
       { name: "description", content: "Browse every tool in your workspace by category." },
       { property: "og:title", content: "All Tools — ioneApps Toolbox" },
       { property: "og:description", content: "Browse every tool in your workspace by category." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   validateSearch: (search: Record<string, unknown>): { category?: string } =>

@@ -5,6 +5,14 @@ import { useT } from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/admin/")({
+  head: () => ({ meta: [
+    { title: "Dashboard — ioneApps Toolbox Admin" },
+    { name: "description", content: "ioneApps Toolbox accounts, tool catalog and workspace activity overview." },
+    { property: "og:title", content: "Dashboard — ioneApps Toolbox Admin" },
+    { property: "og:description", content: "ioneApps Toolbox accounts, tool catalog and workspace activity overview." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: AdminDashboard,
 });
 

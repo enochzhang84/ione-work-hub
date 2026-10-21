@@ -5,6 +5,14 @@ import { useIsSuperAdmin } from "@/hooks/use-auth";
 import { useT, type TranslationKey } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/admin/$section")({
+  head: ({ params }) => ({ meta: [
+    { title: `${params.section} — ioneApps Toolbox Admin` },
+    { name: "description", content: `Manage the ${params.section} section of ioneApps Toolbox.` },
+    { property: "og:title", content: `${params.section} — ioneApps Toolbox Admin` },
+    { property: "og:description", content: `Manage the ${params.section} section of ioneApps Toolbox.` },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: AdminSection,
 });
 

@@ -3,6 +3,9 @@
  * Add a new locale by adding another entry to `dictionaries`.
  */
 export const en = {
+  "admin.myTools": "My Tools",
+  "myTools.directory": "Tool management",
+  "myTools.modules": "Module management",
   "lang.en": "English",
   "lang.zh": "简体中文",
   "lang.short.en": "EN",
@@ -407,6 +410,9 @@ export const en = {
 export type TranslationKey = keyof typeof en;
 
 const zhCN: Record<TranslationKey, string> = {
+  "admin.myTools": "我的工具",
+  "myTools.directory": "工具管理",
+  "myTools.modules": "模块管理",
   "lang.en": "English",
   "lang.zh": "简体中文",
   "lang.short.en": "EN",

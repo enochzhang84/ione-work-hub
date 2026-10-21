@@ -13,6 +13,8 @@ export const Route = createFileRoute("/_authenticated/app/recent")({
       { name: "description", content: "Pick up where you left off with recently used tools." },
       { property: "og:title", content: "Recent — ioneApps Toolbox" },
       { property: "og:description", content: "Pick up where you left off with recently used tools." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: RecentPage,

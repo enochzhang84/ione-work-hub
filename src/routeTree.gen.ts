@@ -18,6 +18,7 @@ import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/ap
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminSectionRouteImport } from './routes/_authenticated/admin.$section'
 import { Route as AuthenticatedAdminCategoriesRouteImport } from './routes/_authenticated/admin.categories'
+import { Route as AuthenticatedAdminMyToolsRouteImport } from './routes/_authenticated/admin.my-tools'
 import { Route as AuthenticatedAdminResourcesRouteImport } from './routes/_authenticated/admin.resources'
 import { Route as AuthenticatedAdminTemplatesRouteImport } from './routes/_authenticated/admin.templates'
 import { Route as AuthenticatedAdminToolsRouteImport } from './routes/_authenticated/admin.tools'
@@ -81,6 +82,12 @@ const AuthenticatedAdminCategoriesRoute =
   AuthenticatedAdminCategoriesRouteImport.update({
     id: '/categories',
     path: '/categories',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminMyToolsRoute =
+  AuthenticatedAdminMyToolsRouteImport.update({
+    id: '/my-tools',
+    path: '/my-tools',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminResourcesRoute =
@@ -193,6 +200,7 @@ export interface FileRoutesByFullPath {
   '/app': typeof AuthenticatedAppRouteWithChildren
   '/admin/$section': typeof AuthenticatedAdminSectionRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
+  '/admin/my-tools': typeof AuthenticatedAdminMyToolsRoute
   '/admin/resources': typeof AuthenticatedAdminResourcesRoute
   '/admin/templates': typeof AuthenticatedAdminTemplatesRoute
   '/admin/tools': typeof AuthenticatedAdminToolsRoute
@@ -219,6 +227,7 @@ export interface FileRoutesByTo {
   '/register': typeof RegisterRoute
   '/admin/$section': typeof AuthenticatedAdminSectionRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
+  '/admin/my-tools': typeof AuthenticatedAdminMyToolsRoute
   '/admin/resources': typeof AuthenticatedAdminResourcesRoute
   '/admin/templates': typeof AuthenticatedAdminTemplatesRoute
   '/admin/tools': typeof AuthenticatedAdminToolsRoute
@@ -248,6 +257,7 @@ export interface FileRoutesById {
   '/_authenticated/app': typeof AuthenticatedAppRouteWithChildren
   '/_authenticated/admin/$section': typeof AuthenticatedAdminSectionRoute
   '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
+  '/_authenticated/admin/my-tools': typeof AuthenticatedAdminMyToolsRoute
   '/_authenticated/admin/resources': typeof AuthenticatedAdminResourcesRoute
   '/_authenticated/admin/templates': typeof AuthenticatedAdminTemplatesRoute
   '/_authenticated/admin/tools': typeof AuthenticatedAdminToolsRoute
@@ -278,6 +288,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/admin/$section'
     | '/admin/categories'
+    | '/admin/my-tools'
     | '/admin/resources'
     | '/admin/templates'
     | '/admin/tools'
@@ -304,6 +315,7 @@ export interface FileRouteTypes {
     | '/register'
     | '/admin/$section'
     | '/admin/categories'
+    | '/admin/my-tools'
     | '/admin/resources'
     | '/admin/templates'
     | '/admin/tools'
@@ -332,6 +344,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app'
     | '/_authenticated/admin/$section'
     | '/_authenticated/admin/categories'
+    | '/_authenticated/admin/my-tools'
     | '/_authenticated/admin/resources'
     | '/_authenticated/admin/templates'
     | '/_authenticated/admin/tools'
@@ -423,6 +436,13 @@ declare module '@tanstack/react-router' {
       path: '/categories'
       fullPath: '/admin/categories'
       preLoaderRoute: typeof AuthenticatedAdminCategoriesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/my-tools': {
+      id: '/_authenticated/admin/my-tools'
+      path: '/my-tools'
+      fullPath: '/admin/my-tools'
+      preLoaderRoute: typeof AuthenticatedAdminMyToolsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/resources': {
@@ -557,6 +577,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminSectionRoute: typeof AuthenticatedAdminSectionRoute
   AuthenticatedAdminCategoriesRoute: typeof AuthenticatedAdminCategoriesRoute
+  AuthenticatedAdminMyToolsRoute: typeof AuthenticatedAdminMyToolsRoute
   AuthenticatedAdminResourcesRoute: typeof AuthenticatedAdminResourcesRoute
   AuthenticatedAdminTemplatesRoute: typeof AuthenticatedAdminTemplatesRoute
   AuthenticatedAdminToolsRoute: typeof AuthenticatedAdminToolsRoute
@@ -567,6 +588,7 @@ interface AuthenticatedAdminRouteChildren {
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminSectionRoute: AuthenticatedAdminSectionRoute,
   AuthenticatedAdminCategoriesRoute: AuthenticatedAdminCategoriesRoute,
+  AuthenticatedAdminMyToolsRoute: AuthenticatedAdminMyToolsRoute,
   AuthenticatedAdminResourcesRoute: AuthenticatedAdminResourcesRoute,
   AuthenticatedAdminTemplatesRoute: AuthenticatedAdminTemplatesRoute,
   AuthenticatedAdminToolsRoute: AuthenticatedAdminToolsRoute,

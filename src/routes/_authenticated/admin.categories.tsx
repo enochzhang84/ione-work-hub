@@ -17,6 +17,8 @@ export const Route = createFileRoute("/_authenticated/admin/categories")({
       { name: "description", content: "Organise how tools are grouped." },
       { property: "og:title", content: "Categories — Admin Console" },
       { property: "og:description", content: "Organise how tools are grouped." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AdminCategories,

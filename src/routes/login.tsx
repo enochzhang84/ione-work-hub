@@ -19,6 +19,8 @@ export const Route = createFileRoute("/login")({
       },
       { property: "og:title", content: "Sign in — ioneApps Toolbox" },
       { property: "og:description", content: "Your tools. Your data. One workspace." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: LoginPage,
