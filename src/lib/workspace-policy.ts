@@ -18,6 +18,7 @@ export function commonKeys(rows: { fields: unknown }[]) {
 
 type Shortcut = { id: string; item_type: string; item_id: string | null; url: string | null };
 export function shortcutGroup(app: Shortcut): "tools" | "personal" | "system" {
+  if (app.item_type === "system_page" && ["/my-tools", "/admin/my-tools"].includes(app.url ?? "")) return "tools";
   if (/^\/admin(?:\/|$)/.test(app.url ?? "") || app.url === "/app/settings") return "system";
   return ["/app/favorites", "/app/recent", "/app/data", "/app/account"].includes(app.url ?? "") ? "personal" : "tools";
 }

@@ -25,4 +25,5 @@ describe("V1.6-R3 workspace rules", () => {
   test("dedupe only confirmed builtins, preserving custom and distinct tools/account/data", () => expect(dedupeSystemShortcuts(apps, true).map(a => a.id)).toEqual(["1", "3", "4", "5", "6", "7"]));
   test("non-admin has no management shortcut", () => expect(dedupeSystemShortcuts(apps, false).map(a => a.id)).not.toContain("7"));
   test("shortcuts classify into three groups", () => expect([shortcutGroup(apps[0]), shortcutGroup(apps[4]), shortcutGroup(apps[6])]).toEqual(["tools", "personal", "system"]));
+  test("legacy My Tools management shortcut opens in Tools group", () => expect(shortcutGroup({ id: "old", item_type: "system_page", item_id: "my-tools", url: "/admin/my-tools" })).toBe("tools"));
 });

@@ -36,7 +36,7 @@ export function useSetCommonSoftware() {
       const id = await preferenceId(userId, site.key);
       const { error } = added
         ? await supabase.from("user_data").upsert({ id, user_id: userId, kind: COMMON_KIND, title: site.name, fields: { site_key: site.key } }, { onConflict: "id", ignoreDuplicates: true })
-        : await supabase.from("user_data").delete().eq("id", id).eq("user_id", userId).eq("kind", COMMON_KIND);
+        : await supabase.from("user_data").delete().eq("user_id", userId).eq("kind", COMMON_KIND).contains("fields", { site_key: site.key });
       if (error) throw error;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["common-software"] }),
