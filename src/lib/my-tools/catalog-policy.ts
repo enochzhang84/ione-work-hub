@@ -24,7 +24,7 @@ export function toPublicCatalog(page: Row, rows: Row[]): PublicCatalog {
   const catIds = new Set(categories.map(c => c.id));
   const raw = rows.filter(r => r.kind?.endsWith('.item') && isShown(obj(r.fields)));
   const topIds = new Set(raw.filter(r => !str(obj(r.fields)['parent_id'])).map(r => r.id));
-  const items: PublicItem[] = raw.map(r => {
+  const items: PublicItem[] = raw.map((r): PublicItem => {
     const f = obj(r.fields);
     const s = f['status'];
     return {
