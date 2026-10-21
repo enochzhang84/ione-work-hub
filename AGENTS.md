@@ -8,3 +8,9 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+# Architecture rules
+- Keep imported LioneApps administration under /admin/my-tools with its own component and server-function namespace; the existing /admin/tools catalog remains independent to prevent catalog regressions.
+- Preserve source module inventory, dependency metadata and prebuilt ZIP payloads as immutable server-only snapshots; serve them only after current-user admin/super_admin authorization and digest-bound confirmation because deployed Workers cannot scan a source filesystem.
+- Store migrated CMS pages, categories and items as owner-scoped namespaced records in existing user_data.fields; never change schema, seed source database records or write to the existing tools/tool_categories catalog.
+- Source-module archives are review packages, not installed plugins; keep source repository/install placeholders disabled and disclose missing runtime/database dependencies.
