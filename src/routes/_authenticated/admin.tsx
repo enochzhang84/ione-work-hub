@@ -14,6 +14,7 @@ const NAV = [
   { labelKey: "admin.dashboard", to: "/admin", icon: "LayoutDashboard" },
   { labelKey: "admin.users", to: "/admin/users", icon: "Users" },
   { labelKey: "admin.tools", to: "/admin/tools", icon: "Wrench" },
+  { labelKey: "admin.myTools", to: "/admin/my-tools", icon: "Package" },
   { labelKey: "admin.categories", to: "/admin/categories", icon: "FolderTree" },
   { labelKey: "admin.resources", to: "/admin/resources", icon: "Globe" },
   { labelKey: "admin.templates", to: "/admin/templates", icon: "FileText" },

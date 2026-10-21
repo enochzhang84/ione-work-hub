@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { SiteIcon } from "./site-icon";
 import { ToolIcon } from "@/components/toolbox/icon";
+import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useIsAdmin } from "@/hooks/use-auth";
 import { useTools } from "@/hooks/use-workspace";
@@ -139,6 +140,18 @@ export function QuickApps({ sites }: { sites: DirectorySite[] }) {
               <QuickAppButton app={app} label={label(app)} disabled={editing} />
             </div>
           ))}
+          {isAdmin ? (
+            <Button asChild variant="ghost" className="h-auto p-0">
+              <Link to="/admin/my-tools" className="block">
+                <span className="flex flex-col items-center gap-1.5 rounded-xl px-2 py-3">
+                  <span className="flex size-9 items-center justify-center rounded-xl bg-accent text-foreground">
+                    <ToolIcon name="Package" className="size-4" />
+                  </span>
+                  <span className="text-center text-[11px] leading-tight">{t("admin.myTools")}</span>
+                </span>
+              </Link>
+            </Button>
+          ) : null}
           {isAdmin ? (
             <QuickAppButton
               app={{
