@@ -251,6 +251,9 @@ export const DEFAULT_QUICK_APPS: Array<{
   { item_id: "recent", name: "Recent", name_zh: "最近使用", icon: "History", url: "/app/recent" },
   { item_id: "settings", name: "Settings", name_zh: "设置", icon: "Settings", url: "/app/settings" },
   { item_id: "account", name: "Account", name_zh: "账户", icon: "CircleUser", url: "/app/account" },
+  { item_id: "my-tools", name: "My Tools", name_zh: "我的工具", icon: "Package", url: "/my-tools" },
+  { item_id: "private-drive", name: "Private Drive", name_zh: "私人网盘", icon: "HardDrive", url: "/app/private-drive" },
+  { item_id: "gmail", name: "Gmail", name_zh: "Gmail", icon: "Mail", url: "https://mail.google.com" },
 ];
 
 export function useQuickApps() {
@@ -277,9 +280,12 @@ export function useSeedQuickApps() {
     mutationFn: async () => {
       const userId = session?.user?.id;
       if (!userId) throw new Error("Not signed in");
-      await supabase.from("user_quick_apps").delete().eq("user_id", userId);
+      const { data: existing, error: readError } = await supabase.from("user_quick_apps").select("url").eq("user_id", userId);
+      if (readError) throw readError;
+      const missing = DEFAULT_QUICK_APPS.filter(app => !existing?.some(row => row.url === app.url));
+      if (!missing.length) return;
       const { error } = await supabase.from("user_quick_apps").insert(
-        DEFAULT_QUICK_APPS.map((app, index) => ({
+        missing.map((app, index) => ({
           user_id: userId,
           item_type: "system_page" as const,
           item_id: app.item_id,
@@ -287,7 +293,7 @@ export function useSeedQuickApps() {
           name_zh: app.name_zh,
           icon: app.icon,
           url: app.url,
-          sort_order: index,
+          sort_order: (existing?.length ?? 0) + index,
         })),
       );
       if (error) throw error;
@@ -309,9 +315,13 @@ export function useAddQuickApp() {
   const qc = useQueryClient();
   const { data: session } = useSession();
   return useMutation({
+    scope: { id: "quick-app-add" },
     mutationFn: async (input: QuickAppInput) => {
       const userId = session?.user?.id;
       if (!userId) throw new Error("Not signed in");
+      const { data: existing, error: readError } = await supabase.from("user_quick_apps").select("id,item_type,item_id,url").eq("user_id", userId);
+      if (readError) throw readError;
+      if (existing?.some(app => app.item_type === input.item_type && app.item_id === (input.item_id ?? null) && app.url === input.url)) return;
       const { count } = await supabase
         .from("user_quick_apps")
         .select("id", { count: "exact", head: true });

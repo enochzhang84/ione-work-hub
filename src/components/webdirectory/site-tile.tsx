@@ -10,6 +10,10 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useT } from "@/i18n";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from "@/components/ui/context-menu";
+import { useCommonSoftware, useSetCommonSoftware } from "@/hooks/use-software-workspace";
+import { toast } from "sonner";
 
 export function SiteTile({
   site,
@@ -35,7 +39,13 @@ export function SiteTile({
   dragHandlers: React.HTMLAttributes<HTMLDivElement> & { draggable?: boolean };
 }) {
   const t = useT();
+  const common = useCommonSoftware();
+  const setCommon = useSetCommonSoftware();
+  const commonLabel = t(common.keys.includes(site.key) ? "work.removeCommon" : "work.addCommon");
+  const toggleCommon = () => setCommon.mutate({ site, added: !common.keys.includes(site.key) }, { onSuccess: () => toast.success(t("wd.saved")), onError: (error: Error) => toast.error(error.message) });
+  const copyLink = () => { void navigator.clipboard.writeText(site.url).then(() => toast.success(t("common.copied"))).catch((error: Error) => toast.error(error.message)); };
   return (
+    <ContextMenu><ContextMenuTrigger asChild>
     <div
       {...dragHandlers}
       className={cn(
@@ -64,13 +74,13 @@ export function SiteTile({
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button
+          <Button variant="ghost" size="icon"
             type="button"
             aria-label={t("wd.more")}
-            className="absolute right-0 top-0 rounded-full bg-card p-1 text-muted-foreground opacity-0 shadow-soft transition-opacity focus:opacity-100 group-hover:opacity-100"
+            className="absolute right-0 top-0 size-6 rounded-full bg-card p-1 text-muted-foreground shadow-soft transition-opacity md:opacity-0 focus:opacity-100 group-hover:opacity-100"
           >
             <MoreHorizontal className="size-3.5" />
-          </button>
+          </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-48">
           <DropdownMenuItem asChild>
@@ -86,6 +96,8 @@ export function SiteTile({
               {isFavorite ? t("wd.removeFav") : t("wd.addFav")}
             </DropdownMenuItem>
           ) : null}
+          <DropdownMenuItem onSelect={toggleCommon} disabled={setCommon.isPending}>{commonLabel}</DropdownMenuItem>
+          <DropdownMenuItem onSelect={copyLink}>{t("work.copyLink")}</DropdownMenuItem>
           <DropdownMenuItem onSelect={onAddQuickApp}>{t("wd.addQuick")}</DropdownMenuItem>
           <DropdownMenuItem onSelect={onMove}>{t("wd.move")}</DropdownMenuItem>
           <DropdownMenuSeparator />
@@ -95,5 +107,11 @@ export function SiteTile({
         </DropdownMenuContent>
       </DropdownMenu>
     </div>
+    </ContextMenuTrigger><ContextMenuContent>
+      <ContextMenuItem asChild><a href={site.url} target="_blank" rel="noopener noreferrer" onClick={onOpen}>{t("wd.open")}</a></ContextMenuItem>
+      <ContextMenuItem onSelect={toggleCommon} disabled={setCommon.isPending}>{commonLabel}</ContextMenuItem>
+      {site.source === "public" ? <ContextMenuItem onSelect={onToggleFavorite}>{t(isFavorite ? "wd.removeFav" : "wd.addFav")}</ContextMenuItem> : null}
+      <ContextMenuItem onSelect={copyLink}>{t("work.copyLink")}</ContextMenuItem>
+    </ContextMenuContent></ContextMenu>
   );
 }
