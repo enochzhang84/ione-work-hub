@@ -10,10 +10,10 @@
 - [x] V1.4 front-end My Tools window (/my-tools + Quick Apps dialog); pending: exam, bible, AI, PDF, image, network, currency, automotive modules.
 
 # V1.6-R3 workspace
-- [ ] Inspect existing home, shortcuts, software preferences, history, private drive and permissions; disclose change list before UI edits.
-- [ ] Reuse owner-scoped storage for common software, shared favorites and real usage counts; no schema changes without confirmation.
-- [ ] Replace home directory with fixed 45:30:25 independently scrolling workspace columns; retain search, logo, account and theme.
-- [ ] Add common-software context menus and mobile actions to existing directory; preserve catalog management.
-- [ ] Group and safely deduplicate built-in shortcuts; preserve custom programs, editing, My Tools dialog and admin gates.
-- [ ] Connect existing private drive or add authenticated placeholder only.
-- [ ] Verify persisted user flows, migration regressions, desktop/tablet/mobile and deliver accurate report.
+- [x] Inspect existing home, shortcuts, software preferences, history, private drive and permissions; disclose change list before UI edits.
+- [x] Reuse owner-scoped storage for common software, shared favorites and real usage counts; no schema migration or permission changes.
+- [x] Replace home directory with fixed 45:30:25 independently scrolling workspace columns; retain search, logo, account and theme.
+- [x] Add common-software context menus and mobile actions to existing directory; preserve catalog management.
+- [x] Group and safely deduplicate built-in shortcuts; preserve custom programs, editing, My Tools dialog and admin gates.
+- [x] Add authenticated private-drive placeholder only; no storage or file operations.
+- [x] Verify persisted add/remove/favorite flows, real launch counts versus refresh, shortcut edit/dedupe, My Tools runtime/export, original Pro/enabled switches, anonymous drive denial, desktop/tablet/mobile; disclose limits in delivery report.
