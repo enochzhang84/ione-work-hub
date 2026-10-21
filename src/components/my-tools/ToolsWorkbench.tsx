@@ -116,7 +116,7 @@ export function ToolsWorkbenchPage() {
 
   return (
     <div className="flex flex-col min-h-[70vh]">
-      <div className="border-b border-border bg-background px-6 py-3 flex items-center gap-3">
+      <div className="border-b border-border bg-background px-6 py-3 flex flex-wrap items-center gap-3">
         <Wrench size={18} className="text-primary" />
         <h2 className="text-lg font-semibold">工具管理</h2>
         <NewMyToolsPage />
@@ -291,7 +291,7 @@ function ToolsWorkbench({ pageId }: { pageId: string }) {
     <div className="flex-1 flex flex-col md:flex-row min-h-0">
       {/* LEFT: tree */}
       <aside className="w-full md:w-72 shrink-0 border-r border-border bg-background flex flex-col">
-        <div className="px-3 py-2 border-b border-border flex items-center gap-2">
+        <div className="px-3 py-2 border-b border-border flex flex-wrap items-center gap-2">
           <span className="text-sm font-medium flex-1">📦 工具目录</span>
           <Button size="sm" variant="ghost" className="h-7 px-2" onClick={addCategory}>
             <Plus size={14} className="mr-1" />新分类
@@ -319,7 +319,7 @@ function ToolsWorkbench({ pageId }: { pageId: string }) {
                   >
                     <Button variant="ghost"
                       type="button"
-                      className="p-0.5 hover:bg-muted rounded"
+                      className="h-5 w-5 shrink-0 p-0.5 hover:bg-muted rounded"
                       onClick={(e) => { e.stopPropagation(); setOpenCat({ ...openCat, [c.id]: !isOpen }); }}
                     >
                       {isOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
@@ -328,10 +328,10 @@ function ToolsWorkbench({ pageId }: { pageId: string }) {
                     <span className={`flex-1 truncate ${!c.is_visible ? "text-muted-foreground line-through" : ""}`}>{c.title || "(未命名)"}</span>
                     <span className="text-xs text-muted-foreground">{totalItems}</span>
                     <div className="hidden group-hover:flex items-center">
-                      <Button variant="ghost" type="button" title="上移" className="p-0.5 hover:bg-muted rounded" onClick={(e) => { e.stopPropagation(); moveCategory(ci, -1); }} disabled={ci === 0}>
+                      <Button variant="ghost" type="button" title="上移" className="h-5 w-5 shrink-0 p-0.5 hover:bg-muted rounded" onClick={(e) => { e.stopPropagation(); moveCategory(ci, -1); }} disabled={ci === 0}>
                         <ArrowUp size={12} />
                       </Button>
-                      <Button variant="ghost" type="button" title="下移" className="p-0.5 hover:bg-muted rounded" onClick={(e) => { e.stopPropagation(); moveCategory(ci, 1); }} disabled={ci === cats.length - 1}>
+                      <Button variant="ghost" type="button" title="下移" className="h-5 w-5 shrink-0 p-0.5 hover:bg-muted rounded" onClick={(e) => { e.stopPropagation(); moveCategory(ci, 1); }} disabled={ci === cats.length - 1}>
                         <ArrowDown size={12} />
                       </Button>
                     </div>
@@ -351,7 +351,7 @@ function ToolsWorkbench({ pageId }: { pageId: string }) {
                               onClick={() => setSelection({ kind: "item", id: it.id })}
                             >
                               {children.length > 0 ? (
-                                <Button variant="ghost" type="button" className="p-0.5 hover:bg-muted rounded"
+                                <Button variant="ghost" type="button" className="h-5 w-5 shrink-0 p-0.5 hover:bg-muted rounded"
                                   onClick={(e) => { e.stopPropagation(); setOpenItem({ ...openItem, [it.id]: !iOpen }); }}>
                                   {iOpen ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
                                 </Button>
@@ -362,10 +362,10 @@ function ToolsWorkbench({ pageId }: { pageId: string }) {
                               <span className={`flex-1 truncate ${!it.is_visible ? "text-muted-foreground line-through" : ""}`}>{it.title || "(未命名)"}</span>
                               {children.length > 0 && <span className="text-[10px] text-muted-foreground">{children.length}</span>}
                               <div className="hidden group-hover:flex items-center">
-                                <Button variant="ghost" type="button" title="上移" className="p-0.5 hover:bg-muted rounded disabled:opacity-30" onClick={(e) => { e.stopPropagation(); moveItemById(it.id, -1); }} disabled={ti === 0}>
+                                <Button variant="ghost" type="button" title="上移" className="h-5 w-5 shrink-0 p-0.5 hover:bg-muted rounded disabled:opacity-30" onClick={(e) => { e.stopPropagation(); moveItemById(it.id, -1); }} disabled={ti === 0}>
                                   <ArrowUp size={11} />
                                 </Button>
-                                <Button variant="ghost" type="button" title="下移" className="p-0.5 hover:bg-muted rounded disabled:opacity-30" onClick={(e) => { e.stopPropagation(); moveItemById(it.id, 1); }} disabled={ti === topItems.length - 1}>
+                                <Button variant="ghost" type="button" title="下移" className="h-5 w-5 shrink-0 p-0.5 hover:bg-muted rounded disabled:opacity-30" onClick={(e) => { e.stopPropagation(); moveItemById(it.id, 1); }} disabled={ti === topItems.length - 1}>
                                   <ArrowDown size={11} />
                                 </Button>
                               </div>
@@ -381,10 +381,10 @@ function ToolsWorkbench({ pageId }: { pageId: string }) {
                                       <span>{ch.icon || "📄"}</span>
                                       <span className={`flex-1 truncate ${!ch.is_visible ? "text-muted-foreground line-through" : ""}`}>{ch.title || "(未命名)"}</span>
                                       <div className="hidden group-hover:flex items-center">
-                                        <Button variant="ghost" type="button" title="上移" className="p-0.5 hover:bg-muted rounded disabled:opacity-30" onClick={(e) => { e.stopPropagation(); moveItemById(ch.id, -1); }} disabled={chi === 0}>
+                                        <Button variant="ghost" type="button" title="上移" className="h-5 w-5 shrink-0 p-0.5 hover:bg-muted rounded disabled:opacity-30" onClick={(e) => { e.stopPropagation(); moveItemById(ch.id, -1); }} disabled={chi === 0}>
                                           <ArrowUp size={11} />
                                         </Button>
-                                        <Button variant="ghost" type="button" title="下移" className="p-0.5 hover:bg-muted rounded disabled:opacity-30" onClick={(e) => { e.stopPropagation(); moveItemById(ch.id, 1); }} disabled={chi === children.length - 1}>
+                                        <Button variant="ghost" type="button" title="下移" className="h-5 w-5 shrink-0 p-0.5 hover:bg-muted rounded disabled:opacity-30" onClick={(e) => { e.stopPropagation(); moveItemById(ch.id, 1); }} disabled={chi === children.length - 1}>
                                           <ArrowDown size={11} />
                                         </Button>
                                       </div>
@@ -541,21 +541,21 @@ function CategoryPane({
 
   return (
     <div className="p-6 space-y-6 max-w-4xl">
-      <div className="flex items-start justify-between gap-2">
+      <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <div className="text-xs text-muted-foreground uppercase mb-1">工具分类</div>
-          <h2 className="text-2xl font-bold flex items-center gap-2">
+          <h2 className="text-2xl font-bold flex flex-wrap items-center gap-2">
             <span>{draft.icon || "📁"}</span>{draft.title || "(未命名)"}
           </h2>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button variant="outline" size="sm" onClick={onDelete}>
             <Trash2 size={14} className="mr-1" />删除分类
           </Button>
         </div>
       </div>
 
-      <div className="rounded-lg border border-border bg-background p-5 space-y-4">
+      <div className="border-t border-border py-5 space-y-4">
         <div className="text-sm font-semibold">分类信息</div>
         <div className="grid gap-3 md:grid-cols-2">
           <Field label="分类名称"><Input value={draft.title ?? ""} onChange={(e) => setDraft({ ...draft, title: e.target.value })} placeholder="驾照宝典" /></Field>
@@ -577,7 +577,7 @@ function CategoryPane({
         </div>
       </div>
 
-      <div className="rounded-lg border border-border bg-background">
+      <div className="border-y border-border">
         <div className="flex items-center justify-between px-5 py-3 border-b border-border">
           <div className="text-sm font-semibold">此分类下的工具（{items.length}）</div>
           <Button size="sm" onClick={onAddItem}><Plus size={14} className="mr-1" />新工具</Button>
@@ -591,9 +591,9 @@ function CategoryPane({
             {items.map((it, i) => (
               <li key={it.id} className="flex items-center gap-3 px-5 py-3 hover:bg-muted/40">
                 <span className="text-xl">{it.icon || "🧰"}</span>
-                <Button variant="ghost" type="button" className="justify-start flex-1 text-left" onClick={() => onSelectItem(it.id)}>
-                  <div className="font-medium">{it.title || "(未命名)"}</div>
-                  {it.description && <div className="text-xs text-muted-foreground line-clamp-1">{it.description}</div>}
+                <Button variant="ghost" type="button" className="h-auto min-w-0 justify-start flex-1 text-left" onClick={() => onSelectItem(it.id)}>
+                  <div className="min-w-0 text-wrap text-left"><div className="font-medium">{it.title || "(未命名)"}</div>
+                  {it.description && <div className="text-xs text-muted-foreground line-clamp-1">{it.description}</div>}</div>
                 </Button>
                 {!it.is_visible && <span className="text-xs text-muted-foreground">隐藏</span>}
                 <div className="flex items-center gap-1">
@@ -645,16 +645,16 @@ function ItemPane({
 
   return (
     <div className="p-6 space-y-6 max-w-4xl">
-      <div className="flex items-start justify-between gap-2">
+      <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <div className="text-xs text-muted-foreground uppercase mb-1">
             {isChild ? "子页面" : children.length > 0 ? "工具（分组）" : "工具"}
           </div>
-          <h2 className="text-2xl font-bold flex items-center gap-2">
+          <h2 className="text-2xl font-bold flex flex-wrap items-center gap-2">
             <span>{draft.icon || (isChild ? "📄" : "🧰")}</span>{draft.title || "(未命名)"}
           </h2>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {!isChild && (
             <Button size="sm" variant="secondary" onClick={onAddChild}>
               <Plus size={14} className="mr-1" />新增子页面
@@ -669,7 +669,7 @@ function ItemPane({
       </div>
 
       {!isChild && children.length > 0 && (
-        <div className="rounded-lg border border-border bg-background">
+        <div className="border-y border-border">
           <div className="flex items-center justify-between px-5 py-3 border-b border-border">
             <div className="text-sm font-semibold">子页面（{children.length}）</div>
             <Button size="sm" variant="ghost" onClick={onAddChild}><Plus size={14} className="mr-1" />新增子页面</Button>
@@ -678,9 +678,9 @@ function ItemPane({
             {children.map((ch, ci) => (
               <li key={ch.id} className="flex items-center gap-3 px-5 py-2.5 hover:bg-muted/40">
                 <span className="text-lg">{ch.icon || "📄"}</span>
-                <Button variant="ghost" type="button" className="justify-start flex-1 text-left" onClick={() => onSelectItem(ch.id)}>
-                  <div className="font-medium text-sm">{ch.title || "(未命名)"}</div>
-                  <div className="text-xs text-muted-foreground">/p/{pageSlug || "…"}/i/{ch.slug}</div>
+                <Button variant="ghost" type="button" className="h-auto min-w-0 justify-start flex-1 text-left" onClick={() => onSelectItem(ch.id)}>
+                  <div className="min-w-0 text-wrap text-left"><div className="font-medium text-sm">{ch.title || "(未命名)"}</div>
+                  <div className="text-xs text-muted-foreground">{ch.slug}</div></div>
                 </Button>
                 {!ch.is_visible && <span className="text-xs text-muted-foreground">隐藏</span>}
                 <Button variant="ghost" size="icon" className="h-8 w-8" title="上移" onClick={() => onMoveChild(ch.id, -1)} disabled={ci === 0}><ArrowUp size={14} /></Button>
@@ -801,7 +801,7 @@ function ItemPane({
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-lg border border-border bg-background p-5 space-y-4">
+    <div className="border-t border-border py-5 space-y-4">
       <div className="text-sm font-semibold">{title}</div>
       {children}
     </div>

@@ -163,12 +163,13 @@ export function DataTable<T>({
 
       {/* Table */}
       <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+        <table className="w-full min-w-[850px] text-sm">
           <thead>
             <tr className="bg-muted text-muted-foreground text-xs uppercase tracking-normal">
               {batchActions && (
                 <th className="w-10 px-3 py-2.5 text-left">
                   <Checkbox
+                    aria-label="选择本页模块"
                     checked={allOnPageSelected}
                     onCheckedChange={toggleAllOnPage}
                   />
@@ -232,6 +233,7 @@ export function DataTable<T>({
                     {batchActions && (
                       <td className="px-3 py-2.5" onClick={(e) => e.stopPropagation()}>
                         <Checkbox
+                          aria-label={`选择 ${rowKey(r)}`}
                           checked={isSel}
                           onCheckedChange={() =>
                             setSelected((prev) => ({ ...prev, [key]: !prev[key] }))
@@ -264,7 +266,7 @@ export function DataTable<T>({
               disabled={currentPage <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
             >
-              <ChevronLeft size={14} />
+              <ChevronLeft size={14} /><span className="sr-only">上一页</span>
             </Button>
             <Button
               variant="ghost"
@@ -272,7 +274,7 @@ export function DataTable<T>({
               disabled={currentPage >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
             >
-              <ChevronRight size={14} />
+              <ChevronRight size={14} /><span className="sr-only">下一页</span>
             </Button>
           </div>
         </div>
