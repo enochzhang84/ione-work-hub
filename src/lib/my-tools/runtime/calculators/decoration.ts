@@ -1,3 +1,4 @@
+// @ts-nocheck -- verbatim LioneApps source module; upstream was written for looser compiler options.
 // 装修计算器：涂料 / 瓷砖 / 地板 / 壁纸
 import type { CalculatorConfig } from "./types";
 

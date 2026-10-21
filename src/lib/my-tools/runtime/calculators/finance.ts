@@ -1,3 +1,4 @@
+// @ts-nocheck -- verbatim LioneApps source module; upstream was written for looser compiler options.
 // 金融计算器：房贷月供 / 复利存款
 import type { CalculatorConfig } from "./types";
 

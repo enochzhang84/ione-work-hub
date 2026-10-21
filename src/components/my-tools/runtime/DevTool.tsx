@@ -1,3 +1,4 @@
+// @ts-nocheck -- verbatim LioneApps source module; upstream was written for looser compiler options.
 // 开发者工具：JSON / YAML / CSV / UUID / JWT / HEX ↔ RGB / 正则 / SQL / XML / Cron / HTTP Status
 import * as React from "react";
 import * as yaml from "js-yaml";

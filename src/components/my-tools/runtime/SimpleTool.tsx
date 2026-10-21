@@ -1,3 +1,4 @@
+// @ts-nocheck -- verbatim LioneApps source module; upstream was written for looser compiler options.
 // A generic template for small calculators / lookups (USA life, NAS, Sports).
 import * as React from "react";
 import { ToolShell, CopyButton, type FaqItem } from "./ToolShell";

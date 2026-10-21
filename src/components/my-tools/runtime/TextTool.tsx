@@ -1,3 +1,4 @@
+// @ts-nocheck -- verbatim LioneApps source module; upstream was written for looser compiler options.
 // 文本类工具：字数统计、大小写、繁简、去重、Base64、URL、MD5、SHA256、HTML entity、排序、比较、Markdown 转 HTML
 import * as React from "react";
 import SparkMD5 from "spark-md5";

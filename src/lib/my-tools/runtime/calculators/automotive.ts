@@ -1,3 +1,4 @@
+// @ts-nocheck -- verbatim LioneApps source module; upstream was written for looser compiler options.
 // 汽车相关计算器
 import type { CalculatorConfig } from "./types";
 

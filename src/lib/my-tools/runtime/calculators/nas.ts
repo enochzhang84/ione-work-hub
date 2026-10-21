@@ -1,3 +1,4 @@
+// @ts-nocheck -- verbatim LioneApps source module; upstream was written for looser compiler options.
 // NAS / 存储相关计算器：RAID 容量、传输时间
 import type { CalculatorConfig } from "./types";
 
