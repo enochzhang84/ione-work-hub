@@ -7,6 +7,12 @@ describe("V1.6-R3 workspace rules", () => {
   const rows = [{ key: "a", at: "2026-10-21T10:00:00Z", count: 3 }, { key: "b", at: "2026-10-21T12:00:00Z", count: 3 }, { key: "c", at: "2026-10-21T11:00:00Z", count: 4 }];
   test("default recent sort uses last launch", () => expect(sortUsage(rows, "recent").map(r => r.key)).toEqual(["b", "c", "a"]));
   test("frequency sorts by count then last launch", () => expect(sortUsage(rows, "frequency").map(r => r.key)).toEqual(["c", "b", "a"]));
+  test("sorting and rerendering never change launch counts", () => {
+    const before = rows.map(r => ({ ...r }));
+    sortUsage(rows, "frequency"); sortUsage(rows, "recent");
+    expect(rows).toEqual(before);
+    expect(rows.map(r => r.count)).toEqual([3, 3, 4]);
+  });
   const apps = [
     { id: "1", item_type: "system_page", item_id: "resources", url: "/app/resources" },
     { id: "2", item_type: "system_page", item_id: "resources", url: "/app/resources/" },

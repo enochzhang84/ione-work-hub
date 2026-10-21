@@ -68,7 +68,7 @@ export function QuickApps({ sites }: { sites: DirectorySite[] }) {
           <Button variant="ghost" size="sm" className="text-primary" onClick={() => { setEditing(v => !v); setPicker(null); }}>{t(editing ? "wd.done" : "wd.edit")}</Button>
         </div></header>
         {isError ? <Button variant="ghost" onClick={() => { void refetch(); }}>{t("work.retry")}</Button> : null}
-        <div className="mt-2 max-h-[min(65dvh,620px)] overflow-y-auto overscroll-contain">
+        <div className="mt-2 max-h-[min(75dvh,800px)] overflow-y-auto overscroll-contain">
           {(["tools", "personal", "system"] as const).map(group => <section key={group} className="border-b border-border py-3 last:border-b-0">
             <h3 className="mb-2 text-[11px] font-semibold text-muted-foreground">{t(group === "tools" ? "work.toolsGroup" : group === "personal" ? "work.personalGroup" : "work.systemGroup")}</h3>
             <div className="grid grid-cols-3 gap-1">{items.filter(a => shortcutGroup(a) === group || (group === "tools" && isMyTools(a))).filter(a => group !== "system" || !isMyTools(a)).map(app => {

@@ -27,11 +27,11 @@ function Launchpad() {
   return <main className="min-h-screen w-full bg-background pb-24 [letter-spacing:0]">
     <div className="mx-auto w-full max-w-[1800px] px-5 md:px-10">
       <header className="flex flex-wrap items-center gap-3 border-b border-border/60 py-5">
-        <Link to="/app" className="mr-auto flex min-w-0 items-center gap-2.5">
+        <Link to="/app" className="mr-auto flex min-w-0 items-center gap-2.5 max-sm:w-[calc(100%-3rem)]">
           <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground"><ToolIcon name="Boxes" className="size-5" /></span>
           <span className="text-sm font-semibold">{t("brand.name")}</span>
         </Link>
-        <QuickApps sites={sites} /><LanguageSwitch /><AccountMenu />
+        <QuickApps sites={sites} /><div className="ml-auto flex items-center gap-2"><LanguageSwitch /><AccountMenu /></div>
       </header>
       <div className="mx-auto mb-10 mt-7 w-full max-w-[860px]"><GlobalSearch /></div>
       <SoftwareWorkspace />
