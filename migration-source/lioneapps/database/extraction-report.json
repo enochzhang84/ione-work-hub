@@ -1,0 +1,856 @@
+[
+  {
+    "source": "supabase/migrations/20260605025102_b5a1855f-984a-411a-a705-bf46012dc5b6.sql",
+    "output": "database/schema-reference/20260605025102_b5a1855f-984a-411a-a705-bf46012dc5b6.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 27,
+    "excludedStatements": [
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260605025137_857d9b46-525b-4a9e-8754-8b1ea06ffc5f.sql",
+    "output": null,
+    "selectedByModuleInventory": true,
+    "schemaStatements": 0,
+    "excludedStatements": [
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260605033850_fc2afe46-ae0d-45a9-927b-ffee5eef1198.sql",
+    "output": null,
+    "selectedByModuleInventory": false,
+    "schemaStatements": 0,
+    "excludedStatements": [
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260605041821_89193d7f-8534-4876-9f51-9d5b4f24528c.sql",
+    "output": "database/schema-reference/20260605041821_89193d7f-8534-4876-9f51-9d5b4f24528c.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 3,
+    "excludedStatements": []
+  },
+  {
+    "source": "supabase/migrations/20260605041915_f2084296-4115-4972-9522-4f2f8b6d2663.sql",
+    "output": "database/schema-reference/20260605041915_f2084296-4115-4972-9522-4f2f8b6d2663.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 13,
+    "excludedStatements": [
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260605042003_6cd94604-6df1-416c-96e1-e1d8258c5bb8.sql",
+    "output": "database/schema-reference/20260605042003_6cd94604-6df1-416c-96e1-e1d8258c5bb8.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 5,
+    "excludedStatements": []
+  },
+  {
+    "source": "supabase/migrations/20260605042145_9830a646-87e5-4bb2-9cba-3b95566dffee.sql",
+    "output": "database/schema-reference/20260605042145_9830a646-87e5-4bb2-9cba-3b95566dffee.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 5,
+    "excludedStatements": []
+  },
+  {
+    "source": "supabase/migrations/20260701150020_80a3f5d8-f7c2-4c48-a7a7-2167b418c679.sql",
+    "output": "database/schema-reference/20260701150020_80a3f5d8-f7c2-4c48-a7a7-2167b418c679.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 7,
+    "excludedStatements": [
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260701155726_58964244-bc02-4244-8029-cb2bbb228957.sql",
+    "output": "database/schema-reference/20260701155726_58964244-bc02-4244-8029-cb2bbb228957.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 16,
+    "excludedStatements": [
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260701161506_bf4d7def-5e05-41ba-84d7-4e99337f4f76.sql",
+    "output": "database/schema-reference/20260701161506_bf4d7def-5e05-41ba-84d7-4e99337f4f76.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 1,
+    "excludedStatements": []
+  },
+  {
+    "source": "supabase/migrations/20260701195651_d1d7d914-47a0-40ee-8505-7c28c3e8b4ff.sql",
+    "output": null,
+    "selectedByModuleInventory": true,
+    "schemaStatements": 0,
+    "excludedStatements": [
+      {
+        "statementType": "UpdateStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260701200509_6225bdc7-d2b4-4fb7-b94d-3eed26d19051.sql",
+    "output": "database/schema-reference/20260701200509_6225bdc7-d2b4-4fb7-b94d-3eed26d19051.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 1,
+    "excludedStatements": []
+  },
+  {
+    "source": "supabase/migrations/20260701202716_c2df0eab-ffd2-4b59-b687-4ee2f8433e55.sql",
+    "output": null,
+    "selectedByModuleInventory": true,
+    "schemaStatements": 0,
+    "excludedStatements": [
+      {
+        "statementType": "UpdateStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260701210729_fcbce524-68f8-48a6-8bc2-1b360d9efe14.sql",
+    "output": "database/schema-reference/20260701210729_fcbce524-68f8-48a6-8bc2-1b360d9efe14.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 1,
+    "excludedStatements": []
+  },
+  {
+    "source": "supabase/migrations/20260701214137_aead1765-5198-4547-8484-28d09b8d7032.sql",
+    "output": "database/schema-reference/20260701214137_aead1765-5198-4547-8484-28d09b8d7032.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 7,
+    "excludedStatements": [
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260701215012_6ba6ffd4-687d-4966-8afd-fa0b11393e46.sql",
+    "output": "database/schema-reference/20260701215012_6ba6ffd4-687d-4966-8afd-fa0b11393e46.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 3,
+    "excludedStatements": [
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260701215650_2d93edf6-6bd2-4504-aace-8f74f08c67f8.sql",
+    "output": null,
+    "selectedByModuleInventory": true,
+    "schemaStatements": 0,
+    "excludedStatements": [
+      {
+        "statementType": "UpdateStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260702034259_23a6e4cd-698a-468c-bac0-47945cfcc239.sql",
+    "output": "database/schema-reference/20260702034259_23a6e4cd-698a-468c-bac0-47945cfcc239.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 2,
+    "excludedStatements": [
+      {
+        "statementType": "DoStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260702040233_9fa40e10-e794-4996-9c5a-5ae919df5f58.sql",
+    "output": "database/schema-reference/20260702040233_9fa40e10-e794-4996-9c5a-5ae919df5f58.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 1,
+    "excludedStatements": []
+  },
+  {
+    "source": "supabase/migrations/20260702040522_9726a31b-c54d-4b9b-b41b-c792287e7a4b.sql",
+    "output": "database/schema-reference/20260702040522_9726a31b-c54d-4b9b-b41b-c792287e7a4b.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 1,
+    "excludedStatements": []
+  },
+  {
+    "source": "supabase/migrations/20260702042637_542dff2e-393a-46a7-8641-645e31e04e3b.sql",
+    "output": "database/schema-reference/20260702042637_542dff2e-393a-46a7-8641-645e31e04e3b.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 1,
+    "excludedStatements": []
+  },
+  {
+    "source": "supabase/migrations/20260702044522_ba96bfb8-52a3-43ce-9e51-40a410ad49e8.sql",
+    "output": "database/schema-reference/20260702044522_ba96bfb8-52a3-43ce-9e51-40a410ad49e8.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 7,
+    "excludedStatements": [
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "InsertStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260702044927_af2e4621-3eeb-4d52-be59-ee5dfa9f8433.sql",
+    "output": "database/schema-reference/20260702044927_af2e4621-3eeb-4d52-be59-ee5dfa9f8433.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 15,
+    "excludedStatements": [
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260702045449_160b3d53-8ed5-41ae-8622-72724f49f1d5.sql",
+    "output": "database/schema-reference/20260702045449_160b3d53-8ed5-41ae-8622-72724f49f1d5.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 25,
+    "excludedStatements": [
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260702050253_0249cd05-9bd8-4fb3-bfb4-9caabeb03807.sql",
+    "output": "database/schema-reference/20260702050253_0249cd05-9bd8-4fb3-bfb4-9caabeb03807.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 1,
+    "excludedStatements": []
+  },
+  {
+    "source": "supabase/migrations/20260702050635_9928d381-059e-49cc-9704-4f9a137bb863.sql",
+    "output": "database/schema-reference/20260702050635_9928d381-059e-49cc-9704-4f9a137bb863.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 13,
+    "excludedStatements": [
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260702051702_6b3de6b6-253b-42a7-a251-612c146ee6d9.sql",
+    "output": "database/schema-reference/20260702051702_6b3de6b6-253b-42a7-a251-612c146ee6d9.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 6,
+    "excludedStatements": [
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260702052021_ad015fd7-f374-4b7e-93cb-fb6605b50587.sql",
+    "output": "database/schema-reference/20260702052021_ad015fd7-f374-4b7e-93cb-fb6605b50587.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 8,
+    "excludedStatements": [
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "InsertStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260702052320_ecc42f51-8864-49e7-960d-2abbac4f0f68.sql",
+    "output": "database/schema-reference/20260702052320_ecc42f51-8864-49e7-960d-2abbac4f0f68.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 6,
+    "excludedStatements": [
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "InsertStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260702151720_5e9bd5c8-a46b-4742-934a-947a53544dba.sql",
+    "output": "database/schema-reference/20260702151720_5e9bd5c8-a46b-4742-934a-947a53544dba.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 1,
+    "excludedStatements": []
+  },
+  {
+    "source": "supabase/migrations/20260702152539_b8e92111-20f3-4aa2-861d-62bd6c8624c9.sql",
+    "output": "database/schema-reference/20260702152539_b8e92111-20f3-4aa2-861d-62bd6c8624c9.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 3,
+    "excludedStatements": []
+  },
+  {
+    "source": "supabase/migrations/20260702155037_2de0ab0a-a246-4a7f-9886-8adc549c3889.sql",
+    "output": "database/schema-reference/20260702155037_2de0ab0a-a246-4a7f-9886-8adc549c3889.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 12,
+    "excludedStatements": [
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "UpdateStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260702161556_28cbbee8-acc3-4b6f-adda-afccbf660122.sql",
+    "output": "database/schema-reference/20260702161556_28cbbee8-acc3-4b6f-adda-afccbf660122.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 1,
+    "excludedStatements": [
+      {
+        "statementType": "DropStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260702163515_de9164e5-8670-4aa6-ba4b-6882c157d750.sql",
+    "output": "database/schema-reference/20260702163515_de9164e5-8670-4aa6-ba4b-6882c157d750.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 5,
+    "excludedStatements": [
+      {
+        "statementType": "UpdateStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      },
+      {
+        "statementType": "UpdateStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260702171839_ec000826-f903-4cf6-a156-9058e8311965.sql",
+    "output": "database/schema-reference/20260702171839_ec000826-f903-4cf6-a156-9058e8311965.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 1,
+    "excludedStatements": [
+      {
+        "statementType": "DoStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      },
+      {
+        "statementType": "DeleteStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      },
+      {
+        "statementType": "DeleteStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      },
+      {
+        "statementType": "UpdateStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260702175343_acd997e7-995f-41a6-b717-37159802e0a4.sql",
+    "output": null,
+    "selectedByModuleInventory": true,
+    "schemaStatements": 0,
+    "excludedStatements": [
+      {
+        "statementType": "UpdateStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260702193734_dbbf5a06-1887-4837-bcec-c040c4ccdaaf.sql",
+    "output": null,
+    "selectedByModuleInventory": true,
+    "schemaStatements": 0,
+    "excludedStatements": [
+      {
+        "statementType": "UpdateStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260702194639_24255401-3ea4-435f-8637-382da617bcc4.sql",
+    "output": null,
+    "selectedByModuleInventory": true,
+    "schemaStatements": 0,
+    "excludedStatements": [
+      {
+        "statementType": "UpdateStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260702195319_14b26a0b-80bb-4062-99ec-fd176c54e684.sql",
+    "output": null,
+    "selectedByModuleInventory": true,
+    "schemaStatements": 0,
+    "excludedStatements": [
+      {
+        "statementType": "UpdateStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260702204434_3ba0bda5-3c2c-469a-a2bb-21f7ff6bd9b3.sql",
+    "output": "database/schema-reference/20260702204434_3ba0bda5-3c2c-469a-a2bb-21f7ff6bd9b3.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 2,
+    "excludedStatements": []
+  },
+  {
+    "source": "supabase/migrations/20260702222447_db9f1590-7e56-4b51-8308-15b1fe909720.sql",
+    "output": null,
+    "selectedByModuleInventory": true,
+    "schemaStatements": 0,
+    "excludedStatements": [
+      {
+        "statementType": "InsertStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260702222743_c25634c7-0413-4941-b766-81e586bb9565.sql",
+    "output": "database/schema-reference/20260702222743_c25634c7-0413-4941-b766-81e586bb9565.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 2,
+    "excludedStatements": []
+  },
+  {
+    "source": "supabase/migrations/20260703045414_457a0784-3a23-4a76-acdd-802280a2fbf5.sql",
+    "output": "database/schema-reference/20260703045414_457a0784-3a23-4a76-acdd-802280a2fbf5.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 1,
+    "excludedStatements": [
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260706161829_eb8b618f-3bd9-467c-8f65-9e69559f32c1.sql",
+    "output": "database/schema-reference/20260706161829_eb8b618f-3bd9-467c-8f65-9e69559f32c1.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 11,
+    "excludedStatements": [
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260706213857_0a448fd2-0a80-4403-8652-24163babc902.sql",
+    "output": "database/schema-reference/20260706213857_0a448fd2-0a80-4403-8652-24163babc902.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 10,
+    "excludedStatements": [
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260708073238_2fe825bc-d1a1-4063-a570-2b1b02463c54.sql",
+    "output": "database/schema-reference/20260708073238_2fe825bc-d1a1-4063-a570-2b1b02463c54.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 3,
+    "excludedStatements": [
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260724040204_83ce723c-5a79-4fe7-acd0-57139228372f.sql",
+    "output": "database/schema-reference/20260724040204_83ce723c-5a79-4fe7-acd0-57139228372f.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 33,
+    "excludedStatements": [
+      {
+        "statementType": "UpdateStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "DoStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      },
+      {
+        "statementType": "InsertStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      },
+      {
+        "statementType": "InsertStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260724043025_d9a89132-189e-4df5-af6c-1cf1fcdd8798.sql",
+    "output": "database/schema-reference/20260724043025_d9a89132-189e-4df5-af6c-1cf1fcdd8798.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 24,
+    "excludedStatements": [
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreateStmt",
+        "reason": "Potential identity or secret literal excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "InsertStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      },
+      {
+        "statementType": "CreateSeqStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260724060831_8909ced7-d162-4511-ad54-88aa195c037c.sql",
+    "output": "database/schema-reference/20260724060831_8909ced7-d162-4511-ad54-88aa195c037c.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 29,
+    "excludedStatements": [
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "CreatePolicyStmt",
+        "reason": "Managed-schema modification excluded"
+      },
+      {
+        "statementType": "InsertStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      },
+      {
+        "statementType": "InsertStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260724060847_6f647861-37c0-4171-9042-74c05c6eb165.sql",
+    "output": "database/schema-reference/20260724060847_6f647861-37c0-4171-9042-74c05c6eb165.sql",
+    "selectedByModuleInventory": false,
+    "schemaStatements": 1,
+    "excludedStatements": []
+  },
+  {
+    "source": "supabase/migrations/20260724063833_3e42d9ad-4623-406c-9cd0-f5029f794c2c.sql",
+    "output": "database/schema-reference/20260724063833_3e42d9ad-4623-406c-9cd0-f5029f794c2c.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 4,
+    "excludedStatements": [
+      {
+        "statementType": "DoStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      },
+      {
+        "statementType": "DoStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260724064024_8885f743-d651-4f09-a4c7-fbd768e31651.sql",
+    "output": "database/schema-reference/20260724064024_8885f743-d651-4f09-a4c7-fbd768e31651.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 16,
+    "excludedStatements": [
+      {
+        "statementType": "DoStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      },
+      {
+        "statementType": "DoStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260724070041_f40d8a2b-e2ef-480b-9465-bb7e207baed7.sql",
+    "output": "database/schema-reference/20260724070041_f40d8a2b-e2ef-480b-9465-bb7e207baed7.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 3,
+    "excludedStatements": []
+  },
+  {
+    "source": "supabase/migrations/20260724071106_3866f694-58e0-4151-b479-106095a4f81f.sql",
+    "output": null,
+    "selectedByModuleInventory": true,
+    "schemaStatements": 0,
+    "excludedStatements": [
+      {
+        "statementType": "InsertStmt",
+        "reason": "Non-schema statement (DML, DO, transaction/control, or unsupported) excluded"
+      }
+    ]
+  },
+  {
+    "source": "supabase/migrations/20260730150450_0a91a860-1371-4f70-b372-b844650dfd7a.sql",
+    "output": "database/schema-reference/20260730150450_0a91a860-1371-4f70-b372-b844650dfd7a.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 4,
+    "excludedStatements": []
+  },
+  {
+    "source": "supabase/migrations/20260730151005_b5cc659a-e44e-4253-8fca-e3645ac6305e.sql",
+    "output": "database/schema-reference/20260730151005_b5cc659a-e44e-4253-8fca-e3645ac6305e.sql",
+    "selectedByModuleInventory": true,
+    "schemaStatements": 2,
+    "excludedStatements": []
+  }
+]

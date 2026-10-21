@@ -1,0 +1,7 @@
+-- SCHEMA REFERENCE ONLY: review dependencies/collisions; do not apply as a migration set.
+
+DROP POLICY IF EXISTS "ai_cache readable by all" ON public.ai_cache;
+
+REVOKE SELECT ON public.ai_cache FROM anon;
+
+REVOKE SELECT ON public.ai_cache FROM authenticated;
