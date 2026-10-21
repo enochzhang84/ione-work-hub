@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "./use-auth";
 import { useLanguage } from "@/i18n";
+import { LAUNCH_KIND } from "@/lib/workspace-policy";
 
 export type ToolRow = {
   id: string;
@@ -136,7 +137,9 @@ export function useTrackUsage() {
   return useMutation({
     mutationFn: async (slug: string) => {
       const userId = session?.user?.id;
-      if (!userId) return;
+      if (!userId) throw new Error("Not signed in");
+      const { error: launchError } = await supabase.from("user_data").insert({ user_id: userId, kind: LAUNCH_KIND, title: slug, fields: { key: `tool:${slug}` } });
+      if (launchError) throw launchError;
       const { error } = await supabase
         .from("recent_tools")
         .upsert(
@@ -145,6 +148,9 @@ export function useTrackUsage() {
         );
       if (error) throw error;
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["recents"] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["recents"] });
+      queryClient.invalidateQueries({ queryKey: ["software-launches"] });
+    },
   });
 }

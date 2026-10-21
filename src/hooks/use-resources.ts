@@ -85,7 +85,8 @@ export function useResourceFavorites() {
     queryKey: ["resource-favorites", userId],
     enabled: !!userId,
     queryFn: async (): Promise<string[]> => {
-      const { data, error } = await supabase.from("resource_favorites").select("resource_id");
+      if (!userId) return [];
+      const { data, error } = await supabase.from("resource_favorites").select("resource_id").eq("user_id", userId);
       if (error) throw error;
       return (data ?? []).map((row) => row.resource_id as string);
     },
@@ -98,17 +99,18 @@ export function useToggleResourceFavorite() {
   return useMutation({
     mutationFn: async ({ id, isFavorite }: { id: string; isFavorite: boolean }) => {
       const userId = session?.user?.id;
-      if (!userId) return;
+      if (!userId) throw new Error("Not signed in");
       if (isFavorite) {
         const { error } = await supabase
           .from("resource_favorites")
           .delete()
+          .eq("user_id", userId)
           .eq("resource_id", id);
         if (error) throw error;
       } else {
         const { error } = await supabase
           .from("resource_favorites")
-          .insert({ resource_id: id, user_id: userId });
+          .upsert({ resource_id: id, user_id: userId }, { onConflict: "user_id,resource_id", ignoreDuplicates: true });
         if (error) throw error;
       }
     },
@@ -125,11 +127,12 @@ export function useResourceHistory() {
     queryKey: ["resource-history", userId],
     enabled: !!userId,
     queryFn: async (): Promise<ResourceVisit[]> => {
+      if (!userId) return [];
       const { data, error } = await supabase
         .from("resource_history")
         .select("resource_id,visited_at,visit_count")
-        .order("visited_at", { ascending: false })
-        .limit(24);
+        .eq("user_id", userId)
+        .order("visited_at", { ascending: false });
       if (error) throw error;
       return (data ?? []) as ResourceVisit[];
     },
@@ -140,14 +143,17 @@ export function useTrackResourceVisit() {
   const queryClient = useQueryClient();
   const { data: session } = useSession();
   return useMutation({
+    scope: { id: "resource-visits" },
     mutationFn: async (resourceId: string) => {
       const userId = session?.user?.id;
-      if (!userId) return;
-      const { data: existing } = await supabase
+      if (!userId) throw new Error("Not signed in");
+      const { data: existing, error: readError } = await supabase
         .from("resource_history")
         .select("visit_count")
+        .eq("user_id", userId)
         .eq("resource_id", resourceId)
         .maybeSingle();
+      if (readError) throw readError;
       const { error } = await supabase.from("resource_history").upsert(
         {
           user_id: userId,

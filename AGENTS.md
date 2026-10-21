@@ -16,3 +16,6 @@
 - Source-module archives are review packages, not installed plugins; keep source repository/install placeholders disabled and disclose missing runtime/database dependencies.
 - Keep preserved upstream source under migration-source outside the compiled and served app, and migration integrity tests under scripts; archive-only dependencies must not enter the current client or server graph.
 - Front-end /my-tools and the Quick Apps My Tools window read the catalog only through the read-only getMyToolsCatalog (visible, display-safe fields); ported pure-browser source modules live under my-tools/runtime and every other app:* key shows an explicit not-migrated state.
+- Personal common-software membership uses deterministic owner-bound user_data IDs under workspace.common-software; append-only workspace.launch rows extend existing recent_tools without inventing historic counts or altering catalog schemas.
+- Tool launch recording occurs only in app-layout anchor activation or explicit programmatic navigation; route mounting, refresh, sorting and rendering never record launches, preventing double counting.
+- Shortcut deduplication is display-only for confirmed system_page routes; preserve custom entries and stored rows, keep required fallback entries, and dispatch the existing My Tools dialog independently from its protected management page.

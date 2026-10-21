@@ -112,7 +112,10 @@ function WebDirectory() {
   const onSearchKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key !== "Enter") return;
     const first = filtered[0];
-    if (first) window.open(first.url, "_blank", "noopener,noreferrer");
+    if (first) {
+      window.open(first.url, "_blank", "noopener,noreferrer");
+      if (first.source === "public") track.mutate(first.id, { onError: (error: Error) => toast.error(error.message) });
+    }
   };
 
   const onDropTile = (target: DirectorySite) => {
@@ -256,7 +259,7 @@ function WebDirectory() {
                   site={site}
                   isFavorite={site.source === "public" && favorites.includes(site.id)}
                   editing={editing}
-                  onOpen={() => site.source === "public" && track.mutate(site.id)}
+                  onOpen={() => site.source === "public" && track.mutate(site.id, { onError: (error: Error) => toast.error(error.message) })}
                   onEdit={() => {
                     const row = mine.find((r) => r.id === site.id);
                     if (!row) return;
@@ -267,7 +270,7 @@ function WebDirectory() {
                     toggleFavorite.mutate({
                       id: site.id,
                       isFavorite: favorites.includes(site.id),
-                    })
+                    }, { onError: (error: Error) => toast.error(error.message) })
                   }
                   onAddQuickApp={() =>
                     addQuickApp.mutate(

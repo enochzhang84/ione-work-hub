@@ -8,8 +8,9 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
-import { useFavorites, useRecents, useTools } from "@/hooks/use-workspace";
-import { useResourceCategories, useResources } from "@/hooks/use-resources";
+import { useFavorites, useRecents, useTools, useTrackUsage } from "@/hooks/use-workspace";
+import { useResourceCategories, useResources, useTrackResourceVisit } from "@/hooks/use-resources";
+import { toast } from "sonner";
 import { useT, type TranslationKey } from "@/i18n";
 import { ToolIcon } from "./icon";
 
@@ -29,6 +30,12 @@ export function CommandBar() {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const t = useT();
+  const track = useTrackUsage();
+  const trackSite = useTrackResourceVisit();
+  const openTool = (slug: string) => {
+    track.mutate(slug, { onError: (error: Error) => toast.error(error.message) });
+    navigate({ to: "/app/tools/$slug", params: { slug } });
+  };
   const { data: tools = [] } = useTools();
   const { data: favorites = [] } = useFavorites();
   const { data: recents = [] } = useRecents();
@@ -68,7 +75,7 @@ export function CommandBar() {
                   value={`recent ${tool.name}`}
                   onSelect={() =>
                     go(() =>
-                      navigate({ to: "/app/tools/$slug", params: { slug: tool.slug } }),
+                      openTool(tool.slug),
                     )
                   }
                 >
@@ -90,7 +97,7 @@ export function CommandBar() {
                   value={`favorite ${tool.name}`}
                   onSelect={() =>
                     go(() =>
-                      navigate({ to: "/app/tools/$slug", params: { slug: tool.slug } }),
+                      openTool(tool.slug),
                     )
                   }
                 >
@@ -107,7 +114,7 @@ export function CommandBar() {
               key={tool.id}
               value={`${tool.name} ${tool.description ?? ""}`}
               onSelect={() =>
-                go(() => navigate({ to: "/app/tools/$slug", params: { slug: tool.slug } }))
+                go(() => openTool(tool.slug))
               }
             >
               <ToolIcon name={tool.icon} className="size-4" />
@@ -135,7 +142,7 @@ export function CommandBar() {
                 key={resource.id}
                 value={`web ${resource.name} ${category?.name ?? ""} ${resource.description ?? ""} ${resource.tags.join(" ")}`}
                 onSelect={() =>
-                  go(() => window.open(resource.url, "_blank", "noopener,noreferrer"))
+                  go(() => { window.open(resource.url, "_blank", "noopener,noreferrer"); trackSite.mutate(resource.id, { onError: (error: Error) => toast.error(error.message) }); })
                 }
               >
                 {resource.icon_url ? (

@@ -1,6 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Star } from "lucide-react";
-import { useEffect } from "react";
 import { ToolIcon } from "@/components/toolbox/icon";
 import { EmptyState } from "@/components/toolbox/empty-state";
 import { TOOL_COMPONENTS } from "@/components/tools/registry";
@@ -10,7 +9,6 @@ import {
   useFavorites,
   useToggleFavorite,
   useTools,
-  useTrackUsage,
 } from "@/hooks/use-workspace";
 import { cn } from "@/lib/utils";
 
@@ -33,16 +31,10 @@ function ToolPage() {
   const { data: tools = [], isLoading } = useTools();
   const { data: favorites = [] } = useFavorites();
   const toggle = useToggleFavorite();
-  const track = useTrackUsage();
 
   const tool = tools.find((t) => t.slug === slug);
   const Component = TOOL_COMPONENTS[slug];
   const isFavorite = favorites.includes(slug);
-
-  useEffect(() => {
-    if (tool) track.mutate(slug);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [slug, tool?.id]);
 
   if (!tool && !isLoading) {
     return (

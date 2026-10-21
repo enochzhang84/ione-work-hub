@@ -185,3 +185,16 @@
   max-width: 1600px;
   margin-inline: auto;
 }
+
+.software-workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; letter-spacing: 0; }
+.software-column { min-width: 0; }
+.software-column-scroll { max-height: 65vh; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.software-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 0.25rem; }
+@media (min-width: 1024px) {
+  .software-workspace { grid-template-columns: minmax(0, 45fr) minmax(0, 30fr) minmax(0, 25fr); gap: 0; }
+  .software-column { padding-inline: 1.5rem; }
+  .software-column:first-child { padding-left: 0; }
+  .software-column:last-child { padding-right: 0; }
+  .software-column + .software-column { border-left: 1px solid var(--border); }
+  .software-column-scroll { height: calc(100dvh - 290px); min-height: 320px; max-height: none; }
+}

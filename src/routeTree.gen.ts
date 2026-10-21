@@ -29,6 +29,7 @@ import { Route as AuthenticatedAppAccountRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAppAiRouteImport } from './routes/_authenticated/app.ai'
 import { Route as AuthenticatedAppDataRouteImport } from './routes/_authenticated/app.data'
 import { Route as AuthenticatedAppFavoritesRouteImport } from './routes/_authenticated/app.favorites'
+import { Route as AuthenticatedAppPrivateDriveRouteImport } from './routes/_authenticated/app.private-drive'
 import { Route as AuthenticatedAppRecentRouteImport } from './routes/_authenticated/app.recent'
 import { Route as AuthenticatedAppResourcesRouteImport } from './routes/_authenticated/app.resources'
 import { Route as AuthenticatedAppSettingsRouteImport } from './routes/_authenticated/app.settings'
@@ -144,6 +145,12 @@ const AuthenticatedAppFavoritesRoute =
     path: '/favorites',
     getParentRoute: () => AuthenticatedAppRoute,
   } as any)
+const AuthenticatedAppPrivateDriveRoute =
+  AuthenticatedAppPrivateDriveRouteImport.update({
+    id: '/private-drive',
+    path: '/private-drive',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
 const AuthenticatedAppRecentRoute = AuthenticatedAppRecentRouteImport.update({
   id: '/recent',
   path: '/recent',
@@ -216,6 +223,7 @@ export interface FileRoutesByFullPath {
   '/app/ai': typeof AuthenticatedAppAiRoute
   '/app/data': typeof AuthenticatedAppDataRoute
   '/app/favorites': typeof AuthenticatedAppFavoritesRoute
+  '/app/private-drive': typeof AuthenticatedAppPrivateDriveRoute
   '/app/recent': typeof AuthenticatedAppRecentRoute
   '/app/resources': typeof AuthenticatedAppResourcesRoute
   '/app/settings': typeof AuthenticatedAppSettingsRoute
@@ -244,6 +252,7 @@ export interface FileRoutesByTo {
   '/app/ai': typeof AuthenticatedAppAiRoute
   '/app/data': typeof AuthenticatedAppDataRoute
   '/app/favorites': typeof AuthenticatedAppFavoritesRoute
+  '/app/private-drive': typeof AuthenticatedAppPrivateDriveRoute
   '/app/recent': typeof AuthenticatedAppRecentRoute
   '/app/resources': typeof AuthenticatedAppResourcesRoute
   '/app/settings': typeof AuthenticatedAppSettingsRoute
@@ -275,6 +284,7 @@ export interface FileRoutesById {
   '/_authenticated/app/ai': typeof AuthenticatedAppAiRoute
   '/_authenticated/app/data': typeof AuthenticatedAppDataRoute
   '/_authenticated/app/favorites': typeof AuthenticatedAppFavoritesRoute
+  '/_authenticated/app/private-drive': typeof AuthenticatedAppPrivateDriveRoute
   '/_authenticated/app/recent': typeof AuthenticatedAppRecentRoute
   '/_authenticated/app/resources': typeof AuthenticatedAppResourcesRoute
   '/_authenticated/app/settings': typeof AuthenticatedAppSettingsRoute
@@ -307,6 +317,7 @@ export interface FileRouteTypes {
     | '/app/ai'
     | '/app/data'
     | '/app/favorites'
+    | '/app/private-drive'
     | '/app/recent'
     | '/app/resources'
     | '/app/settings'
@@ -335,6 +346,7 @@ export interface FileRouteTypes {
     | '/app/ai'
     | '/app/data'
     | '/app/favorites'
+    | '/app/private-drive'
     | '/app/recent'
     | '/app/resources'
     | '/app/settings'
@@ -365,6 +377,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/ai'
     | '/_authenticated/app/data'
     | '/_authenticated/app/favorites'
+    | '/_authenticated/app/private-drive'
     | '/_authenticated/app/recent'
     | '/_authenticated/app/resources'
     | '/_authenticated/app/settings'
@@ -527,6 +540,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppFavoritesRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/app/private-drive': {
+      id: '/_authenticated/app/private-drive'
+      path: '/private-drive'
+      fullPath: '/app/private-drive'
+      preLoaderRoute: typeof AuthenticatedAppPrivateDriveRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
     '/_authenticated/app/recent': {
       id: '/_authenticated/app/recent'
       path: '/recent'
@@ -641,6 +661,7 @@ interface AuthenticatedAppRouteChildren {
   AuthenticatedAppAiRoute: typeof AuthenticatedAppAiRoute
   AuthenticatedAppDataRoute: typeof AuthenticatedAppDataRoute
   AuthenticatedAppFavoritesRoute: typeof AuthenticatedAppFavoritesRoute
+  AuthenticatedAppPrivateDriveRoute: typeof AuthenticatedAppPrivateDriveRoute
   AuthenticatedAppRecentRoute: typeof AuthenticatedAppRecentRoute
   AuthenticatedAppResourcesRoute: typeof AuthenticatedAppResourcesRoute
   AuthenticatedAppSettingsRoute: typeof AuthenticatedAppSettingsRoute
@@ -656,6 +677,7 @@ const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
   AuthenticatedAppAiRoute: AuthenticatedAppAiRoute,
   AuthenticatedAppDataRoute: AuthenticatedAppDataRoute,
   AuthenticatedAppFavoritesRoute: AuthenticatedAppFavoritesRoute,
+  AuthenticatedAppPrivateDriveRoute: AuthenticatedAppPrivateDriveRoute,
   AuthenticatedAppRecentRoute: AuthenticatedAppRecentRoute,
   AuthenticatedAppResourcesRoute: AuthenticatedAppResourcesRoute,
   AuthenticatedAppSettingsRoute: AuthenticatedAppSettingsRoute,
