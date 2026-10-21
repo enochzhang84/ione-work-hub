@@ -17,3 +17,7 @@
 - [x] Group and safely deduplicate built-in shortcuts; preserve custom programs, editing, My Tools dialog and admin gates.
 - [x] Add authenticated private-drive placeholder only; no storage or file operations.
 - [x] Verify persisted add/remove/favorite flows, real launch counts versus refresh, shortcut edit/dedupe, My Tools runtime/export, original Pro/enabled switches, anonymous drive denial, desktop/tablet/mobile; disclose limits in delivery report.
+
+# V1.4 supplemental acceptance
+- [ ] Audit supplemental migration safety requirements and current front-end My Tools window without importing or changing business data.
+- [ ] Report actual findings and document truncation; further requirements await the complete section four onward.
