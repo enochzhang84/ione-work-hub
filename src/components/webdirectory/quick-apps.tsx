@@ -20,6 +20,7 @@ import {
 } from "@/hooks/use-web-directory";
 import { useLanguage, useT } from "@/i18n";
 import { cn } from "@/lib/utils";
+import { MyToolsDialog } from "@/components/my-tools/MyToolsDialog";
 
 type PickerTab = "system_page" | "tool" | "website";
 
@@ -35,6 +36,8 @@ export function QuickApps({ sites }: { sites: DirectorySite[] }) {
   const remove = useRemoveQuickApp();
   const reorder = useReorderQuickApps();
   const [editing, setEditing] = useState(false);
+  const [popoverOpen, setPopoverOpen] = useState(false);
+  const [myToolsOpen, setMyToolsOpen] = useState(false);
   const [picker, setPicker] = useState<PickerTab | null>(null);
   const [order, setOrder] = useState<QuickAppRow[]>([]);
   const dragIndex = useRef<number | null>(null);
@@ -78,7 +81,9 @@ export function QuickApps({ sites }: { sites: DirectorySite[] }) {
   const items = [...order, ...(isAdmin ? [] : [])];
 
   return (
-    <Popover>
+    <>
+    <MyToolsDialog open={myToolsOpen} onOpenChange={setMyToolsOpen} />
+    <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
       <PopoverTrigger asChild>
         <button
           type="button"
@@ -140,18 +145,14 @@ export function QuickApps({ sites }: { sites: DirectorySite[] }) {
               <QuickAppButton app={app} label={label(app)} disabled={editing} />
             </div>
           ))}
-          {isAdmin ? (
-            <Button asChild variant="ghost" className="h-auto p-0">
-              <Link to="/admin/my-tools" className="block">
-                <span className="flex flex-col items-center gap-1.5 rounded-xl px-2 py-3">
-                  <span className="flex size-9 items-center justify-center rounded-xl bg-accent text-foreground">
-                    <ToolIcon name="Package" className="size-4" />
-                  </span>
-                  <span className="text-center text-[11px] leading-tight">{t("admin.myTools")}</span>
-                </span>
-              </Link>
-            </Button>
-          ) : null}
+          <Button type="button" variant="ghost" className="h-auto p-0" disabled={editing} onClick={() => { setPopoverOpen(false); setMyToolsOpen(true); }}>
+            <span className="flex flex-col items-center gap-1.5 rounded-xl px-2 py-3">
+              <span className="flex size-9 items-center justify-center rounded-xl bg-accent text-foreground">
+                <ToolIcon name="Package" className="size-4" />
+              </span>
+              <span className="text-center text-[11px] leading-tight">{t("admin.myTools")}</span>
+            </span>
+          </Button>
           {isAdmin ? (
             <QuickAppButton
               app={{
@@ -279,6 +280,7 @@ export function QuickApps({ sites }: { sites: DirectorySite[] }) {
         </div>
       </PopoverContent>
     </Popover>
+    </>
   );
 }
 
