@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { Clock, LayoutGrid, Star } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
@@ -9,11 +9,13 @@ import { SiteIcon } from "./site-icon";
 import { useResourceCategories, useResourceFavorites, useResourceHistory, useResources, useToggleResourceFavorite, useTrackResourceVisit } from "@/hooks/use-resources";
 import { useCommonSoftware, useRecordSoftwareLaunch, useSetCommonSoftware, useSoftwareLaunches } from "@/hooks/use-software-workspace";
 import { useDirectorySites, type DirectorySite } from "@/hooks/use-web-directory";
-import { useFavorites, useRecents, useToggleFavorite, useTools } from "@/hooks/use-workspace";
+import { useFavorites, useRecents, useToggleFavorite, useTools, useTrackUsage } from "@/hooks/use-workspace";
 import { useLanguage, useT } from "@/i18n";
 import { sortUsage } from "@/lib/workspace-policy";
 
 export function SoftwareWorkspace() {
+  const navigate = useNavigate();
+  const trackTool = useTrackUsage();
   const t = useT();
   const { language } = useLanguage();
   const [sort, setSort] = useState<"recent" | "frequency">("recent");
@@ -97,14 +99,14 @@ export function SoftwareWorkspace() {
         })}</div> : <Empty icon={<LayoutGrid />} text={t("work.emptyCommon")} link={<Link to="/app/resources" className="text-xs text-primary">{t("nav.resources")}</Link>} />}
       </Column>
       <Column title={t("wd.favorites")} icon={<Star className="size-4" />} count={favoriteSites.length + favoriteTools.length}>
-        {busy ? <Empty icon={<Star />} text={t("common.loading")} /> : favoriteSites.length || favoriteTools.length ? <div className="software-grid">{favoriteSites.map(renderSite)}{favoriteTools.map(tool => <LaunchTile key={tool.slug} name={tool.name} href={`/app/tools/${tool.slug}`} icon={<span className="flex size-12 items-center justify-center rounded-xl bg-accent"><ToolIcon name={tool.icon} className="size-5" /></span>} actions={[{ label: t("wd.open"), run: () => { document.querySelector<HTMLAnchorElement>(`a[href="/app/tools/${tool.slug}"]`)?.click(); } }, { label: t("wd.removeFav"), run: () => toolFavorite.mutate({ slug: tool.slug, isFavorite: true }, { onError }) }]} />)}</div> : <Empty icon={<Star />} text={t("wd.noFavorites")} />}
+        {busy ? <Empty icon={<Star />} text={t("common.loading")} /> : favoriteSites.length || favoriteTools.length ? <div className="software-grid">{favoriteSites.map(renderSite)}{favoriteTools.map(tool => <LaunchTile key={tool.slug} name={tool.name} href={`/app/tools/${tool.slug}`} icon={<span className="flex size-12 items-center justify-center rounded-xl bg-accent"><ToolIcon name={tool.icon} className="size-5" /></span>} actions={[{ label: t("wd.open"), run: () => { trackTool.mutate(tool.slug, { onError }); navigate({ to: "/app/tools/$slug", params: { slug: tool.slug } }); } }, { label: t("wd.removeFav"), run: () => toolFavorite.mutate({ slug: tool.slug, isFavorite: true }, { onError }) }]} />)}</div> : <Empty icon={<Star />} text={t("wd.noFavorites")} />}
       </Column>
       <Column title={t("nav.recent")} icon={<Clock className="size-4" />} count={recentRows.length}>
         <div className="mb-4 flex gap-1 rounded-lg bg-muted/60 p-1" role="group" aria-label={t("nav.recent")}>
           {(["recent", "frequency"] as const).map(mode => <Button key={mode} size="sm" variant={sort === mode ? "secondary" : "ghost"} aria-pressed={sort === mode} onClick={() => setSort(mode)} className="min-w-0 flex-1 px-1 text-[11px]">{t(mode === "recent" ? "work.recent" : "work.frequency")}</Button>)}
         </div>
         {busy ? <Empty icon={<Clock />} text={t("common.loading")} /> : recentRows.length ? <ul className="space-y-1">{recentRows.map(row => <li key={row.key}>
-          <Button asChild variant="ghost" className="h-auto w-full justify-start px-1.5 py-2.5"><Link to={row.href} target={row.site ? "_blank" : undefined} rel={row.site ? "noopener noreferrer" : undefined} onClick={() => row.site && openSite(row.site)}>
+          <Button asChild variant="ghost" className="h-auto w-full justify-start px-1.5 py-2.5"><Link to={row.href} {...(row.site ? { target: "_blank", rel: "noopener noreferrer" } : {})} onClick={() => row.site && openSite(row.site)}>
             {row.icon}<span className="min-w-0 flex-1"><span className="block truncate text-xs font-medium">{row.name}</span><span className="mt-1 flex flex-wrap gap-x-2 text-[10px] font-normal text-muted-foreground"><span title={row.site ? undefined : t("work.historyUnknown")}>{row.count === null ? "—" : t("work.opens", { n: row.count })}</span><time dateTime={row.at} title={new Date(row.at).toLocaleString(language)}>{timeAgo(row.at)}</time></span></span>
           </Link></Button>
         </li>)}</ul> : <Empty icon={<Clock />} text={t("wd.noRecent")} />}

@@ -57,7 +57,7 @@ export function useSoftwareLaunches() {
         if (error) throw error;
         for (const row of data ?? []) {
           const fields = row.fields;
-          if (fields && typeof fields === "object" && !Array.isArray(fields) && typeof fields.key === "string") rows.push({ key: fields.key, at: row.created_at });
+          if (fields && typeof fields === "object" && !Array.isArray(fields) && typeof fields['key'] === "string") rows.push({ key: fields['key'], at: row.created_at });
         }
         if ((data?.length ?? 0) < 1000) break;
       }

@@ -2,7 +2,7 @@ import { createFileRoute, Outlet, useRouterState } from "@tanstack/react-router"
 import { CommandBar } from "@/components/toolbox/command-bar";
 import { Sidebar } from "@/components/toolbox/sidebar";
 import { cn } from "@/lib/utils";
-import { useTrackUsage } from "@/hooks/use-workspace";
+import { useTools, useTrackUsage } from "@/hooks/use-workspace";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/app")({
@@ -12,6 +12,7 @@ export const Route = createFileRoute("/_authenticated/app")({
 /** Home and the Web Directory are full-width launchpads: they bring their own chrome. */
 function AppLayout() {
   const track = useTrackUsage();
+  const { data: tools = [] } = useTools();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const fullWidth =
     pathname.startsWith("/app/resources") || pathname === "/app" || pathname === "/app/";
@@ -25,7 +26,7 @@ function AppLayout() {
       if (url.origin !== window.location.origin) return;
       const match = url.pathname.match(/^\/app\/tools\/([^/]+)\/?$/);
       const slug = match?.[1];
-      if (slug && slug !== "photo-wall") track.mutate(decodeURIComponent(slug), { onError: (error: Error) => toast.error(error.message) });
+      if (slug && tools.some(tool => tool.slug === decodeURIComponent(slug))) track.mutate(decodeURIComponent(slug), { onError: (error: Error) => toast.error(error.message) });
     }}>
       {fullWidth ? null : <Sidebar />}
       <div className="min-w-0 flex-1">
