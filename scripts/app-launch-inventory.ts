@@ -34,11 +34,22 @@ for(const a of data.user_quick_apps)add('stored-shortcut',a.id,a.name_zh??a.name
 for(const a of DEFAULT_QUICK_APPS)add('fallback-shortcut',`builtin:${a.item_id}`,a.name_zh,a.url,false,'src/components/webdirectory/quick-apps.tsx');
 for(const [app,route] of Object.entries(SYSTEM_ROUTES))add('system',app,app,route);
 for(const [route,app] of Object.entries(APP_ROUTES))if(app!=='desktop'&&!(app in SYSTEM_ROUTES))add('independent-app',app,app,route,false,'src/components/desktop/DesktopAppView.tsx');
+add('explicit-admin','builtin:admin','后台管理','/admin',true,'src/components/webdirectory/quick-apps.tsx');
+const runtimeFiles:Record<string,string>={converter:'UnitConverter',calculator:'Calculator',text:'TextTool',dev:'DevTool',time:'TimeTool',simple:'SimpleTool','file-hash':'FileHashTool',image:'ImageTool',pdf:'PdfTool',currency:'CurrencyConverter','bible-cuv':'BibleCUV','bible-cunp':'BibleCUNP','bible-kjv':'BibleKJV',automotive:'AutomotiveHub','c1-practice':'C1Practice','c1-exam':'C1Exam',useragent:'UserAgentTool','network-lookup':'NetworkLookup'};
+for(const r of rows){
+  r.component=r.source==='my-tools'&&r.mode==='window'?`src/components/my-tools/runtime/${runtimeFiles[String(r.evidence).split('; ').at(-1)?.split(':')[0]??'']??'ToolRuntime'}.tsx`:'src/components/desktop/DesktopAppView.tsx（复用真实页面/组件）';
+  r.layout=r.mode==='window'?'桌面只渲染 APP 内容；原 URL 保留原布局':r.mode==='external'?'新标签；未嵌入或绕过限制':'非独立应用内容';
+  if(r.source==='explicit-admin'){r.component='src/routes/_authenticated/admin.tsx';r.layout='仅明确选择后台入口；沿用原鉴权';r.verification='本人现有 super_admin 会话：明确选择后进入 /admin；旧两项管理页只读显示验证';}
+  if(r.source==='workspace-tool')r.verification=String(r.route).includes('percentage-calculator')?'本人现有会话：输入10和300输出30；单实例及窗口操作通过':'本人现有会话：独立窗口非空显示验证；未完整功能验收';
+  if(r.source==='my-tools'&&r.id==='ab388928-fe10-4d9d-a441-323fe33e23e4')r.verification='本人现有会话：输入JSON并格式化；两文本区结果验证通过';
+  if(r.source==='independent-app'&&['pc-builder','nas-builder','network-builder','c1-practice'].includes(String(r.id)))r.verification='本人现有会话：既有权限下窗口显示验证；不保存、不分享、不交卷；未完整业务验收';
+  if(r.source==='independent-app'&&r.id==='ai')r.verification='原输入发送与固定回复本地状态验证；没有真实模型服务；非AI能力验收';
+}
 const modes:Record<string,number>={};for(const r of rows)modes[String(r.mode)]=(modes[String(r.mode)]??0)+1;
 const leaf=catalog.items.filter(i=>!catalog.items.some(child=>child.parent_id===i.id));
 const summary={rows:rows.length,catalogRows:catalog.items.length,catalogGroups:catalog.items.length-leaf.length,modes,uniqueWindowApps:new Set(rows.filter(r=>r.mode==='window').map(r=>r.app_id)).size,uniqueExternalUrls:new Set(rows.filter(r=>r.mode==='external').map(r=>r.app_id)).size,workspaceTools:data.tools.length,publicSites:data.resources.length,personalSites:data.user_resources.filter((r:any)=>!r.is_hidden).length,storedShortcuts:data.user_quick_apps.length};
 writeFileSync(output+'.json',JSON.stringify({summary,rows},null,2));
-const keys=['source','id','title','route','app_id','mode','group','reason','evidence','verification'];const quote=(v:unknown)=>'"'+String(v??'').replaceAll('"','""')+'"';
+const keys=['source','id','title','route','app_id','mode','group','component','layout','reason','evidence','verification'];const quote=(v:unknown)=>'"'+String(v??'').replaceAll('"','""')+'"';
 writeFileSync(output+'.csv','\uFEFF'+keys.map(quote).join(',')+'\n'+rows.map(r=>keys.map(k=>quote(r[k])).join(',')).join('\n'));
 const visibleIds=new Set(catalog.items.map(i=>i.id));
 const rawItems=data.user_data.filter((r:any)=>r.kind==='lioneapps.my-tools.item');
