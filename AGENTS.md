@@ -20,6 +20,7 @@
 - Tool launch recording occurs only in app-layout anchor activation or explicit programmatic navigation; route mounting, refresh, sorting and rendering never record launches, preventing double counting.
 - Shortcut deduplication is display-only for confirmed system_page routes; preserve custom entries and stored rows, keep required fallback entries, and dispatch the existing My Tools dialog independently from its protected management page.
 - Desktop applications reuse lazy shared business views behind single-instance window state; route wrappers retain their existing URLs so desktop presentation does not duplicate business logic.
+- Desktop and Dock context menus render above the persistent system bar/Dock, like Quick Apps, so pointer selection cannot activate controls underneath.
 - Desktop preferences use a separate owner-scoped user_data kind and merge existing fields; only non-sensitive window geometry is cached locally to preserve unrelated account settings.
 - Imported exam and builder reads enforce current staff authorization through the caller's RLS client; practice lists omit answer keys and check one submitted answer server-side without writing imported records. Builder routes reuse source selectors and pure calculations; save/share remain disabled until their schema is authorized.
 - PDF rendering uses the browser-only legacy PDF.js distribution and its matching worker to retain compatibility with supported browsers; imports stay inside the event-driven loader.
