@@ -68,3 +68,21 @@ export function mergeDockFields(fields: Record<string, unknown>, pins: DockPin[]
   const old = fields['dock'] && typeof fields['dock'] === 'object' && !Array.isArray(fields['dock']) ? fields['dock'] as Record<string, unknown> : {};
   return { ...fields, dock: { ...old, pins } };
 }
+/** Custom website shortcut stored inside the Dock pin itself (source 'link'). Only http/https without credentials. */
+export function validateShortcutUrl(value: string): string | null {
+  const raw = value.trim(); if (!raw) return null;
+  try { const u = new URL(/^[a-z][a-z0-9+.-]*:/i.test(raw) ? raw : `https://${raw}`); return ['https:', 'http:'].includes(u.protocol) && !u.username && !u.password && u.hostname.includes('.') ? u.href : null; } catch { return null; }
+}
+export type LinkPin = DockPin & { name: string; url: string };
+export function isLinkPin(p: DockPin): p is LinkPin { const r = p as Partial<LinkPin>; return p.source === 'link' && typeof r.name === 'string' && typeof r.url === 'string'; }
+export function addLinkPin(rows: DockPin[], id: string, name: string, url: string, at: string): DockPin[] {
+  const safe = validateShortcutUrl(url); const title = name.trim().slice(0, 60);
+  if (!safe || !title) return rows;
+  if (rows.some(r => r.pinned && isLinkPin(r) && r.url === safe)) return rows;
+  return [...rows, { source: 'link', id, appId: `link:${id}`, name: title, url: safe, pinned: true, order: rows.length, created_at: at, updated_at: at } as LinkPin];
+}
+export function editLinkPin(rows: DockPin[], appId: string, name: string, url: string, at: string): DockPin[] {
+  const safe = validateShortcutUrl(url); const title = name.trim().slice(0, 60);
+  if (!safe || !title) return rows;
+  return rows.map(r => r.appId === appId && isLinkPin(r) ? { ...r, name: title, url: safe, updated_at: at } : r);
+}

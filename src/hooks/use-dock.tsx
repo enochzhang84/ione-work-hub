@@ -11,11 +11,11 @@ import { useResources, useTrackResourceVisit } from './use-resources';
 import { useIsAdmin, useSession } from './use-auth';
 import { useLanguage } from '@/i18n';
 import { getMyToolsCatalog } from '@/lib/my-tools/catalog.functions';
-import { APP_ICONS, APP_TITLES, DEFAULT_DOCK_APPS, SYSTEM_ROUTES, dockPins, reorderDockPins, safeLaunchRoute, setDockPin, systemSource, targetIdentity, windowAppForRoute, type DockSource, type DockTarget } from '@/lib/desktop/dock-policy';
+import { APP_ICONS, APP_TITLES, DEFAULT_DOCK_APPS, SYSTEM_ROUTES, dockPins, reorderDockPins, safeLaunchRoute, addLinkPin, editLinkPin, isLinkPin, setDockPin, systemSource, targetIdentity, windowAppForRoute, type DockSource, type DockTarget } from '@/lib/desktop/dock-policy';
 import type { DesktopApp } from '@/lib/desktop/window-policy';
 
 type Launcher = (target: DockTarget) => boolean;
-type DockContextValue = { targets: DockTarget[]; pins: ReturnType<typeof dockPins>; pending: boolean; ready: boolean; isPinned: (source: DockSource) => boolean; toggle: (source: DockSource) => void; reorder: (from: string, to: string) => void; open: (target: DockTarget) => void; attach: (launch: Launcher) => () => void; info: (target: DockTarget) => void };
+type DockContextValue = { targets: DockTarget[]; pins: ReturnType<typeof dockPins>; pending: boolean; ready: boolean; isPinned: (source: DockSource) => boolean; toggle: (source: DockSource) => void; reorder: (from: string, to: string) => void; open: (target: DockTarget) => void; attach: (launch: Launcher) => () => void; info: (target: DockTarget) => void; pin: (source: DockSource) => void; addLink: (name: string, url: string) => boolean; editLink: (appId: string, name: string, url: string) => void };
 const DockContext = createContext<DockContextValue | null>(null);
 export function useDock() { return useContext(DockContext); }
 export function sourceFor(source: string, id: string, route: string | null): DockSource { return { source, id, appId: source === 'mytool' ? `mytool:${id}` : targetIdentity(route, `${source}:${id}`) }; }
@@ -38,8 +38,9 @@ export function DockProvider({ children }: { children: ReactNode }) {
       const forbidden = /^\/admin(?:\/|$)/.test(safe ?? '') && !isAdmin;
       return { ...sourceFor(source, id, safe), name, icon, route: safe, launchMode: !safe || forbidden ? 'unavailable' : app ? 'window' : /^https?:/.test(safe) ? 'external' : 'route', windowApp: forbidden ? undefined : app };
     };
-    return [...DEFAULT_QUICK_APPS.map(a=>make('quick',`builtin:${a.item_id}`,zh?a.name_zh:a.name,a.icon,a.url)), ...quick.map(a => make('quick', a.id, zh ? a.name_zh || a.name : a.name, a.icon, a.url)), ...allSites.map(s => make('site', s.key, s.name, s.icon_url, s.url)), ...tools.map(t => make('tool', t.slug, t.name, t.icon, t.route ?? `/app/tools/${t.slug}`)), ...(catalog.data?.items ?? []).map(i => ({ ...sourceFor('mytool', i.id, null), name: i.title, icon: i.icon, route: '/my-tools', launchMode: 'mytool' as const, windowApp: 'my-tools' as const, selectionId: i.id })), ...system];
-  }, [quick, sites, resources, tools, catalog.data, isAdmin, zh]);
+    const links: DockTarget[] = pins.filter(isLinkPin).map(l => ({ source: 'link', id: l.id, appId: l.appId, name: l.name, icon: null, route: safeLaunchRoute(l.url), launchMode: safeLaunchRoute(l.url) ? 'external' : 'unavailable' }));
+    return [...links, ...DEFAULT_QUICK_APPS.map(a=>make('quick',`builtin:${a.item_id}`,zh?a.name_zh:a.name,a.icon,a.url)), ...quick.map(a => make('quick', a.id, zh ? a.name_zh || a.name : a.name, a.icon, a.url)), ...allSites.map(s => make('site', s.key, s.name, s.icon_url, s.url)), ...tools.map(t => make('tool', t.slug, t.name, t.icon, t.route ?? `/app/tools/${t.slug}`)), ...(catalog.data?.items ?? []).map(i => ({ ...sourceFor('mytool', i.id, null), name: i.title, icon: i.icon, route: '/my-tools', launchMode: 'mytool' as const, windowApp: 'my-tools' as const, selectionId: i.id })), ...system];
+  }, [quick, sites, resources, tools, catalog.data, isAdmin, zh, pins]);
   const launcher = useRef<Launcher | null>(null);
   const pendingRef = useRef(false);
   const savePins = (next: ReturnType<typeof dockPins>) => {
@@ -65,5 +66,5 @@ export function DockProvider({ children }: { children: ReactNode }) {
     else if (target.source === 'system' && target.id === 'common') void navigate({ to: '/app', search: { dockWindow: 'common' } });
     else if (target.route) void navigate({ to: target.route });
   };
-  return <DockContext.Provider value={{ targets, pins, pending: prefs.saveDock.isPending, ready: !prefs.isLoading && !prefs.isError && !!session?.user.id, isPinned, toggle: source => savePins(setDockPin(pins, source, !isPinned(source), new Date().toISOString())), reorder: (from, to) => savePins(reorderDockPins(pins, from, to, new Date().toISOString())), open, attach: launch => { launcher.current = launch; return () => { if (launcher.current === launch) launcher.current = null; }; }, info: target => toast.info(target.name, { description: `${target.launchMode} · ${target.route ?? target.appId}` }) }}>{children}</DockContext.Provider>;
+  return <DockContext.Provider value={{ targets, pins, pending: prefs.saveDock.isPending, ready: !prefs.isLoading && !prefs.isError && !!session?.user.id, isPinned, toggle: source => savePins(setDockPin(pins, source, !isPinned(source), new Date().toISOString())), reorder: (from, to) => savePins(reorderDockPins(pins, from, to, new Date().toISOString())), open, attach: launch => { launcher.current = launch; return () => { if (launcher.current === launch) launcher.current = null; }; }, pin: source => { if (!isPinned(source)) savePins(setDockPin(pins, source, true, new Date().toISOString())); }, addLink: (name, url) => { const next = addLinkPin(pins, crypto.randomUUID(), name, url, new Date().toISOString()); if (next === pins) return false; savePins(next); return true; }, editLink: (appId, name, url) => savePins(editLinkPin(pins, appId, name, url, new Date().toISOString())), info: target => toast.info(target.name, { description: `${target.launchMode} · ${target.route ?? target.appId}` }) }}>{children}</DockContext.Provider>;
 }
