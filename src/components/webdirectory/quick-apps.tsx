@@ -87,7 +87,7 @@ export function QuickApps({ sites, trigger, onDesktopOpen, inline = false, onLau
               };
               const source = sourceFor('quick', app.id, app.url);
               const adminEntry = app.item_type==='system_page' && app.item_id==='admin';
-              const target = { ...(dock?.targets.find(v => v.appId === source.appId) ?? { ...source, name: label(app), icon: app.icon, route: app.url, launchMode: /^https?:/i.test(app.url ?? '') ? 'external' as const : 'route' as const }), explicitAdmin:adminEntry };
+              const target = { ...(dock?.targets.find(v => v.appId === source.appId) ?? { name: label(app), icon: app.icon, route: app.url, launchMode: /^https?:/i.test(app.url ?? '') ? 'external' as const : 'route' as const }), ...source, explicitAdmin:adminEntry };
               const launchDesktop = () => { if(!launcher)return false;setPopoverOpen(false);onLaunch?.();if(isMyTools(app))return launcher.launchRoute('/my-tools');launcher.launch(target);return true; };
               const menuOpen = () => { if(launchDesktop())return;setPopoverOpen(false);onLaunch?.();if(isMyTools(app)){if(!onDesktopOpen?.('/my-tools'))setMyToolsOpen(true);}else dock?.open(target); };
               const entry = <div className="relative min-w-0" draggable={editing && isStored} onDragStart={() => { dragId.current = app.id; }} onDragOver={e => editing && e.preventDefault()} onDrop={() => onDrop(app)}>
