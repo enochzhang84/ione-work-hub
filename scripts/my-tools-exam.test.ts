@@ -1,0 +1,18 @@
+import {expect,test} from 'bun:test';
+import {c1Rules,drawQuestions,eligibleBankIds,gradeAnswers,remainingSeconds} from '../src/lib/my-tools/exam-policy';
+import {examReturnPath} from '../src/lib/my-tools/exam-entry';
+import {ensureAdmin} from '../src/lib/my-tools/admin-access';
+test('actual signs catalog retains database-configured 20 questions, 16 pass and 1200 seconds',()=>expect(c1Rules('signs',{title:'Signs',total_questions:20,pass_count:16,time_seconds:1200})).toMatchObject({total:20,pass:16,seconds:1200,category:'c1_signs'}));
+test('source mock signs is a distinct 12-question, 10-pass, 20-minute exam',()=>expect(c1Rules('mock-signs')).toMatchObject({total:12,pass:10,seconds:1200}));
+test('source C1 theory defaults remain 36 questions, 30 pass and 60 minutes',()=>expect(c1Rules('theory')).toMatchObject({total:36,pass:30,seconds:3600}));
+test('score counts skipped and unanswered as wrong and preserves submitted order',()=>{const rows=Array.from({length:20},(_,i)=>({id:String(i),correct_answer:'B'}));const answers=Object.fromEntries(rows.slice(0,16).map(q=>[q.id,'B' as const]));const result=gradeAnswers(rows.map(q=>q.id).reverse(),rows,answers,16);expect(result).toMatchObject({total:20,correct:16,wrong:4,unanswered:4,passed:true});expect(result.results[0]?.id).toBe('19');delete answers['15'];expect(gradeAnswers(rows.map(q=>q.id),rows,answers,16).passed).toBe(false);});
+test('duplicate or missing question IDs never yield partial grades',()=>{expect(()=>gradeAnswers(['1','1'],[{id:'1',correct_answer:'A'}],{},1)).toThrow();expect(()=>gradeAnswers(['1','2'],[{id:'1',correct_answer:'A'}],{},1)).toThrow();});
+test('inactive or opted-out banks and ancestors are excluded',()=>{const root={id:'root',parent_id:null,is_active:true,include_in_exam:true};const bank={id:'bank',parent_id:'root',is_active:true,include_in_exam:true};expect(eligibleBankIds([root,bank]).has('bank')).toBe(true);expect(eligibleBankIds([{...root,is_active:false},bank]).has('bank')).toBe(false);expect(eligibleBankIds([root,{...bank,include_in_exam:false}]).has('bank')).toBe(false);});
+test('real random draw is unique, does not mutate the bank and refuses insufficient questions',()=>{const rows=Array.from({length:71},(_,i)=>({id:String(i)}));const draw=drawQuestions(rows,20,()=>0.25);expect(draw).toHaveLength(20);expect(new Set(draw.map(q=>q.id)).size).toBe(20);expect(rows[0]?.id).toBe('0');expect(()=>drawQuestions(rows,72)).toThrow();});
+test('deadline reaches zero once time expires, even after a suspended tab',()=>{expect(remainingSeconds(1200000,0)).toBe(1200);expect(remainingSeconds(1200000,1100)).toBe(1199);expect(remainingSeconds(1200000,1200000)).toBe(0);expect(remainingSeconds(1200000,1500000)).toBe(0);expect(remainingSeconds(null,1500000)).toBeNull();});
+test('administrator can be a candidate; ordinary user remains denied until RLS approval',async()=>{
+  const context=(role:string)=>({userId:'caller',supabase:{from:()=>({select:()=>({eq:async()=>({data:[{role}],error:null})})})}} as Parameters<typeof ensureAdmin>[0]);
+  for(const role of ['admin','super_admin'])await expect(ensureAdmin(context(role))).resolves.toBeUndefined();
+  await expect(ensureAdmin(context('user'))).rejects.toThrow('Forbidden');
+});
+test('login returns only to the allowed exam entry, never an external destination',()=>{expect(examReturnPath('/my-tools/c1-exam')).toBe('/my-tools/c1-exam');for(const value of ['https://evil.test','//evil.test','/admin','/my-tools/c1-exam?next=https://evil.test',undefined])expect(examReturnPath(value)).toBe('/app');});
