@@ -1,0 +1,5 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { PcBuilder } from '@/components/my-tools/runtime/PcBuilder';
+import { Button } from '@/components/ui/button';
+export const Route=createFileRoute('/_authenticated/my-tools_/pc-builder')({head:()=>({meta:[{title:'PC Builder — ioneApps My Tools'},{name:'description',content:'The migrated PC builder with real products and compatibility rules; existing staff access is required.'},{property:'og:title',content:'PC Builder — ioneApps My Tools'},{property:'og:description',content:'Configure real imported hardware and evaluate the original compatibility rules.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary'}]}),component:BuilderPage});
+function BuilderPage(){return <main><div className="border-b border-border p-3"><Button asChild variant="ghost"><Link to="/my-tools">← 我的工具 / My Tools</Link></Button></div><PcBuilder/></main>;}

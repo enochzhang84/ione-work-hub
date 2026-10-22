@@ -21,5 +21,14 @@
 # V1.4 supplemental acceptance
 - [x] Audit visible supplemental migration safety requirements and current front-end My Tools window without importing or changing business data; identify missing source/batch metadata on one category and partial runtime coverage.
 - [x] Report actual findings and document truncation; no remediation or rollback executed.
-- [ ] Complete remaining V1.4 acceptance and per-tool runtime validation — blocked by truncated section four onward; await complete requirements.
-- [ ] Repair CMS metadata-preservation risk and determine authoritative missing metadata — await user response after the required findings report; never guess migration identifiers or re-import data.
+- [x] Receive complete replacement V1.4-B runtime restoration requirements; supplemental truncated acceptance is superseded.
+- [ ] Repair CMS metadata-preservation risk and determine authoritative missing metadata — deferred by V1.4-B prohibition on modifying migrated records; never guess identifiers or re-import data.
+
+# V1.4-B runtime restoration and Desktop V2.0-A
+- [ ] Inspect 19 real source modules and 228 entries; preserve existing catalogs, migrated records, permissions and source snapshots.
+- [ ] Introduce unified lazy runtime registry with genuine component, route, URL and dependency dispatch; port runnable source modules and adapt existing data reads.
+- [ ] Verify each module/entry and provide truthful runtime status inventory; disclose credentials/schema/permission blockers without bypassing them.
+- [ ] Replace home three-column display with wallpaper, local clock/weather, search, exact eight-icon Dock and reusable application windows.
+- [ ] Implement single-instance window focus, drag, resize, minimize, maximize/restore, bounds correction and desktop context menus.
+- [ ] Implement owner-scoped wallpaper/theme/language/Dock preferences; use existing authorized image storage only, no simulated cloud drive.
+- [ ] Test real runtime flows, preserved administration, desktop/mobile windows and persisted preferences; deliver accurate reports and remaining blockers.

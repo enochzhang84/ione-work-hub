@@ -1,5 +1,7 @@
 import { lazy, Suspense } from 'react';
 import type { RuntimeKind } from './resolve';
+import type { ImageKind } from './ImageTool';
+import type { PdfKind } from './PdfTool';
 
 const Converter = lazy(() => import('./UnitConverter').then(m => ({ default: m.UnitConverterByKey })));
 const Calculator = lazy(() => import('./Calculator').then(m => ({ default: m.CalculatorByKey })));
@@ -8,6 +10,15 @@ const Dev = lazy(() => import('./DevTool').then(m => ({ default: m.DevToolByKey 
 const Time = lazy(() => import('./TimeTool').then(m => ({ default: m.TimeToolByKey })));
 const Simple = lazy(() => import('./SimpleTool').then(m => ({ default: m.SimpleToolByKey })));
 const FileHash = lazy(() => import('./FileHashTool').then(m => ({ default: m.FileHashTool })));
+const Image = lazy(() => import('./ImageTool').then(m => ({default:m.ImageTool})));
+const Pdf = lazy(() => import('./PdfTool').then(m => ({default:m.PdfTool})));
+const Currency = lazy(() => import('./CurrencyConverter').then(m => ({default:m.CurrencyToolByKey})));
+const BibleCUV = lazy(() => import('./BibleCUV').then(m => ({default:m.BibleCUV})));
+const BibleCUNP = lazy(() => import('./BibleCUNP').then(m => ({default:m.BibleCUNP})));
+const BibleKJV = lazy(() => import('./BibleKJV').then(m => ({default:m.BibleKJV})));
+const Automotive = lazy(() => import('./AutomotiveHub').then(m => ({default:m.AutomotiveHub})));
+const C1Practice = lazy(() => import('./C1Practice').then(m => ({default:m.C1Practice})));
+const UserAgent = lazy(() => import('./UserAgentTool').then(m => ({default:m.UserAgentTool})));
 
 export function ToolRuntime({ kind, toolKey }: { kind: RuntimeKind; toolKey: string }) {
   return (
@@ -19,6 +30,15 @@ export function ToolRuntime({ kind, toolKey }: { kind: RuntimeKind; toolKey: str
       {kind === 'time' && <Time toolKey={toolKey} />}
       {kind === 'simple' && <Simple toolKey={toolKey} />}
       {kind === 'file-hash' && <FileHash />}
+      {kind === 'image' && <Image kind={toolKey as ImageKind} />}
+      {kind === 'pdf' && <Pdf kind={toolKey as PdfKind} />}
+      {kind === 'currency' && <Currency toolKey={toolKey} />}
+      {kind === 'bible-cuv' && <BibleCUV />}
+      {kind === 'bible-cunp' && <BibleCUNP />}
+      {kind === 'bible-kjv' && <BibleKJV />}
+      {kind === 'automotive' && <Automotive />}
+      {kind === 'c1-practice' && <C1Practice />}
+      {kind === 'useragent' && <UserAgent />}
     </Suspense>
   );
 }

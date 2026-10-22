@@ -1,0 +1,13 @@
+import { expect, test } from 'bun:test';
+import { resolveTool } from '../src/components/my-tools/runtime/resolve';
+test('actual image configurations dispatch to the image runtime',()=>expect(resolveTool('app:image:resize',null)).toEqual({type:'runtime',kind:'image',key:'resize'}));
+test('actual PDF configurations dispatch to the PDF runtime',()=>expect(resolveTool('app:pdf:merge',null)).toEqual({type:'runtime',kind:'pdf',key:'merge'}));
+test('unregistered configuration is never classified runnable',()=>expect(resolveTool('app:image:missing',null)).toMatchObject({type:'pending',reason:'key'}));
+test('source automotive and Bible keys have genuine runtime mappings',()=>{expect(resolveTool('app:automotive',null)).toMatchObject({type:'runtime',kind:'automotive'});expect(resolveTool('app:bible-cuv',null)).toMatchObject({type:'runtime',kind:'bible-cuv'});});
+test('staff-only exam data never dispatches to a public data bypass',()=>expect(resolveTool('app:drive-c1',null)).toMatchObject({type:'pending',reason:'database'}));
+test('only actual target routes are resolved as internal',()=>{expect(resolveTool('/app/tools/photo-wall',null)).toEqual({type:'route',url:'/app/tools/photo-wall'});expect(resolveTool('/p/missing',null)).toMatchObject({type:'pending'});});
+test('C1 practice and source PC builder use their genuine target entries',()=>{expect(resolveTool('app:drive-c1-bank',null)).toMatchObject({type:'runtime',kind:'c1-practice'});expect(resolveTool('/tools/solution-builder/pc',null)).toEqual({type:'route',url:'/my-tools/pc-builder'});});
+test('unknown text, dev, simple and time configurations never dispatch as usable',()=>{for(const kind of ['text','dev','simple','time'])expect(resolveTool(`app:${kind}:not-in-source`,null)).toMatchObject({type:'pending',reason:'key'});});
+test('local user-agent inspection does not enable network probes',()=>{expect(resolveTool('app:net:useragent',null)).toMatchObject({type:'runtime',kind:'useragent'});expect(resolveTool('app:net:port',null)).toMatchObject({type:'pending',reason:'service'});});
+test('source NAS and network paths dispatch to real target builders',()=>{expect(resolveTool('/tools/solution-builder/nas',null)).toEqual({type:'route',url:'/my-tools/nas-builder'});expect(resolveTool('/tools/solution-builder/home-network',null)).toEqual({type:'route',url:'/my-tools/network-builder'});});
+test('AI configurations never claim runnable without an authorized runtime adapter',()=>{for(const key of ['translate-cnen','sum-pdf','prompt-favorites'])expect(resolveTool(`app:ai:${key}`,null)).toMatchObject({type:'pending',reason:'service'});});

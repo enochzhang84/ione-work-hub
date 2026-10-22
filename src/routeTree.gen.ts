@@ -34,6 +34,10 @@ import { Route as AuthenticatedAppRecentRouteImport } from './routes/_authentica
 import { Route as AuthenticatedAppResourcesRouteImport } from './routes/_authenticated/app.resources'
 import { Route as AuthenticatedAppSettingsRouteImport } from './routes/_authenticated/app.settings'
 import { Route as AuthenticatedAppTemplatesRouteImport } from './routes/_authenticated/app.templates'
+import { Route as AuthenticatedMyToolsC1PracticeRouteImport } from './routes/_authenticated/my-tools_.c1-practice'
+import { Route as AuthenticatedMyToolsNasBuilderRouteImport } from './routes/_authenticated/my-tools_.nas-builder'
+import { Route as AuthenticatedMyToolsNetworkBuilderRouteImport } from './routes/_authenticated/my-tools_.network-builder'
+import { Route as AuthenticatedMyToolsPcBuilderRouteImport } from './routes/_authenticated/my-tools_.pc-builder'
 import { Route as AuthenticatedAppToolsIndexRouteImport } from './routes/_authenticated/app.tools.index'
 import { Route as AuthenticatedAppToolsSlugRouteImport } from './routes/_authenticated/app.tools.$slug'
 import { Route as AuthenticatedAppToolsPhotoWallRouteImport } from './routes/_authenticated/app.tools.photo-wall'
@@ -174,6 +178,30 @@ const AuthenticatedAppTemplatesRoute =
     path: '/templates',
     getParentRoute: () => AuthenticatedAppRoute,
   } as any)
+const AuthenticatedMyToolsC1PracticeRoute =
+  AuthenticatedMyToolsC1PracticeRouteImport.update({
+    id: '/my-tools_/c1-practice',
+    path: '/my-tools/c1-practice',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMyToolsNasBuilderRoute =
+  AuthenticatedMyToolsNasBuilderRouteImport.update({
+    id: '/my-tools_/nas-builder',
+    path: '/my-tools/nas-builder',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMyToolsNetworkBuilderRoute =
+  AuthenticatedMyToolsNetworkBuilderRouteImport.update({
+    id: '/my-tools_/network-builder',
+    path: '/my-tools/network-builder',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMyToolsPcBuilderRoute =
+  AuthenticatedMyToolsPcBuilderRouteImport.update({
+    id: '/my-tools_/pc-builder',
+    path: '/my-tools/pc-builder',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAppToolsIndexRoute =
   AuthenticatedAppToolsIndexRouteImport.update({
     id: '/tools/',
@@ -228,6 +256,10 @@ export interface FileRoutesByFullPath {
   '/app/resources': typeof AuthenticatedAppResourcesRoute
   '/app/settings': typeof AuthenticatedAppSettingsRoute
   '/app/templates': typeof AuthenticatedAppTemplatesRoute
+  '/my-tools/c1-practice': typeof AuthenticatedMyToolsC1PracticeRoute
+  '/my-tools/nas-builder': typeof AuthenticatedMyToolsNasBuilderRoute
+  '/my-tools/network-builder': typeof AuthenticatedMyToolsNetworkBuilderRoute
+  '/my-tools/pc-builder': typeof AuthenticatedMyToolsPcBuilderRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/app/': typeof AuthenticatedAppIndexRoute
   '/app/tools/$slug': typeof AuthenticatedAppToolsSlugRoute
@@ -257,6 +289,10 @@ export interface FileRoutesByTo {
   '/app/resources': typeof AuthenticatedAppResourcesRoute
   '/app/settings': typeof AuthenticatedAppSettingsRoute
   '/app/templates': typeof AuthenticatedAppTemplatesRoute
+  '/my-tools/c1-practice': typeof AuthenticatedMyToolsC1PracticeRoute
+  '/my-tools/nas-builder': typeof AuthenticatedMyToolsNasBuilderRoute
+  '/my-tools/network-builder': typeof AuthenticatedMyToolsNetworkBuilderRoute
+  '/my-tools/pc-builder': typeof AuthenticatedMyToolsPcBuilderRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/app': typeof AuthenticatedAppIndexRoute
   '/app/tools/$slug': typeof AuthenticatedAppToolsSlugRoute
@@ -289,6 +325,10 @@ export interface FileRoutesById {
   '/_authenticated/app/resources': typeof AuthenticatedAppResourcesRoute
   '/_authenticated/app/settings': typeof AuthenticatedAppSettingsRoute
   '/_authenticated/app/templates': typeof AuthenticatedAppTemplatesRoute
+  '/_authenticated/my-tools_/c1-practice': typeof AuthenticatedMyToolsC1PracticeRoute
+  '/_authenticated/my-tools_/nas-builder': typeof AuthenticatedMyToolsNasBuilderRoute
+  '/_authenticated/my-tools_/network-builder': typeof AuthenticatedMyToolsNetworkBuilderRoute
+  '/_authenticated/my-tools_/pc-builder': typeof AuthenticatedMyToolsPcBuilderRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
   '/_authenticated/app/tools/$slug': typeof AuthenticatedAppToolsSlugRoute
@@ -322,6 +362,10 @@ export interface FileRouteTypes {
     | '/app/resources'
     | '/app/settings'
     | '/app/templates'
+    | '/my-tools/c1-practice'
+    | '/my-tools/nas-builder'
+    | '/my-tools/network-builder'
+    | '/my-tools/pc-builder'
     | '/admin/'
     | '/app/'
     | '/app/tools/$slug'
@@ -351,6 +395,10 @@ export interface FileRouteTypes {
     | '/app/resources'
     | '/app/settings'
     | '/app/templates'
+    | '/my-tools/c1-practice'
+    | '/my-tools/nas-builder'
+    | '/my-tools/network-builder'
+    | '/my-tools/pc-builder'
     | '/admin'
     | '/app'
     | '/app/tools/$slug'
@@ -382,6 +430,10 @@ export interface FileRouteTypes {
     | '/_authenticated/app/resources'
     | '/_authenticated/app/settings'
     | '/_authenticated/app/templates'
+    | '/_authenticated/my-tools_/c1-practice'
+    | '/_authenticated/my-tools_/nas-builder'
+    | '/_authenticated/my-tools_/network-builder'
+    | '/_authenticated/my-tools_/pc-builder'
     | '/_authenticated/admin/'
     | '/_authenticated/app/'
     | '/_authenticated/app/tools/$slug'
@@ -575,6 +627,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppTemplatesRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/my-tools_/c1-practice': {
+      id: '/_authenticated/my-tools_/c1-practice'
+      path: '/my-tools/c1-practice'
+      fullPath: '/my-tools/c1-practice'
+      preLoaderRoute: typeof AuthenticatedMyToolsC1PracticeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/my-tools_/nas-builder': {
+      id: '/_authenticated/my-tools_/nas-builder'
+      path: '/my-tools/nas-builder'
+      fullPath: '/my-tools/nas-builder'
+      preLoaderRoute: typeof AuthenticatedMyToolsNasBuilderRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/my-tools_/network-builder': {
+      id: '/_authenticated/my-tools_/network-builder'
+      path: '/my-tools/network-builder'
+      fullPath: '/my-tools/network-builder'
+      preLoaderRoute: typeof AuthenticatedMyToolsNetworkBuilderRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/my-tools_/pc-builder': {
+      id: '/_authenticated/my-tools_/pc-builder'
+      path: '/my-tools/pc-builder'
+      fullPath: '/my-tools/pc-builder'
+      preLoaderRoute: typeof AuthenticatedMyToolsPcBuilderRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/app/tools/': {
       id: '/_authenticated/app/tools/'
       path: '/tools'
@@ -696,12 +776,21 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
   AuthenticatedAppRoute: typeof AuthenticatedAppRouteWithChildren
   AuthenticatedMyToolsRoute: typeof AuthenticatedMyToolsRoute
+  AuthenticatedMyToolsC1PracticeRoute: typeof AuthenticatedMyToolsC1PracticeRoute
+  AuthenticatedMyToolsNasBuilderRoute: typeof AuthenticatedMyToolsNasBuilderRoute
+  AuthenticatedMyToolsNetworkBuilderRoute: typeof AuthenticatedMyToolsNetworkBuilderRoute
+  AuthenticatedMyToolsPcBuilderRoute: typeof AuthenticatedMyToolsPcBuilderRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
   AuthenticatedAppRoute: AuthenticatedAppRouteWithChildren,
   AuthenticatedMyToolsRoute: AuthenticatedMyToolsRoute,
+  AuthenticatedMyToolsC1PracticeRoute: AuthenticatedMyToolsC1PracticeRoute,
+  AuthenticatedMyToolsNasBuilderRoute: AuthenticatedMyToolsNasBuilderRoute,
+  AuthenticatedMyToolsNetworkBuilderRoute:
+    AuthenticatedMyToolsNetworkBuilderRoute,
+  AuthenticatedMyToolsPcBuilderRoute: AuthenticatedMyToolsPcBuilderRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

@@ -1,0 +1,5 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { Button } from '@/components/ui/button';
+import { NasBuilder } from '@/components/my-tools/runtime/NasBuilder';
+export const Route=createFileRoute('/_authenticated/my-tools_/nas-builder')({head:()=>({meta:[{title:'NAS Builder — ioneApps My Tools'},{name:'description',content:'Configure imported NAS hardware and calculate real RAID capacity with existing staff access.'},{property:'og:title',content:'NAS Builder — ioneApps My Tools'},{property:'og:description',content:'Imported NAS products, RAID capacity and original compatibility calculations.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary'}]}),component:NasPage});
+function NasPage(){return <main className="mx-auto max-w-6xl p-5"><Button asChild variant="outline" size="sm"><Link to="/my-tools">← My Tools</Link></Button><NasBuilder/></main>;}

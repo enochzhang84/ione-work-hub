@@ -1,0 +1,8 @@
+import { expect, test } from 'bun:test';
+import { activateWindow, fitBounds, toggleMaximized, DOCK_APPS } from '../src/lib/desktop/window-policy';
+import { desktopPreferences } from '../src/lib/desktop/preferences';
+test('Dock order is the specified eight applications', () => expect(DOCK_APPS).toEqual(['directory','common','favorites','recent','drive','shortcuts','settings','account']));
+test('reopening a single instance restores and focuses without duplication', () => { const first = activateWindow([], 'common', { width: 1200, height: 700 }); const next = activateWindow(first.map(w=>({...w,minimized:true})), 'common', { width:1200,height:700 }); expect(next.length).toBe(1); expect(next[0]?.minimized).toBe(false); expect(next[0]?.focused).toBe(true); });
+test('bounds fit resized visible workspace', () => expect(fitBounds({x:1400,y:-40,width:1000,height:800},{width:390,height:700})).toEqual({x:0,y:0,width:390,height:700}));
+test('maximize restores previous size and position', () => { const w = activateWindow([], 'common', { width:1200,height:800 }, {x:20,y:30,width:500,height:400})[0]; if(!w) throw new Error('missing window'); const max=toggleMaximized(w,{width:1200,height:800}); expect(max.width).toBe(1200); expect(toggleMaximized(max,{width:1200,height:800})).toMatchObject({x:20,y:30,width:500,height:400,maximized:false}); });
+test('wallpaper and Dock numeric preferences are validated', () => {expect(desktopPreferences({wallpaper:'alpine',dockSize:900}).dockSize).toBe(56);expect(desktopPreferences({wallpaper:'unknown'}).wallpaper).toBe('alpine');});
