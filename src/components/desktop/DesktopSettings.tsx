@@ -37,7 +37,7 @@ export function DesktopSettings({ preferences: p, save }: { preferences: Desktop
   const [tab, setTab] = useState('wallpaper'); const [city, setCity] = useState(p.city); const [confirm, setConfirm] = useState<Confirm>(null);
   const tabs = [{ id: 'wallpaper', icon: Image, label: T('桌面与壁纸', 'Desktop & Wallpaper') }, { id: 'dock', icon: Dock, label: T('Dock', 'Dock') }, { id: 'theme', icon: Palette, label: T('外观', 'Appearance') }, { id: 'language', icon: Languages, label: T('语言与时间', 'Language & Time') }, { id: 'shortcuts', icon: Keyboard, label: T('快捷操作', 'Shortcuts') }, { id: 'account', icon: User, label: T('账户', 'Account') }, { id: 'data', icon: Database, label: T('数据与备份', 'Data & Backup') }];
   const ok = () => toast.success(T('已保存', 'Saved'), { duration: 1200 });
-  const set: Save = patch => save(patch).then(ok);
+  const set: Save = patch => save(patch).then(() => { ok(); });
   return <div className="settings-shell">
     <nav className="settings-nav" aria-label={T('设置分类', 'Settings sections')}>{tabs.map(t => <button key={t.id} type="button" aria-current={tab === t.id} className={tab === t.id ? 'is-on' : ''} onClick={() => setTab(t.id)}><t.icon className="size-4" /><span>{t.label}</span></button>)}</nav>
     <div className="settings-body">

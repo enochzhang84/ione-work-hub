@@ -24,7 +24,7 @@ export function useUserWallpapers() {
 
 /** Upload through the Storage REST endpoint with XHR so real progress can be reported. */
 function uploadWithProgress(path: string, file: File, token: string, onProgress: (n: number) => void) {
-  const base = import.meta.env.VITE_SUPABASE_URL as string; const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
+  const base = import.meta.env['VITE_SUPABASE_URL'] as string; const key = import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY'] as string;
   return new Promise<void>((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${base}/storage/v1/object/${BUCKET}/${path}`);
