@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { useAuthListener } from "@/hooks/use-auth";
 import { LanguageProvider } from "@/i18n";
+import { AIAssistantProvider } from '@/hooks/use-ai-assistant';
 
 function NotFoundComponent() {
   return (
@@ -105,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
   }),
   shellComponent: RootShell,
@@ -142,7 +143,7 @@ function AppRoot() {
   return (
     <LanguageProvider>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <AIAssistantProvider><Outlet /></AIAssistantProvider>
       <Toaster position="top-center" />
     </LanguageProvider>
   );

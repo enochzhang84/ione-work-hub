@@ -1,9 +1,9 @@
 import type { DesktopApp, SystemDesktopApp, DesktopWindow } from './window-policy';
 
 export const SYSTEM_ROUTES: Record<SystemDesktopApp, string> = { directory: '/app/resources', common: '/app?dockWindow=common', favorites: '/app/favorites', recent: '/app/recent', drive: '/app/private-drive', settings: '/app/settings', account: '/app/account', 'my-tools': '/my-tools' };
-export const DEFAULT_DOCK_APPS = ['directory', 'drive', 'my-tools'] as const;
+export const DEFAULT_DOCK_APPS = ['directory', 'drive', 'my-tools', 'ai'] as const;
 export const APP_TITLES: Record<string, [string, string]> = { directory: ['Web Directory', '网站大全'], common: ['Common Software', '常用软件'], favorites: ['Favorites', '收藏夹'], recent: ['Recent', '最近使用'], drive: ['Private Drive', '私人云盘'], shortcuts: ['Console', '控制台'], settings: ['Settings', '设置'], account: ['Account', '账户信息'], 'my-tools': ['My Tools', '我的工具'], ai: ['AI Assistant', 'AI 助手'], tools: ['All Tools', '全部工具'], data: ['My Data', '我的资料'], templates: ['Templates', '模板中心'], 'photo-wall': ['Photo Wall Studio', '照片墙工作室'], 'pc-builder': ['PC Builder', '电脑装机配置器'], 'nas-builder': ['NAS Builder', 'NAS 配置器'], 'network-builder': ['Network Planner', '家庭网络规划器'], 'c1-practice': ['C1 Practice', 'C1 题库练习'], 'c1-exam': ['C1 Exam', 'C1 驾照考试'] };
-export const APP_ICONS: Record<string, string> = { directory: 'Globe', common: 'LayoutGrid', favorites: 'Star', recent: 'Clock', drive: 'HardDrive', settings: 'Settings', account: 'CircleUser', 'my-tools': 'Package', ai: 'Sparkles', tools: 'LayoutGrid', data: 'Database', templates: 'FileText', 'photo-wall': 'Film', 'pc-builder': 'Monitor', 'nas-builder': 'Server', 'network-builder': 'Network', 'c1-practice': 'BookOpen', 'c1-exam': 'FileCheck2' };
+export const APP_ICONS: Record<string, string> = { directory: 'Globe', common: 'LayoutGrid', favorites: 'Star', recent: 'Clock', drive: 'HardDrive', settings: 'Settings', account: 'CircleUser', 'my-tools': 'Package', ai: 'Bot', tools: 'LayoutGrid', data: 'Database', templates: 'FileText', 'photo-wall': 'Film', 'pc-builder': 'Monitor', 'nas-builder': 'Server', 'network-builder': 'Network', 'c1-practice': 'BookOpen', 'c1-exam': 'FileCheck2' };
 export type DockSource = { source: string; id: string; appId: string };
 export type DockPin = DockSource & { order: number; pinned: boolean; created_at: string; updated_at: string };
 export type DockTarget = DockSource & { name: string; icon: string | null; route: string | null; launchMode: 'window' | 'route' | 'external' | 'mytool' | 'unavailable'; windowApp?: DesktopApp | undefined; selectionId?: string; unavailable?: string; explicitAdmin?: boolean | undefined; catalogGroup?: boolean };
@@ -48,7 +48,7 @@ export function reorderDockPins(rows: DockPin[], from: string, to: string, at: s
 }
 export function dockGroups(targets: DockTarget[], pins: DockPin[], windows: DesktopWindow[]) {
   const byId = new Map(targets.map(t => [t.appId, t]));
-  const defaults = DEFAULT_DOCK_APPS.flatMap(id => { const t = byId.get(`system:${id}`); return t ? [t] : []; });
+  const defaults = DEFAULT_DOCK_APPS.flatMap(id => { const t = byId.get(`system:${id}`) ?? targets.find(t => t.windowApp === id); return t ? [t] : []; });
   const seen = new Set(defaults.map(t => t.appId));
   const custom = [...pins].sort((a, b) => a.order - b.order).flatMap(pin => {
     if (!pin.pinned || seen.has(pin.appId)) return [];

@@ -13,6 +13,8 @@ import { useProfile, useRoles, useSession, ROLE_LABELS } from '@/hooks/use-auth'
 import { useUserWallpapers, useWallpaperMutations, type UserWallpaper } from '@/hooks/use-wallpapers';
 import { supabase } from '@/integrations/supabase/client';
 import { WALLPAPERS } from './wallpapers';
+import { AISettings } from '@/components/apps/AISettings';
+import { Bot } from 'lucide-react';
 import { ACCENTS, DEFAULT_DESKTOP, DOCK_KEYS, SHORTCUT_KEYS, WALLPAPER_KEYS, WALLPAPER_MAX_BYTES, defaultsFor, exportSettings, formatClock, parseSettingsImport, validateWallpaperFile, type DesktopPreferences } from '@/lib/desktop/preferences';
 
 type Save = (patch: Partial<DesktopPreferences>) => Promise<void>;
@@ -35,7 +37,7 @@ function RangeRow({ label, value, min, max, unit, onCommit }: { label: string; v
 export function DesktopSettings({ preferences: p, save }: { preferences: DesktopPreferences; save: Save }) {
   const { language, setLanguage } = useLanguage(); const zh = language === 'zh-CN'; const T = (a: string, b: string) => zh ? a : b;
   const [tab, setTab] = useState('wallpaper'); const [city, setCity] = useState(p.city); const [confirm, setConfirm] = useState<Confirm>(null);
-  const tabs = [{ id: 'wallpaper', icon: Image, label: T('桌面与壁纸', 'Desktop & Wallpaper') }, { id: 'dock', icon: Dock, label: T('Dock', 'Dock') }, { id: 'theme', icon: Palette, label: T('外观', 'Appearance') }, { id: 'language', icon: Languages, label: T('语言与时间', 'Language & Time') }, { id: 'shortcuts', icon: Keyboard, label: T('快捷操作', 'Shortcuts') }, { id: 'account', icon: User, label: T('账户', 'Account') }, { id: 'data', icon: Database, label: T('数据与备份', 'Data & Backup') }];
+  const tabs = [{ id: 'wallpaper', icon: Image, label: T('桌面与壁纸', 'Desktop & Wallpaper') }, { id: 'dock', icon: Dock, label: T('Dock', 'Dock') }, { id: 'theme', icon: Palette, label: T('外观', 'Appearance') }, { id: 'language', icon: Languages, label: T('语言与时间', 'Language & Time') }, { id: 'shortcuts', icon: Keyboard, label: T('快捷操作', 'Shortcuts') }, { id: 'account', icon: User, label: T('账户', 'Account') }, { id: 'data', icon: Database, label: T('数据与备份', 'Data & Backup') }, { id: 'ai', icon: Bot, label: T('AI 设置', 'AI Settings') }];
   const ok = () => toast.success(T('已保存', 'Saved'), { duration: 1200 });
   const set: Save = patch => save(patch).then(() => { ok(); });
   return <div className="settings-shell">
@@ -73,6 +75,7 @@ export function DesktopSettings({ preferences: p, save }: { preferences: Desktop
         {[['⌘K / Ctrl+K', T('打开全局搜索', 'Open global search')], ['Esc', T('关闭菜单或弹窗', 'Close menus and dialogs')], [T('右键', 'Right-click'), T('打开桌面或 Dock 菜单', 'Open desktop or Dock menu')]].map(([k, d]) => <Row key={k} label={d ?? ''}><kbd className="rounded-md border border-border bg-muted px-2 py-0.5 text-xs">{k}</kbd></Row>)}
       </Card><Button variant="outline" size="sm" onClick={() => void set(defaultsFor(SHORTCUT_KEYS))}><RotateCcw />{T('恢复默认快捷操作', 'Restore default shortcuts')}</Button></div>}
       {tab === 'account' && <AccountPane zh={zh} />}
+      {tab === 'ai' && <AISettings />}
       {tab === 'data' && <DataPane p={p} save={save} zh={zh} setConfirm={setConfirm} />}
     </div>
     <AlertDialog open={!!confirm} onOpenChange={o => { if (!o) setConfirm(null); }}><AlertDialogContent className="z-[500]"><AlertDialogHeader><AlertDialogTitle>{confirm?.title}</AlertDialogTitle><AlertDialogDescription>{confirm?.body}</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>{T('取消', 'Cancel')}</AlertDialogCancel><AlertDialogAction onClick={() => { const c = confirm; setConfirm(null); void Promise.resolve(c?.run()).catch((e: Error) => toast.error(e.message)); }}>{T('确认', 'Confirm')}</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>

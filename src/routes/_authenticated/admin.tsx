@@ -7,6 +7,7 @@ import { useT, type TranslationKey } from "@/i18n";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/admin")({
+  head: () => ({ meta: [{ title: "Administration — ioneApps Toolbox" }, { name: "description", content: "Authorized administration for the ioneApps Toolbox workspace." }, { property: "og:title", content: "Administration — ioneApps Toolbox" }, { property: "og:description", content: "Authorized workspace administration and management." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: AdminLayout,
 });
 

@@ -4,7 +4,7 @@ import { desktopPreferences } from '../src/lib/desktop/preferences';
 import { activateWindow } from '../src/lib/desktop/window-policy';
 const source={source:'quick',id:'original-row',appId:'external:https://example.com/'};
 const at='2026-10-22T20:25:00Z';
-test('V2.1 defaults are Directory, Drive, My Tools',()=>expect(DEFAULT_DOCK_APPS).toEqual(['directory','drive','my-tools']));
+test('V1.6-A adds AI without removing approved Directory, Drive, My Tools defaults',()=>expect(DEFAULT_DOCK_APPS).toEqual(['directory','drive','my-tools','ai']));
 test('adding a Dock reference never moves, deletes or changes the source program',()=>{const program={...source,name:'Original',url:'https://example.com',icon:'Mail',sort_order:5};const before=structuredClone(program);const pins=setDockPin([],program,true,at);expect(program).toEqual(before);expect(pins).toEqual([{...source,pinned:true,order:0,created_at:at,updated_at:at}]);expect('name' in (pins[0]??{})).toBe(false);});
 test('same app is not pinned twice even through a different source',()=>{const pins=setDockPin([],source,true,at);expect(setDockPin(pins,{...source,id:'other'},true,at)).toHaveLength(1);});
 test('unpin only changes Dock membership; source reference remains and can be pinned again',()=>{const pins=setDockPin([],source,true,at);const next=setDockPin(pins,source,false,at);expect(next[0]?.pinned).toBe(false);expect(next[0]?.id).toBe('original-row');expect(pins[0]?.pinned).toBe(true);expect(setDockPin(next,source,true,at)).toHaveLength(1);});

@@ -61,7 +61,7 @@ export function DockProvider({ children }: { children: ReactNode }) {
     pendingRef.current = true; setOptimistic({owner:session.user.id,pins:next});
     prefs.saveDock.mutate(next, { onError: (e: Error) => { setOptimistic(null); void prefs.refetch(); toast.error(e.message); }, onSuccess: () => setOptimistic(null), onSettled: () => { pendingRef.current = false; } });
   };
-  const isPinned = (source: DockSource) => DEFAULT_DOCK_APPS.some(id => source.appId === `system:${id}`) || pins.some(p => p.appId === source.appId && p.pinned);
+  const isPinned = (source: DockSource) => DEFAULT_DOCK_APPS.some(id => source.appId === `system:${id}` || id==='ai'&&source.appId==='route:/app/ai') || pins.some(p => p.appId === source.appId && p.pinned);
   const open = (target: DockTarget) => {
     if (target.launchMode === 'unavailable') { toast.error(zh ? '当前入口不可用，原程序数据已保留' : 'Entry unavailable; original data is preserved'); return; }
     if(target.source==='running'&&launcher.current?.(target))return;

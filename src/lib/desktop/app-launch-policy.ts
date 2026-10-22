@@ -21,6 +21,7 @@ export function resolveAppLaunch(value: string | null, origin: string, explicitA
   if (path === '/app' && url.searchParams.get('dockWindow') === 'common') return { mode: 'window', app: 'common', route };
   const app = APP_ROUTES[path];
   if (app) return { mode: 'window', app, route };
+  if (/^\/app\/ai\/[^/]+$/.test(path)) return { mode: 'window', app: 'ai', route };
   const photo = path.match(/^\/app\/tools\/photo-wall\/([^/]+)$/);
   if (photo) return { mode: 'window', app: 'photo-wall', route };
   const tool = path.match(/^\/app\/tools\/([^/]+)$/);

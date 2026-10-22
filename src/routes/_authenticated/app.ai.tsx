@@ -1,5 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { AiPage } from "@/components/apps/AiAssistant";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_authenticated/app/ai")({
   head: () => ({
@@ -12,5 +11,5 @@ export const Route = createFileRoute("/_authenticated/app/ai")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: AiPage,
+  component: Outlet,
 });

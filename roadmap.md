@@ -3,9 +3,11 @@
 # V1.6-A AI desktop assistant phase one
 - [x] Receive the complete replacement requirements: threaded account-owned database history, Dock/window, top-bar panel, explicit central-search AI mode and AI settings.
 - [x] Inspect current AI, auth, existing AI history schema and shared desktop entries: current reply is fixed; ai_history has zero rows and no conversation identifiers; existing secure AI credential and default model listing are available.
-- [ ] Obtain approval for the minimal database/service plan before applying schema or functional changes — waiting on scoped plan approval.
-- [ ] Implement shared authenticated real streaming AI, persistent conversations, three synchronized entrances, settings and future registry types; preserve all existing business data and auth.
-- [ ] Verify live replies/follow-up, streaming/Stop, two-thread reload isolation, three-entry state, anonymous denial, safe errors, desktop/mobile and existing flows; report remaining blockers and stop at V1.6-A.
+- [x] Approved plan archived; apply isolated AI conversation/message and safe service-state tables only, preserving all existing tables and policies.
+- [x] Implement shared authenticated real Responses AI, persistent conversation/message UUIDs, three synchronized entrances, AI settings and specification-only future registry; add isolated generation mutex, cancellation and safe durable service-state protection without changing existing business tables.
+- [x] Verify real replies/follow-up and same-thread second reply reload, distinct thread restoration, Dock/panel/search state, ordinary search zero AI calls, Stop before output and during output with saved partial reply, 409 concurrent rejection, rename/clear/delete confirmation, settings/usage, anonymous 401 and desktop/mobile light/dark; 79 focused regression tests pass, including unexpected-error finalization and delivered-partial snapshot fallback. Stop at V1.6-A; full older-tool acceptance is not claimed.
+- [ ] Hosted second-account AI isolation — blocked on a second explicitly authorized test account; no arbitrary account selection, account creation or role changes. Owner RLS/grants and anonymous endpoint denial are verified, not a substitute for this check.
+- [ ] Real provider-denial/credit recovery and crashed orphan recovery — no live denial was triggered and no external restoration signal is configured. Fail-closed durable state and cancellation fixtures are tested; automatic retries and manual forced release are deliberately absent pending verified safe recovery.
 
 # V1.5-B unified desktop app launching
 - [x] Inspect all eight launch sources and generate the real 228-row source inventory separately from the existing 201-row public tools catalog and deduplicated launch references.

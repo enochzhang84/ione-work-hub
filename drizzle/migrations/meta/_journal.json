@@ -15,6 +15,20 @@
       "when": 1792704328992,
       "tag": "0001_wallpaper_avatar_storage_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792709390145,
+      "tag": "0002_ai_assistant_private_conversations",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1792710648096,
+      "tag": "0003_ai_conversation_generation_guard",
+      "breakpoints": true
     }
   ]
 }
