@@ -12,9 +12,12 @@ import { useDirectorySites, type DirectorySite } from "@/hooks/use-web-directory
 import { useFavorites, useRecents, useToggleFavorite, useTools, useTrackUsage } from "@/hooks/use-workspace";
 import { useLanguage, useT } from "@/i18n";
 import { sortUsage } from "@/lib/workspace-policy";
+import { sourceFor, useDock } from '@/hooks/use-dock';
+import { useDockLabels } from '@/lib/desktop/dock-labels';
 
 export function SoftwareWorkspace({ view }: { view?: "common" | "favorites" | "recent" }) {
   const navigate = useNavigate();
+  const dock=useDock();const l=useDockLabels();
   const trackTool = useTrackUsage();
   const t = useT();
   const { language } = useLanguage();
@@ -54,6 +57,7 @@ export function SoftwareWorkspace({ view }: { view?: "common" | "favorites" | "r
   };
   const siteActions = (site: DirectorySite): LaunchAction[] => [
     { label: t("wd.open"), run: () => { window.open(site.url, "_blank", "noopener,noreferrer"); openSite(site); } },
+    ...(dock?[{label:dock.isPinned(sourceFor('site',site.key,site.url))?l.unpin:l.pin,disabled:dock.pending||!dock.ready,run:()=>dock.toggle(sourceFor('site',site.key,site.url))},{label:l.info,run:()=>{const target=dock.targets.find(t=>t.appId===sourceFor('site',site.key,site.url).appId);if(target)dock.info(target);}}]:[]),
     { label: t(common.keys.includes(site.key) ? "work.removeCommon" : "work.addCommon"), run: () => setCommon.mutate({ site, added: !common.keys.includes(site.key) }, { onError }) },
     ...(site.source === "public" ? [{ label: t(favorites.includes(site.id) ? "wd.removeFav" : "wd.addFav"), run: () => favorite.mutate({ id: site.id, isFavorite: favorites.includes(site.id) }, { onError }) }] : []),
     { label: t("work.copyLink"), run: () => { void navigator.clipboard.writeText(site.url).then(() => toast.success(t("common.copied"))).catch(onError); } },

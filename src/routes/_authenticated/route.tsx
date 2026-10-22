@@ -1,5 +1,6 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import { DockProvider } from '@/hooks/use-dock';
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
@@ -8,5 +9,5 @@ export const Route = createFileRoute("/_authenticated")({
     if (error || !data.user) throw redirect({ to: "/login" });
     return { user: data.user };
   },
-  component: () => <Outlet />,
+  component: () => <DockProvider><Outlet /></DockProvider>,
 });

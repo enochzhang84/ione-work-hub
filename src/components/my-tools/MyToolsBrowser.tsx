@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { ArrowLeft, Search, Clock } from 'lucide-react';
@@ -9,18 +9,22 @@ import { resolveTool } from './runtime/resolve';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/i18n';
-import { Link } from '@tanstack/react-router';
-import { useIsAdmin } from '@/hooks/use-auth';
+import { Link, useRouterState } from '@tanstack/react-router';
+import { useIsAdmin, useSession } from '@/hooks/use-auth';
 import { cn } from '@/lib/utils';
+import { sourceFor } from '@/hooks/use-dock';
+import { DockItemMenu } from '@/components/desktop/DockItemMenu';
 
 export const myToolsCatalogKey = ['my-tools', 'public-catalog'] as const;
 
-export function MyToolsBrowser() {
+export function MyToolsBrowser({ dockSelection }: { dockSelection?: {id:string;serial:number}|null } = {}) {
   const { language } = useLanguage();
   const zh = language === 'zh-CN';
+  const searchStr=useRouterState({select:s=>s.location.searchStr});
   const {data:admin=false}=useIsAdmin();
+  const {data:session}=useSession();
   const fetchCatalog = useServerFn(getMyToolsCatalog);
-  const q = useQuery({ queryKey: myToolsCatalogKey, queryFn: () => fetchCatalog(), staleTime: 60_000 });
+  const q = useQuery({ queryKey: [...myToolsCatalogKey,session?.user.id], queryFn: () => fetchCatalog(), staleTime: 60_000,enabled:!!session?.user.id });
   const [cat, setCat] = useState<string | null>(null);
   const [term, setTerm] = useState('');
   const [open, setOpen] = useState<PublicItem | null>(null);
@@ -40,6 +44,13 @@ export function MyToolsBrowser() {
     if (group) return children.get(group.id) ?? [];
     return items.filter(i => !i.parent_id && i.category_id === activeCat);
   }, [data, term, activeCat, group, children]);
+  useEffect(()=>{
+    const id=dockSelection?.id??new URLSearchParams(searchStr).get('dockItem');
+    if(!id||!data)return;
+    const item=data.items.find(i=>i.id===id);if(!item)return;
+    setCat(item.category_id);setTerm('');
+    if(children.get(item.id)?.length){setGroup(item);setOpen(null);}else{setOpen(item);setGroup(null);}
+  },[dockSelection?.id,dockSelection?.serial,searchStr,data,children]);
 
   if (q.isLoading) return <div className="py-24 text-center text-sm text-muted-foreground">{zh ? '正在加载工具…' : 'Loading tools…'}</div>;
   if (q.error) return <div className="py-24 text-center text-sm text-destructive">{(q.error as Error).message}</div>;
@@ -74,9 +85,10 @@ export function MyToolsBrowser() {
             <p className="py-16 text-center text-sm text-muted-foreground">{zh ? '没有找到工具' : 'No tools found'}</p>
           ) : (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-              {list.map(i => (
-                <Button variant="outline" key={i.id} type="button" onClick={() => pick(i)}
-                  className="flex h-auto whitespace-normal items-start gap-3 rounded-lg border border-border bg-card p-4 text-left shadow-soft transition-colors hover:bg-accent">
+              {list.map(i => {
+                const target={...sourceFor('mytool',i.id,null),name:i.title,icon:i.icon,route:'/my-tools',launchMode:'mytool' as const,windowApp:'my-tools' as const,selectionId:i.id};
+                return <DockItemMenu key={i.id} target={target} onOpen={()=>pick(i)}><Button variant="outline" type="button" onClick={() => pick(i)}
+                  className="flex h-auto w-full whitespace-normal items-start gap-3 rounded-lg border border-border bg-card p-4 text-left shadow-soft transition-colors hover:bg-accent">
                   <span className="text-2xl leading-none">{i.icon ?? '🧰'}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-medium">{i.title}</span>
@@ -84,8 +96,8 @@ export function MyToolsBrowser() {
                     {i.status === 'developing' && <span className="mt-1 inline-flex items-center gap-1 text-[11px] text-muted-foreground"><Clock className="size-3" />{zh ? '开发中' : 'In development'}</span>}
                     {children.get(i.id)?.length ? <span className="mt-1 block text-[11px] text-muted-foreground">{children.get(i.id)?.length ?? 0} {zh ? '个子工具' : 'sub-tools'}</span> : null}
                   </span>
-                </Button>
-              ))}
+                </Button></DockItemMenu>;
+              })}
             </div>
           )}
         </section>

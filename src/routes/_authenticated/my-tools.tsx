@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { MyToolsBrowser } from '@/components/my-tools/MyToolsBrowser';
 
 export const Route = createFileRoute('/_authenticated/my-tools')({
+  validateSearch: (search: Record<string, unknown>): {dockItem?:string} => typeof search['dockItem']==='string'?{dockItem:search['dockItem']}:{},
   head: () => ({ meta: [
     { title: 'My Tools — ioneApps Toolbox' },
     { name: 'description', content: 'Browse, search and use converters, calculators and everyday tools in your ioneApps workspace.' },

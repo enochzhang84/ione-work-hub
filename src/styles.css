@@ -216,6 +216,13 @@
 .desktop-window-content { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
 .desktop-resizer { position: absolute; right: 0; bottom: 0; padding: 4px; cursor: nwse-resize; touch-action: none; color: var(--muted-foreground); }
 .desktop-dock { position: absolute; z-index: 100; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 12px 15px 18px; border-radius: 22px; background: var(--desktop-glass); border: 1px solid var(--desktop-edge); box-shadow: var(--desktop-shadow); max-width: calc(100% - 20px); }
+.dock-app-strip { display:flex; align-items:center; gap:12px; min-width:0; overflow-x:auto; padding:6px 3px 12px; margin:-6px -3px -12px; scrollbar-width:thin; }
+.dock-item { position:relative; flex-shrink:0; }
+.dock-separator { flex-shrink:0; width:1px; height:34px; background:var(--border); }
+.dock-item-more { position:absolute; top:-5px; right:-5px; width:18px; height:18px; border-radius:50%; background:var(--card); color:var(--muted-foreground); opacity:0; }
+.dock-item:hover .dock-item-more,.dock-item:focus-within .dock-item-more { opacity:1; }
+.desktop-dock-icon.dock-my-tools,.desktop-dock-icon.dock-my-tools:hover { background:var(--dock-green); }
+@media(max-width:767px) { .dock-app-strip { gap:7px; }.dock-item-more { opacity:1; }.desktop-dock .desktop-dock-icon { width:40px; height:40px; } }
 .desktop-dock-icon { position: relative; width: var(--dock-size); height: var(--dock-size); border-radius: 13px; flex-shrink: 0; color: var(--dock-ink); background: var(--dock-blue); transition: transform 180ms ease; transform-origin: center bottom; }
 .desktop-dock-icon:hover { color: var(--dock-ink); background: var(--dock-blue); }
 .desktop-dock-icon > svg { width: 27px; height: 27px; }

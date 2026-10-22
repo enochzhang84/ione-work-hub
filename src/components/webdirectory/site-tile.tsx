@@ -14,6 +14,8 @@ import { Button } from "@/components/ui/button";
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from "@/components/ui/context-menu";
 import { useCommonSoftware, useSetCommonSoftware } from "@/hooks/use-software-workspace";
 import { toast } from "sonner";
+import { sourceFor, useDock } from '@/hooks/use-dock';
+import { useDockLabels } from '@/lib/desktop/dock-labels';
 
 export function SiteTile({
   site,
@@ -39,6 +41,8 @@ export function SiteTile({
   dragHandlers: React.HTMLAttributes<HTMLDivElement> & { draggable?: boolean };
 }) {
   const t = useT();
+  const dock=useDock();const l=useDockLabels();const source=sourceFor('site',site.key,site.url);
+  const target=dock?.targets.find(t=>t.appId===source.appId);
   const common = useCommonSoftware();
   const setCommon = useSetCommonSoftware();
   const commonLabel = t(common.keys.includes(site.key) ? "work.removeCommon" : "work.addCommon");
@@ -82,12 +86,14 @@ export function SiteTile({
             <MoreHorizontal className="size-3.5" />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-48">
+        <DropdownMenuContent align="end" className="z-[400] w-48" onPointerUpCapture={e=>{if(e.button!==0)e.stopPropagation();}}>
           <DropdownMenuItem asChild>
             <a href={site.url} target="_blank" rel="noreferrer noopener" onClick={onOpen}>
               {t("wd.open")}
             </a>
           </DropdownMenuItem>
+          {dock&&<DropdownMenuItem disabled={!dock.ready||dock.pending} onSelect={()=>dock.toggle(source)}>{dock.isPinned(source)?l.unpin:l.pin}</DropdownMenuItem>}
+          {target&&<DropdownMenuItem onSelect={()=>dock?.info(target)}>{l.info}</DropdownMenuItem>}
           {site.source === "user" ? (
             <DropdownMenuItem onSelect={onEdit}>{t("wd.editSite")}</DropdownMenuItem>
           ) : null}
@@ -107,8 +113,10 @@ export function SiteTile({
         </DropdownMenuContent>
       </DropdownMenu>
     </div>
-    </ContextMenuTrigger><ContextMenuContent>
+    </ContextMenuTrigger><ContextMenuContent className="z-[400]" onPointerUpCapture={e=>{if(e.button!==0)e.stopPropagation();}}>
       <ContextMenuItem asChild><a href={site.url} target="_blank" rel="noopener noreferrer" onClick={onOpen}>{t("wd.open")}</a></ContextMenuItem>
+      {dock&&<ContextMenuItem disabled={!dock.ready||dock.pending} onSelect={()=>dock.toggle(source)}>{dock.isPinned(source)?l.unpin:l.pin}</ContextMenuItem>}
+      {target&&<ContextMenuItem onSelect={()=>dock?.info(target)}>{l.info}</ContextMenuItem>}
       <ContextMenuItem onSelect={toggleCommon} disabled={setCommon.isPending}>{commonLabel}</ContextMenuItem>
       {site.source === "public" ? <ContextMenuItem onSelect={onToggleFavorite}>{t(isFavorite ? "wd.removeFav" : "wd.addFav")}</ContextMenuItem> : null}
       <ContextMenuItem onSelect={copyLink}>{t("work.copyLink")}</ContextMenuItem>

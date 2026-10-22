@@ -1,0 +1,5 @@
+import { useLanguage } from '@/i18n';
+export function useDockLabels() {
+  const { language } = useLanguage();
+  return language === 'zh-CN' ? { console: '控制台', shortcuts: '快捷方式', pin: '添加到 Dock', unpin: '从 Dock 移除', keep: '在 Dock 中保留', info: '查看信息', open: '打开', activate: '激活窗口', minimize: '最小化', restore: '恢复窗口', close: '关闭窗口', previous: '前移', next: '后移', more: '更多操作', unavailable: '当前入口不可用', unsupported: '此入口没有现有收藏或常用软件服务', saved: 'Dock 已保存' } : { console: 'Console', shortcuts: 'Shortcuts', pin: 'Add to Dock', unpin: 'Remove from Dock', keep: 'Keep in Dock', info: 'App information', open: 'Open', activate: 'Activate window', minimize: 'Minimize', restore: 'Restore window', close: 'Close window', previous: 'Move earlier', next: 'Move later', more: 'More actions', unavailable: 'This entry is unavailable', unsupported: 'No existing favorites or common software service for this entry', saved: 'Dock saved' };
+}
