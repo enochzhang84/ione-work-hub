@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test';
-import { DEFAULT_DOCK_APPS, dockGroups, dockWindow, mergeDockFields, reorderDockPins, safeLaunchRoute, setDockPin, systemSource, targetIdentity, type DockPin, type DockTarget } from '../src/lib/desktop/dock-policy';
+import { DEFAULT_DOCK_APPS, SYSTEM_ROUTES, dockGroups, dockWindow, mergeDockFields, reorderDockPins, safeLaunchRoute, setDockPin, systemSource, targetIdentity, type DockPin, type DockTarget } from '../src/lib/desktop/dock-policy';
+import { desktopPreferences } from '../src/lib/desktop/preferences';
 import { activateWindow } from '../src/lib/desktop/window-policy';
 const source={source:'quick',id:'original-row',appId:'external:https://example.com/'};
 const at='2026-10-22T20:25:00Z';
@@ -12,6 +13,9 @@ test('front My Tools and management routes have distinct identities',()=>{expect
 test('executable, protocol-relative and credential URLs cannot launch',()=>{for(const route of ['javascript:alert(1)','//evil.example','data:text/html,hi','https://u:p@example.com'])expect(safeLaunchRoute(route)).toBeNull();expect(safeLaunchRoute('/app/tools/json-formatter')).toBe('/app/tools/json-formatter');});
 test('reorder changes eligible Dock order only',()=>{const a=setDockPin([],source,true,at);const rows=setDockPin(a,{source:'system',id:'favorites',appId:'system:favorites'},true,at);const copy=structuredClone(rows);const next=reorderDockPins(rows,'system:favorites',source.appId,at);expect(next.map(r=>r.appId)).toEqual(['system:favorites',source.appId]);expect(rows).toEqual(copy);});
 test('Dock merge preserves unrelated fields and unknown Dock preferences',()=>{const original={wallpaper:'fresh',theme:'dark',city:'Los Angeles',extra:{keep:7},dock:{future:8}};expect(mergeDockFields(original,[])).toEqual({...original,dock:{future:8,pins:[]}});expect(original.dock).toEqual({future:8});});
+test('changing ordinary desktop preferences preserves Dock references',()=>{const original=mergeDockFields({theme:'dark',extra:'retain'},setDockPin([],source,true,at));const fields={...original,...desktopPreferences({...desktopPreferences(original),theme:'light'})};expect(fields.dock).toEqual(original.dock);expect(fields.theme).toBe('light');expect(fields.extra).toBe('retain');});
+test('Dock merges for different owners do not share pins',()=>{const a={owner:'A',...mergeDockFields({},setDockPin([],source,true,at))};const b={owner:'B',...mergeDockFields({},[])};expect(a.dock.pins).toHaveLength(1);expect(b.dock.pins).toEqual([]);expect(b.owner).toBe('B');});
+test('Common Software reference dispatches its original window',()=>expect(targetIdentity(SYSTEM_ROUTES.common,'x')).toBe('system:common'));
 const targets:DockTarget[]=(['directory','drive','my-tools','common'] as const).map(id=>({...systemSource(id),name:id,icon:null,route:'/app',launchMode:'window',windowApp:id}));
 test('minimized unpinned windows stay running; closed windows disappear',()=>{const windows=activateWindow([],'common',{width:1200,height:700}).map(w=>({...w,minimized:true}));expect(dockGroups(targets,[],windows).running.map(t=>t.appId)).toEqual(['system:common']);expect(dockGroups(targets,[],[]).running).toEqual([]);});
 test('external websites never acquire a fictional running indicator',()=>expect(dockWindow({...source,name:'External',icon:null,route:'https://example.com/',launchMode:'external'},activateWindow([],'common',{width:1200,height:700}))).toBeUndefined());
