@@ -1,6 +1,6 @@
 import type { DesktopApp, DesktopWindow } from './window-policy';
 
-export const SYSTEM_ROUTES: Record<DesktopApp, string> = { directory: '/app/resources', common: '/app?window=common', favorites: '/app/favorites', recent: '/app/recent', drive: '/app/private-drive', settings: '/app/settings', account: '/app/account', 'my-tools': '/my-tools' };
+export const SYSTEM_ROUTES: Record<DesktopApp, string> = { directory: '/app/resources', common: '/app?dockWindow=common', favorites: '/app/favorites', recent: '/app/recent', drive: '/app/private-drive', settings: '/app/settings', account: '/app/account', 'my-tools': '/my-tools' };
 export const DEFAULT_DOCK_APPS = ['directory', 'drive', 'my-tools'] as const;
 export const APP_TITLES = { directory: ['Web Directory', '网站大全'], common: ['Common Software', '常用软件'], favorites: ['Favorites', '收藏夹'], recent: ['Recent', '最近使用'], drive: ['Private Drive', '私人云盘'], shortcuts: ['Console', '控制台'], settings: ['Settings', '设置'], account: ['Account', '账户信息'], 'my-tools': ['My Tools', '我的工具'] };
 export const APP_ICONS: Record<DesktopApp, string> = { directory: 'Globe', common: 'LayoutGrid', favorites: 'Star', recent: 'Clock', drive: 'HardDrive', settings: 'Settings', account: 'CircleUser', 'my-tools': 'Package' };

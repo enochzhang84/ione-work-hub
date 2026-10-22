@@ -12,7 +12,7 @@ import { useLanguage } from '@/i18n';
 import { Link, useRouterState } from '@tanstack/react-router';
 import { useIsAdmin } from '@/hooks/use-auth';
 import { cn } from '@/lib/utils';
-import { useDock, sourceFor } from '@/hooks/use-dock';
+import { sourceFor } from '@/hooks/use-dock';
 import { DockItemMenu } from '@/components/desktop/DockItemMenu';
 
 export const myToolsCatalogKey = ['my-tools', 'public-catalog'] as const;
@@ -20,7 +20,7 @@ export const myToolsCatalogKey = ['my-tools', 'public-catalog'] as const;
 export function MyToolsBrowser({ dockSelection }: { dockSelection?: {id:string;serial:number}|null } = {}) {
   const { language } = useLanguage();
   const zh = language === 'zh-CN';
-  const dock = useDock();const searchStr=useRouterState({select:s=>s.location.searchStr});
+  const searchStr=useRouterState({select:s=>s.location.searchStr});
   const {data:admin=false}=useIsAdmin();
   const fetchCatalog = useServerFn(getMyToolsCatalog);
   const q = useQuery({ queryKey: myToolsCatalogKey, queryFn: () => fetchCatalog(), staleTime: 60_000 });
