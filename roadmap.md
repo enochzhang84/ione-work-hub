@@ -19,5 +19,7 @@
 - [x] Verify persisted add/remove/favorite flows, real launch counts versus refresh, shortcut edit/dedupe, My Tools runtime/export, original Pro/enabled switches, anonymous drive denial, desktop/tablet/mobile; disclose limits in delivery report.
 
 # V1.4 supplemental acceptance
-- [ ] Audit supplemental migration safety requirements and current front-end My Tools window without importing or changing business data.
-- [ ] Report actual findings and document truncation; further requirements await the complete section four onward.
+- [x] Audit visible supplemental migration safety requirements and current front-end My Tools window without importing or changing business data; identify missing source/batch metadata on one category and partial runtime coverage.
+- [x] Report actual findings and document truncation; no remediation or rollback executed.
+- [ ] Complete remaining V1.4 acceptance and per-tool runtime validation — blocked by truncated section four onward; await complete requirements.
+- [ ] Repair CMS metadata-preservation risk and determine authoritative missing metadata — await user response after the required findings report; never guess migration identifiers or re-import data.
