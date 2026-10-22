@@ -6,7 +6,7 @@ import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } 
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useT } from "@/i18n";
 
-export type LaunchAction = { label: string; run: () => void; destructive?: boolean };
+export type LaunchAction = { label: string; run: () => void; destructive?: boolean; disabled?: boolean };
 export function LaunchTile({ name, icon, href, onOpen, actions }: {
   name: string; icon: ReactNode; href: string; onOpen?: () => void; actions: LaunchAction[];
 }) {
@@ -20,9 +20,9 @@ export function LaunchTile({ name, icon, href, onOpen, actions }: {
         {external ? <a href={href} target="_blank" rel="noopener noreferrer" onClick={onOpen} className={tileClass}>{inner}</a> : <Link to={href} onClick={onOpen} className={tileClass}>{inner}</Link>}
         <DropdownMenu><DropdownMenuTrigger asChild>
           <Button size="icon" variant="ghost" aria-label={`${name} · ${t("wd.more")}`} className="absolute right-0 top-0 size-6 rounded-full bg-card text-muted-foreground md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100"><MoreHorizontal /></Button>
-        </DropdownMenuTrigger><DropdownMenuContent align="end">{actions.map(a => <DropdownMenuItem key={a.label} onSelect={a.run} className={a.destructive ? "text-destructive" : undefined}>{a.label}</DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu>
+        </DropdownMenuTrigger><DropdownMenuContent align="end" className="z-[400]" onPointerUpCapture={e=>{if(e.button!==0)e.stopPropagation();}}>{actions.map(a => <DropdownMenuItem key={a.label} disabled={a.disabled} onSelect={a.run} className={a.destructive ? "text-destructive" : undefined}>{a.label}</DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu>
       </div>
     </ContextMenuTrigger>
-    <ContextMenuContent>{actions.map(a => <ContextMenuItem key={a.label} onSelect={a.run} className={a.destructive ? "text-destructive" : undefined}>{a.label}</ContextMenuItem>)}</ContextMenuContent>
+    <ContextMenuContent className="z-[400]" onPointerUpCapture={e=>{if(e.button!==0)e.stopPropagation();}}>{actions.map(a => <ContextMenuItem key={a.label} disabled={a.disabled} onSelect={a.run} className={a.destructive ? "text-destructive" : undefined}>{a.label}</ContextMenuItem>)}</ContextMenuContent>
   </ContextMenu>;
 }

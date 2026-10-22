@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect } from 'react';
-import { Link, useNavigate } from '@tanstack/react-router';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { Link, useNavigate, useRouterState } from '@tanstack/react-router';
 import { HardDrive, LogOut } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -15,6 +15,7 @@ import { DesktopWindow } from './DesktopWindow';
 import { DesktopDock, APP_TITLES } from './DesktopDock';
 import { WALLPAPERS } from './wallpapers';
 import type { DesktopApp } from '@/lib/desktop/window-policy';
+import { useDock } from '@/hooks/use-dock';
 
 const Directory=lazy(()=>import('@/components/webdirectory/WebDirectory').then(m=>({default:m.WebDirectory})));
 const Software=lazy(()=>import('@/components/webdirectory/software-workspace').then(m=>({default:m.SoftwareWorkspace})));
@@ -24,6 +25,10 @@ const MyTools=lazy(()=>import('@/components/my-tools/MyToolsBrowser').then(m=>({
 const URL_APPS:Record<string,DesktopApp>={'/app/resources':'directory','/app/favorites':'favorites','/app/recent':'recent','/app/private-drive':'drive','/app/settings':'settings','/app/account':'account','/my-tools':'my-tools'};
 export function DesktopShell(){
   const m=useDesktopWindows();const q=useDesktopPreferences();const p=q.preferences;const {sites}=useDirectorySites();const {language}=useLanguage();const zh=language==='zh-CN';const t=useT();const navigate=useNavigate();
+  const dock=useDock();const [selection,setSelection]=useState<{id:string;serial:number}|null>(null);
+  const searchStr=useRouterState({select:s=>s.location.searchStr});
+  useEffect(()=>{const id=new URLSearchParams(searchStr).get('dockWindow');if(id==='common')m.open('common');},[searchStr]);
+  useEffect(()=>dock?.attach(target=>{if(target.launchMode==='mytool'&&target.selectionId){setSelection(prev=>({id:target.selectionId??'',serial:(prev?.serial??0)+1}));m.open('my-tools');return true;}if(target.launchMode==='window'&&target.windowApp){m.open(target.windowApp);return true;}return false;}),[dock?.attach,m.open]);
   const wallpaper=WALLPAPERS.find(w=>w.id===p.wallpaper)??WALLPAPERS[0];
   useEffect(()=>{if(!q.data)return;const previous=document.documentElement.classList.contains('dark');const media=window.matchMedia('(prefers-color-scheme: dark)');const apply=()=>document.documentElement.classList.toggle('dark',p.theme==='dark'||(p.theme==='system'&&media.matches));apply();media.addEventListener('change',apply);return()=>{media.removeEventListener('change',apply);document.documentElement.classList.toggle('dark',previous);};},[p.theme,q.data]);
   const save=(patch:Parameters<typeof q.save.mutate>[0])=>q.save.mutate(patch,{onError:(e:Error)=>toast.error(e.message)});
@@ -40,7 +45,7 @@ export function DesktopShell(){
       {w.appId==='settings'&&<Settings preferences={p} save={save}/>}
       {w.appId==='account'&&<div className="p-6"><Account/><div className="mt-5 flex gap-2"><Button asChild variant="outline"><Link to="/app/settings">{zh?'查看账户':'Account settings'}</Link></Button><Button variant="outline" onClick={async()=>{const {error}=await supabase.auth.signOut();if(error){toast.error(error.message);return;}await navigate({to:'/login'});}}><LogOut/>{zh?'退出登录':'Sign out'}</Button></div></div>}
       {w.appId==='drive'&&<div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center"><HardDrive className="size-12 text-muted-foreground"/><h2 className="text-lg font-semibold">{t('work.privateDrive')}</h2><p className="max-w-sm text-sm text-muted-foreground">{t('work.privatePending')}</p></div>}
-      {w.appId==='my-tools'&&<MyTools/>}
+      {w.appId==='my-tools'&&<MyTools dockSelection={selection}/>}
     </Suspense></DesktopWindow>)}</div>
     <DesktopDock manager={m} sites={sites} preferences={p} onOpenUrl={openUrl}/>
   </main>;

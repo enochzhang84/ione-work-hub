@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { DesktopShell } from "@/components/desktop/DesktopShell";
 
 export const Route = createFileRoute("/_authenticated/app/")({
+  validateSearch: (search: Record<string, unknown>) => ({ dockWindow: typeof search['dockWindow']==='string'?search['dockWindow']:undefined }),
   head: () => ({ meta: [
     { title: "Desktop Workspace — ioneApps Toolbox" },
     { name: "description", content: "Your personal desktop workspace with websites, shared favorites, recent tools and application windows." },
