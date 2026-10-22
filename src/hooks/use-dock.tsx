@@ -25,7 +25,7 @@ export function DockProvider({ children }: { children: ReactNode }) {
   const fields = prefs.data?.fields as Record<string, unknown> | undefined;
   const persisted = dockPins(fields?.['dock'] && typeof fields['dock'] === 'object' ? (fields['dock'] as Record<string, unknown>)['pins'] : undefined);
   const [optimistic, setOptimistic] = useState<{owner:string;pins:ReturnType<typeof dockPins>} | null>(null);
-  const pins = optimistic?.owner===session?.user.id ? optimistic.pins : persisted;
+  const pins = optimistic && optimistic.owner===session?.user.id ? optimistic.pins : persisted;
   const trackTool=useTrackUsage();const trackResource=useTrackResourceVisit();const trackSoftware=useRecordSoftwareLaunch();
   const fetchCatalog = useServerFn(getMyToolsCatalog);
   const catalog = useQuery({ queryKey: ['my-tools', 'public-catalog'], queryFn: () => fetchCatalog(), staleTime: 60_000, enabled: pins.some(p => p.pinned && p.source === 'mytool') });
@@ -43,7 +43,7 @@ export function DockProvider({ children }: { children: ReactNode }) {
   const savePins = (next: ReturnType<typeof dockPins>) => {
     if (pendingRef.current || prefs.isLoading || prefs.isError || !session?.user.id) return;
     pendingRef.current = true; setOptimistic({owner:session.user.id,pins:next});
-    prefs.saveDock.mutate(next, { onError: (e: Error) => { setOptimistic(null); toast.error(e.message); }, onSuccess: () => setOptimistic(null), onSettled: () => { pendingRef.current = false; } });
+    prefs.saveDock.mutate(next, { onError: (e: Error) => { setOptimistic(null); void prefs.refetch(); toast.error(e.message); }, onSuccess: () => setOptimistic(null), onSettled: () => { pendingRef.current = false; } });
   };
   const isPinned = (source: DockSource) => DEFAULT_DOCK_APPS.some(id => source.appId === `system:${id}`) || pins.some(p => p.appId === source.appId && p.pinned);
   const open = (target: DockTarget) => {
