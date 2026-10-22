@@ -21,3 +21,17 @@ test('minimized unpinned windows stay running; closed windows disappear',()=>{co
 test('external websites never acquire a fictional running indicator',()=>expect(dockWindow({...source,name:'External',icon:null,route:'https://example.com/',launchMode:'external'},activateWindow([],'common',{width:1200,height:700}))).toBeUndefined());
 test('default and custom references do not duplicate a running window',()=>{const rows:DockPin[]=[{...systemSource('common'),pinned:true,order:0,created_at:at,updated_at:at}];expect(dockGroups(targets,rows,activateWindow([],'common',{width:1200,height:700})).running).toEqual([]);});
 test('unknown saved references are retained as unavailable, not discarded',()=>{const rows=setDockPin([],source,true,at);expect(dockGroups(targets,rows,[]).custom[0]?.launchMode).toBe('unavailable');expect(rows[0]?.id).toBe('original-row');});
+import { addLinkPin, editLinkPin, validateShortcutUrl } from '../src/lib/desktop/dock-policy';
+test('shortcut URLs allow only http/https without credentials', () => {
+  expect(validateShortcutUrl('javascript:alert(1)')).toBeNull();
+  expect(validateShortcutUrl('ftp://a.com')).toBeNull();
+  expect(validateShortcutUrl('https://u:p@a.com')).toBeNull();
+  expect(validateShortcutUrl('example.com')).toBe('https://example.com/');
+});
+test('link pins are deduplicated by URL and editable', () => {
+  const a = addLinkPin([], 'x', 'Ex', 'https://example.com', 't');
+  expect(a).toHaveLength(1);
+  expect(addLinkPin(a, 'y', 'Dup', 'https://example.com/', 't')).toBe(a);
+  const e = editLinkPin(a, 'link:x', 'New', 'https://b.com', 't2') as any[];
+  expect(e[0].name).toBe('New'); expect(e[0].url).toBe('https://b.com/');
+});
