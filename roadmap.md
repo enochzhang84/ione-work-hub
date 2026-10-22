@@ -1,5 +1,10 @@
 # My tools migration
 
+# V2.1 Smart Dock proposal correction
+- [ ] Read-only inspect the existing Dock, WindowManager, shortcut components/data/menu structure and all dependent entrances.
+- [ ] Present the corrected Console/shortcut-preservation plan and non-destructive pinning acceptance checklist.
+- [ ] Implement and verify V2.1 only after scoped plan approval; existing audit, imported-record and permission restrictions remain in force.
+
 # V1.4-C/C1 exam restoration
 - [ ] Audit archived exam rules, real bank/settings, current authentication and unchanged RLS.
 - [ ] Restore embedded C1 bank selection, real questions, navigation, countdown, submit/auto-submit, scoring and wrong-answer review for the current authorized administrator.
