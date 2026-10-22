@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState, type CSSProperties } from 'react';
 import { Link, useNavigate, useRouterState } from '@tanstack/react-router';
 import { HardDrive, LogOut } from 'lucide-react';
 import { toast } from 'sonner';
@@ -16,6 +16,8 @@ import { DesktopDock, APP_TITLES } from './DesktopDock';
 import { WALLPAPERS } from './wallpapers';
 import type { DesktopApp } from '@/lib/desktop/window-policy';
 import { useDock } from '@/hooks/use-dock';
+import { useUserWallpapers } from '@/hooks/use-wallpapers';
+import { rotationPick } from '@/lib/desktop/preferences';
 
 const Directory=lazy(()=>import('@/components/webdirectory/WebDirectory').then(m=>({default:m.WebDirectory})));
 const Software=lazy(()=>import('@/components/webdirectory/software-workspace').then(m=>({default:m.SoftwareWorkspace})));
@@ -29,14 +31,20 @@ export function DesktopShell(){
   const searchStr=useRouterState({select:s=>s.location.searchStr});
   useEffect(()=>{const id=new URLSearchParams(searchStr).get('dockWindow');if(id==='common')m.open('common');},[searchStr]);
   useEffect(()=>dock?.attach(target=>{if(target.launchMode==='mytool'&&target.selectionId){setSelection(prev=>({id:target.selectionId??'',serial:(prev?.serial??0)+1}));m.open('my-tools');return true;}if(target.launchMode==='window'&&target.windowApp){m.open(target.windowApp);return true;}return false;}),[dock?.attach,m.open]);
-  const wallpaper=WALLPAPERS.find(w=>w.id===p.wallpaper)??WALLPAPERS[0];
+  const mine=useUserWallpapers();const [tick,setTick]=useState(()=>Date.now());
+  useEffect(()=>{if(p.rotate==='off')return;const id=setInterval(()=>setTick(Date.now()),60000);return()=>clearInterval(id);},[p.rotate]);
+  const activeId=rotationPick(p.rotateSet,p.rotate,tick)??p.wallpaper;
+  const custom=activeId.startsWith('custom:')?mine.data?.find(w=>`custom:${w.id}`===activeId):undefined;
+  const system=WALLPAPERS.find(w=>w.id===activeId)??(activeId.startsWith('custom:')&&mine.isLoading?undefined:WALLPAPERS[0]);
+  const wallpaperImage=custom?.url??system?.image??null;const wallpaperClass=custom?'custom':system?.id??'loading';
   useEffect(()=>{if(!q.data)return;const previous=document.documentElement.classList.contains('dark');const media=window.matchMedia('(prefers-color-scheme: dark)');const apply=()=>document.documentElement.classList.toggle('dark',p.theme==='dark'||(p.theme==='system'&&media.matches));apply();media.addEventListener('change',apply);return()=>{media.removeEventListener('change',apply);document.documentElement.classList.toggle('dark',previous);};},[p.theme,q.data]);
-  const save=(patch:Parameters<typeof q.save.mutate>[0])=>q.save.mutate(patch,{onError:(e:Error)=>toast.error(e.message)});
+  useEffect(()=>{const el=document.documentElement;const accent=`accent-${p.accent}`;el.classList.add(accent);el.classList.toggle('no-motion',!p.animations);return()=>{el.classList.remove(accent,'no-motion');};},[p.accent,p.animations]);
+  const save=(patch:Parameters<typeof q.save.mutate>[0])=>q.save.mutateAsync(patch).then(()=>undefined,(e:Error)=>{toast.error(e.message);throw e;});
   const openUrl=(url:string)=>{const app=URL_APPS[url];if(!app)return false;m.open(app);return true;};
-  return <main className={`desktop-shell wallpaper-${p.wallpaper}`}>
-    <div className={`desktop-wallpaper fit-${p.fit}`} aria-hidden="true">{wallpaper?.image&&<img src={wallpaper.image} alt="" width={1920} height={1088} decoding="async"/>}</div>
-    <ContextMenu><ContextMenuTrigger asChild><div className="desktop-blank" aria-label={zh?'桌面':'Desktop'}/></ContextMenuTrigger><ContextMenuContent className="z-[300]" onPointerUpCapture={event=>{if(event.button!==0)event.stopPropagation();}}><ContextMenuItem onSelect={()=>m.open('settings')}>{zh?'更换壁纸':'Change wallpaper'}</ContextMenuItem>{(['directory','common','favorites'] as const).map(app=><ContextMenuItem key={app} onSelect={()=>m.open(app)}>{APP_TITLES[app][zh?1:0]}</ContextMenuItem>)}<ContextMenuSeparator/><ContextMenuItem onSelect={()=>window.location.reload()}>{zh?'刷新桌面':'Refresh desktop'}</ContextMenuItem><ContextMenuItem onSelect={()=>m.open('settings')}>{zh?'桌面设置':'Desktop settings'}</ContextMenuItem></ContextMenuContent></ContextMenu>
-    <DesktopTopBar city={p.city} onSettings={()=>m.open('settings')}/>
+  return <main className={`desktop-shell wallpaper-${wallpaperClass} dock-at-${p.dockPosition} ${p.dockAutoHide?'dock-autohide':''} ${p.translucent?'windows-translucent':''}`} style={{'--window-blur':`${p.blur}px`} as CSSProperties}>
+    <div className={`desktop-wallpaper fit-${p.fit} pos-${p.position}`} aria-hidden="true" style={wallpaperImage?{backgroundImage:`url("${wallpaperImage}")`}:undefined}/>
+    <ContextMenu><ContextMenuTrigger asChild disabled={!p.desktopMenu}><div className="desktop-blank" aria-label={zh?'桌面':'Desktop'}/></ContextMenuTrigger><ContextMenuContent className="z-[300]" onPointerUpCapture={event=>{if(event.button!==0)event.stopPropagation();}}><ContextMenuItem onSelect={()=>m.open('settings')}>{zh?'更换壁纸':'Change wallpaper'}</ContextMenuItem>{(['directory','common','favorites'] as const).map(app=><ContextMenuItem key={app} onSelect={()=>m.open(app)}>{APP_TITLES[app][zh?1:0]}</ContextMenuItem>)}<ContextMenuSeparator/><ContextMenuItem onSelect={()=>window.location.reload()}>{zh?'刷新桌面':'Refresh desktop'}</ContextMenuItem><ContextMenuItem onSelect={()=>m.open('settings')}>{zh?'桌面设置':'Desktop settings'}</ContextMenuItem></ContextMenuContent></ContextMenu>
+    <DesktopTopBar city={p.city} clock={p} onSettings={()=>m.open('settings')}/>
     <div className="desktop-search"><GlobalSearch/></div>
     {q.isError&&<p role="alert" className="absolute left-4 top-16 text-xs text-destructive">{zh?'桌面偏好读取失败':'Desktop preferences unavailable'}</p>}
     <div className="desktop-window-area">{m.windows.map(w=><DesktopWindow key={w.windowId} state={w} title={APP_TITLES[w.appId][zh?1:0]??w.appId} manager={m}><Suspense fallback={<div className="p-8 text-sm text-muted-foreground">{t('common.loading')}</div>}>
