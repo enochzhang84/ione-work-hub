@@ -16,6 +16,8 @@ import { useCommonSoftware, useSetCommonSoftware } from "@/hooks/use-software-wo
 import { toast } from "sonner";
 import { sourceFor, useDock } from '@/hooks/use-dock';
 import { useDockLabels } from '@/lib/desktop/dock-labels';
+import { useAppLauncher } from '@/hooks/use-app-launcher';
+import { isPlainLaunch } from '@/lib/desktop/app-launch-policy';
 
 export function SiteTile({
   site,
@@ -41,6 +43,8 @@ export function SiteTile({
   dragHandlers: React.HTMLAttributes<HTMLDivElement> & { draggable?: boolean };
 }) {
   const t = useT();
+  const launcher=useAppLauncher();
+  const open=(e:React.MouseEvent)=>{if(launcher&&isPlainLaunch(e)&&launcher.launchRoute(site.url,{name:site.name,icon:site.icon_url,source:sourceFor('site',site.key,site.url)})){e.preventDefault();return;}onOpen();};
   const dock=useDock();const l=useDockLabels();const source=sourceFor('site',site.key,site.url);
   const target=dock?.targets.find(t=>t.appId===source.appId);
   const common = useCommonSoftware();
@@ -58,10 +62,11 @@ export function SiteTile({
       )}
     >
       <a
+        data-app-launch
         href={site.url}
         target="_blank"
         rel="noreferrer noopener"
-        onClick={onOpen}
+        onClick={open}
         className="flex flex-col items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-2xl"
         title={site.description ?? site.url}
       >
@@ -88,7 +93,7 @@ export function SiteTile({
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="z-[400] w-48" onPointerUpCapture={e=>{if(e.button!==0)e.stopPropagation();}}>
           <DropdownMenuItem asChild>
-            <a href={site.url} target="_blank" rel="noreferrer noopener" onClick={onOpen}>
+            <a data-app-launch href={site.url} target="_blank" rel="noreferrer noopener" onClick={open}>
               {t("wd.open")}
             </a>
           </DropdownMenuItem>
@@ -114,7 +119,7 @@ export function SiteTile({
       </DropdownMenu>
     </div>
     </ContextMenuTrigger><ContextMenuContent className="z-[400]" onPointerUpCapture={e=>{if(e.button!==0)e.stopPropagation();}}>
-      <ContextMenuItem asChild><a href={site.url} target="_blank" rel="noopener noreferrer" onClick={onOpen}>{t("wd.open")}</a></ContextMenuItem>
+      <ContextMenuItem asChild><a data-app-launch href={site.url} target="_blank" rel="noopener noreferrer" onClick={open}>{t("wd.open")}</a></ContextMenuItem>
       {dock&&<ContextMenuItem disabled={!dock.ready||dock.pending} onSelect={()=>dock.toggle(source)}>{dock.isPinned(source)?l.unpin:l.pin}</ContextMenuItem>}
       {target&&<ContextMenuItem onSelect={()=>dock?.info(target)}>{l.info}</ContextMenuItem>}
       <ContextMenuItem onSelect={toggleCommon} disabled={setCommon.isPending}>{commonLabel}</ContextMenuItem>

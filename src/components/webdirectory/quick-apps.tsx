@@ -15,6 +15,8 @@ import { dedupeSystemShortcuts, shortcutGroup } from "@/lib/workspace-policy";
 import { MyToolsDialog } from "@/components/my-tools/MyToolsDialog";
 import { DockItemMenu } from '@/components/desktop/DockItemMenu';
 import { sourceFor, useDock } from '@/hooks/use-dock';
+import { useAppLauncher } from '@/hooks/use-app-launcher';
+import { isPlainLaunch } from '@/lib/desktop/app-launch-policy';
 
 type PickerTab = "system_page" | "tool" | "website";
 const REQUIRED = ["resources", "my-tools", "private-drive", "templates", "ai", "favorites", "recent", "data", "settings", "gmail"];
@@ -23,6 +25,7 @@ export function QuickApps({ sites, trigger, onDesktopOpen, inline = false, onLau
   const t = useT();
   const { language } = useLanguage();
   const dock = useDock();
+  const launcher = useAppLauncher();
   const zh = language === "zh-CN";
   const { data: apps = [], isLoading, isError, refetch } = useQuickApps();
   const { data: isAdmin = false } = useIsAdmin();
@@ -83,11 +86,13 @@ export function QuickApps({ sites, trigger, onDesktopOpen, inline = false, onLau
                 if (site && app.item_type !== "system_page") track.mutate(site.id, { onError });
               };
               const source = sourceFor('quick', app.id, app.url);
-              const target = dock?.targets.find(v => v.appId === source.appId) ?? { ...source, name: label(app), icon: app.icon, route: app.url, launchMode: /^https?:/i.test(app.url ?? '') ? 'external' as const : 'route' as const };
-              const menuOpen = () => { setPopoverOpen(false); onLaunch?.(); if (isMyTools(app)) { if (!onDesktopOpen?.('/my-tools')) setMyToolsOpen(true); } else if (!onDesktopOpen?.(app.url ?? '/app')) dock?.open(target); };
+              const adminEntry = app.item_type==='system_page' && app.item_id==='admin';
+              const target = { ...(dock?.targets.find(v => v.appId === source.appId) ?? { ...source, name: label(app), icon: app.icon, route: app.url, launchMode: /^https?:/i.test(app.url ?? '') ? 'external' as const : 'route' as const }), explicitAdmin:adminEntry };
+              const launchDesktop = () => { if(!launcher)return false;setPopoverOpen(false);onLaunch?.();if(isMyTools(app))return launcher.launchRoute('/my-tools');launcher.launch(target);return true; };
+              const menuOpen = () => { if(launchDesktop())return;setPopoverOpen(false);onLaunch?.();if(isMyTools(app)){if(!onDesktopOpen?.('/my-tools'))setMyToolsOpen(true);}else dock?.open(target); };
               const entry = <div className="relative min-w-0" draggable={editing && isStored} onDragStart={() => { dragId.current = app.id; }} onDragOver={e => editing && e.preventDefault()} onDrop={() => onDrop(app)}>
                 {editing && isStored ? <Button variant="outline" size="icon" className="absolute right-0 top-0 z-10 size-5 rounded-full" aria-label={`${label(app)} · ${t("wd.remove")}`} disabled={remove.isPending} onClick={() => remove.mutate(app.id, { onError })}><X className="size-3" /></Button> : null}
-                {editing ? <div className="opacity-70">{inner}</div> : isMyTools(app) ? <Button variant="ghost" className="h-auto w-full p-0" onClick={() => { setPopoverOpen(false); onLaunch?.(); if (!onDesktopOpen?.("/my-tools")) setMyToolsOpen(true); }}>{inner}</Button> : /^https?:/i.test(app.url ?? "") ? <Button asChild variant="ghost" className="h-auto w-full p-0"><a href={app.url ?? ""} target="_blank" rel="noopener noreferrer" onClick={handleOpen}>{inner}</a></Button> : <Button asChild variant="ghost" className="h-auto w-full p-0"><Link to={app.url ?? "/app"} onClick={e => { handleOpen(); if (onDesktopOpen?.(app.url ?? "/app")) e.preventDefault(); }}>{inner}</Link></Button>}
+                {editing ? <div className="opacity-70">{inner}</div> : isMyTools(app) ? <Button variant="ghost" className="h-auto w-full p-0" onClick={menuOpen}>{inner}</Button> : /^https?:/i.test(app.url ?? "") ? <Button asChild variant="ghost" className="h-auto w-full p-0"><a data-app-launch href={app.url ?? ""} target="_blank" rel="noopener noreferrer" onClick={e=>{if(isPlainLaunch(e)&&launchDesktop()){e.preventDefault();return;}handleOpen();}}>{inner}</a></Button> : <Button asChild variant="ghost" className="h-auto w-full p-0"><Link data-app-launch to={app.url ?? "/app"} onClick={e => { if(isPlainLaunch(e)&&launchDesktop()){e.preventDefault();return;}handleOpen();if(onDesktopOpen?.(app.url??'/app'))e.preventDefault(); }}>{inner}</Link></Button>}
               </div>;
               return editing ? <div key={app.id}>{entry}</div> : <DockItemMenu key={app.id} target={target} onOpen={menuOpen}>{entry}</DockItemMenu>;
             })}</div>

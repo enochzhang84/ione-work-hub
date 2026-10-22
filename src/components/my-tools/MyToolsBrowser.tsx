@@ -14,10 +14,12 @@ import { useIsAdmin, useSession } from '@/hooks/use-auth';
 import { cn } from '@/lib/utils';
 import { sourceFor } from '@/hooks/use-dock';
 import { DockItemMenu } from '@/components/desktop/DockItemMenu';
+import { useAppLauncher } from '@/hooks/use-app-launcher';
 
 export const myToolsCatalogKey = ['my-tools', 'public-catalog'] as const;
 
 export function MyToolsBrowser({ dockSelection }: { dockSelection?: {id:string;serial:number}|null } = {}) {
+  const launcher = useAppLauncher();
   const { language } = useLanguage();
   const zh = language === 'zh-CN';
   const searchStr=useRouterState({select:s=>s.location.searchStr});
@@ -59,7 +61,13 @@ export function MyToolsBrowser({ dockSelection }: { dockSelection?: {id:string;s
 
   if (open) return <ToolView item={open} zh={zh} onBack={() => setOpen(null)} />;
 
-  const pick = (i: PublicItem) => (children.get(i.id)?.length ? (setGroup(i), setTerm('')) : setOpen(i));
+  const run = (i: PublicItem) => {
+    if (!launcher) { setOpen(i); return; }
+    const r=resolveTool(i.link_url,i.external_url);
+    if(r.type==='route'||r.type==='external') { launcher.launchRoute(r.url,{name:i.title,icon:i.icon});return; }
+    launcher.launch({...sourceFor('mytool',i.id,null),name:i.title,icon:i.icon,route:'/my-tools',launchMode:'mytool',windowApp:`mytool:${i.id}`,selectionId:i.id});
+  };
+  const pick = (i: PublicItem) => children.get(i.id)?.length ? (setGroup(i),setTerm('')) : run(i);
 
   return (
     <div className="flex h-full min-h-0 flex-col">
@@ -79,14 +87,15 @@ export function MyToolsBrowser({ dockSelection }: { dockSelection?: {id:string;s
         </nav>
         <section className="min-h-0 flex-1 overflow-y-auto p-4">
           {group && !term && (
-            <div className="mb-3 flex flex-wrap items-center gap-2"><Button variant="ghost" size="sm" onClick={() => setGroup(null)}><ArrowLeft className="size-4" />{group.title}</Button>{['runtime','route','external'].includes(resolveTool(group.link_url,group.external_url).type)&&<Button variant="outline" size="sm" onClick={()=>setOpen(group)}>{zh?'打开工具':'Run tool'}</Button>}</div>
+            <div className="mb-3 flex flex-wrap items-center gap-2"><Button variant="ghost" size="sm" onClick={() => setGroup(null)}><ArrowLeft className="size-4" />{group.title}</Button>{['runtime','route','external'].includes(resolveTool(group.link_url,group.external_url).type)&&<Button variant="outline" size="sm" onClick={()=>run(group)}>{zh?'打开工具':'Run tool'}</Button>}</div>
           )}
           {list.length === 0 ? (
             <p className="py-16 text-center text-sm text-muted-foreground">{zh ? '没有找到工具' : 'No tools found'}</p>
           ) : (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
               {list.map(i => {
-                const target={...sourceFor('mytool',i.id,null),name:i.title,icon:i.icon,route:'/my-tools',launchMode:'mytool' as const,windowApp:'my-tools' as const,selectionId:i.id};
+                const isGroup=Boolean(children.get(i.id)?.length);
+                const target={...sourceFor('mytool',i.id,null),name:i.title,icon:i.icon,route:'/my-tools',launchMode:'mytool' as const,windowApp:isGroup?'my-tools' as const:`mytool:${i.id}` as const,selectionId:i.id,catalogGroup:isGroup};
                 return <DockItemMenu key={i.id} target={target} onOpen={()=>pick(i)}><Button variant="outline" type="button" onClick={() => pick(i)}
                   className="flex h-auto w-full whitespace-normal items-start gap-3 rounded-lg border border-border bg-card p-4 text-left shadow-soft transition-colors hover:bg-accent">
                   <span className="text-2xl leading-none">{i.icon ?? '🧰'}</span>

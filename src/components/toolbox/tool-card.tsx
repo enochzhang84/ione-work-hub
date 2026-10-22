@@ -18,8 +18,7 @@ export function ToolCard({
   return (
     <div className="group relative rounded-2xl border border-border bg-card p-5 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift">
       <Link
-        to="/app/tools/$slug"
-        params={{ slug: tool.slug }}
+        to={tool.route ?? `/app/tools/${tool.slug}`}
         className="block focus:outline-none"
       >
         <div className="flex items-start gap-3">

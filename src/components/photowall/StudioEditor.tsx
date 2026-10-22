@@ -8,6 +8,7 @@ import {
   Ruler, Grid2x2, Loader2, Check, AlertCircle, ChevronDown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useAppLauncher } from '@/hooks/use-app-launcher';
 import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
@@ -28,8 +29,10 @@ import { Timeline } from "./Timeline";
 
 type SaveState = "idle" | "saving" | "saved" | "error";
 
-export function StudioEditor({ initial }: { initial: PWProject }) {
+export function StudioEditor({ initial, embedded = false }: { initial: PWProject; embedded?: boolean }) {
   const navigate = useNavigate();
+  const launcher = useAppLauncher();
+  const back = () => { if (!launcher?.launchRoute('/app/tools/photo-wall')) void navigate({ to:'/app/tools/photo-wall' }); };
   const [project, setProjectRaw] = React.useState<PWProject>(initial);
   const [past, setPast] = React.useState<PWProject[]>([]);
   const [future, setFuture] = React.useState<PWProject[]>([]);
@@ -198,10 +201,10 @@ export function StudioEditor({ initial }: { initial: PWProject }) {
   return (
     <EditorCtx.Provider value={api}>
       <TooltipProvider delayDuration={200}>
-        <div className="flex h-[100dvh] flex-col overflow-hidden bg-[#0e1117]">
+        <div className={embedded ? "flex h-full min-h-0 flex-col overflow-hidden bg-background" : "flex h-[100dvh] flex-col overflow-hidden bg-background"}>
           {/* 顶部工具栏 */}
           <header className="flex h-14 shrink-0 items-center gap-3 border-b border-white/10 bg-[#12151c] px-3 text-white">
-            <Button variant="ghost" size="sm" className="gap-1 text-white/70 hover:bg-white/10 hover:text-white" onClick={() => navigate({ to: "/app/tools/photo-wall" })}>
+            <Button variant="ghost" size="sm" className="gap-1 text-white/70 hover:bg-white/10 hover:text-white" onClick={back}>
               <ChevronLeft className="h-4 w-4" /> 返回
             </Button>
             <Input
@@ -283,7 +286,7 @@ export function StudioEditor({ initial }: { initial: PWProject }) {
                   <DropdownMenuItem onClick={() => setPanel("export")}>打开导出设置…</DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
-              <IconBtn tip="关闭" onClick={() => navigate({ to: "/app/tools/photo-wall" })}><X className="h-4 w-4" /></IconBtn>
+              <IconBtn tip="关闭" onClick={back}><X className="h-4 w-4" /></IconBtn>
 
             </div>
           </header>

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { activateWindow, fitBounds, maximizeBounds, toggleMaximized, type Area, type Bounds, type DesktopApp, type DesktopWindow } from '@/lib/desktop/window-policy';
+import { activateWindow, fitBounds, maximizeBounds, toggleMaximized, type Area, type Bounds, type DesktopApp, type DesktopWindow, type AppWindowDetails } from '@/lib/desktop/window-policy';
 import { useSession } from './use-auth';
 
 export function useDesktopWindows() {
@@ -10,10 +10,10 @@ export function useDesktopWindows() {
   useEffect(() => { setWindows(ws => ws.map(w => ({ ...w, ...(w.maximized ? maximizeBounds(area) : fitBounds(w, area)) }))); }, [area]);
   useEffect(() => { setWindows([]); }, [session?.user.id]);
   const storageKey = `desktop-layout:${session?.user.id ?? 'guest'}`;
-  const open = useCallback((app: DesktopApp) => {
+  const open = useCallback((app: DesktopApp, details: AppWindowDetails = {}) => {
     let preferred: Bounds | undefined;
     try { const saved: unknown = JSON.parse(localStorage.getItem(storageKey) ?? '{}'); if (saved && typeof saved === 'object') { const v = (saved as Record<string, unknown>)[app]; if (v && typeof v === 'object' && ['x','y','width','height'].every(k => Number.isFinite((v as Record<string, unknown>)[k]))) preferred = v as Bounds; } } catch { /* non-sensitive layout is optional */ }
-    setWindows(ws => activateWindow(ws, app, area, preferred));
+    setWindows(ws => activateWindow(ws, app, area, preferred, details));
   }, [area, storageKey]);
   const focus = (id: string) => setWindows(ws => ws.map(w => ({ ...w, focused: w.windowId === id, zIndex: w.windowId === id ? Math.max(...ws.map(x => x.zIndex)) + 1 : w.zIndex })));
   const close = (id: string) => setWindows(ws => ws.filter(w => w.windowId !== id));

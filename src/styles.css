@@ -203,6 +203,7 @@
 .desktop-wallpaper.pos-top { background-position: top; }.desktop-wallpaper.pos-bottom { background-position: bottom; }.desktop-wallpaper.pos-left { background-position: left; }.desktop-wallpaper.pos-right { background-position: right; }
 .desktop-topbar { position: absolute; z-index: 100; top: 0; left: 0; right: 0; height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 18px; border-bottom: 1px solid var(--desktop-edge); background: var(--desktop-glass); }
 .desktop-search { position: absolute; top: 108px; width: min(680px, calc(100% - 40px)); left: 50%; transform: translateX(-50%); z-index: 1; }
+.desktop-search:focus-within { z-index: 90; }
 .desktop-search > div > div:first-child { background: var(--desktop-glass); backdrop-filter: blur(24px); border-color: var(--desktop-edge); }
 .desktop-window-area { position: absolute; z-index: 2; top: 60px; left: 12px; right: 12px; bottom: 102px; pointer-events: none; }
 .desktop-window { pointer-events: auto; position: absolute; display: flex; flex-direction: column; border: 1px solid var(--desktop-edge); border-radius: 12px; background: var(--background); box-shadow: var(--shadow-soft); overflow: hidden; }
