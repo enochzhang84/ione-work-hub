@@ -13,13 +13,16 @@ import { DEFAULT_QUICK_APPS, useAddQuickApp, useQuickApps, useRemoveQuickApp, us
 import { useLanguage, useT } from "@/i18n";
 import { dedupeSystemShortcuts, shortcutGroup } from "@/lib/workspace-policy";
 import { MyToolsDialog } from "@/components/my-tools/MyToolsDialog";
+import { DockItemMenu } from '@/components/desktop/DockItemMenu';
+import { sourceFor, useDock } from '@/hooks/use-dock';
 
 type PickerTab = "system_page" | "tool" | "website";
 const REQUIRED = ["resources", "my-tools", "private-drive", "templates", "ai", "favorites", "recent", "data", "settings", "gmail"];
 
-export function QuickApps({ sites, trigger, onDesktopOpen }: { sites: DirectorySite[]; trigger?: ReactNode; onDesktopOpen?: (url: string) => boolean }) {
+export function QuickApps({ sites, trigger, onDesktopOpen, inline = false, onLaunch }: { sites: DirectorySite[]; trigger?: ReactNode; onDesktopOpen?: (url: string) => boolean; inline?: boolean; onLaunch?: () => void }) {
   const t = useT();
   const { language } = useLanguage();
+  const dock = useDock();
   const zh = language === "zh-CN";
   const { data: apps = [], isLoading, isError, refetch } = useQuickApps();
   const { data: isAdmin = false } = useIsAdmin();
@@ -58,11 +61,7 @@ export function QuickApps({ sites, trigger, onDesktopOpen }: { sites: DirectoryS
   };
   const addItem = (values: Parameters<typeof add.mutate>[0]) => add.mutate(values, { onSuccess: () => { toast.success(t("wd.saved")); setPicker(null); }, onError });
   const isMyTools = (app: QuickAppRow) => app.item_type === "system_page" && ["/my-tools", "/admin/my-tools"].includes(app.url ?? "");
-  return <>
-    <MyToolsDialog open={myToolsOpen} onOpenChange={setMyToolsOpen} />
-    <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
-      <PopoverTrigger asChild>{trigger ?? <Button variant="outline" size="icon" aria-label={t("wd.quickApps")} className="rounded-full bg-card text-muted-foreground shadow-soft"><Grip /></Button>}</PopoverTrigger>
-      <PopoverContent align="end" className="z-[300] w-[352px] max-w-[calc(100vw-2rem)] rounded-2xl p-4 [letter-spacing:0]" data-quick-apps-panel>
+  const panel = <>
         <header className="flex items-center justify-between"><p className="text-sm font-semibold">{t("wd.quickApps")}</p><div className="flex gap-1">
           {editing ? <Button variant="ghost" size="sm" disabled={seed.isPending} onClick={() => seed.mutate(undefined, { onSuccess: () => toast.success(t("wd.saved")), onError })}>{t("wd.reset")}</Button> : null}
           <Button variant="ghost" size="sm" className="text-primary" onClick={() => { setEditing(v => !v); setPicker(null); }}>{t(editing ? "wd.done" : "wd.edit")}</Button>
@@ -79,13 +78,18 @@ export function QuickApps({ sites, trigger, onDesktopOpen }: { sites: DirectoryS
               </span>;
               const handleOpen = () => {
                 setPopoverOpen(false);
+                onLaunch?.();
                 const site = sites.find(s => s.source === "public" && (s.id === app.item_id || s.url === app.url));
                 if (site && app.item_type !== "system_page") track.mutate(site.id, { onError });
               };
-              return <div key={app.id} className="relative min-w-0" draggable={editing && isStored} onDragStart={() => { dragId.current = app.id; }} onDragOver={e => editing && e.preventDefault()} onDrop={() => onDrop(app)}>
+              const source = sourceFor('quick', app.id, app.url);
+              const target = dock?.targets.find(v => v.appId === source.appId) ?? { ...source, name: label(app), icon: app.icon, route: app.url, launchMode: /^https?:/i.test(app.url ?? '') ? 'external' as const : 'route' as const };
+              const menuOpen = () => { handleOpen(); if (isMyTools(app)) { if (!onDesktopOpen?.('/my-tools')) setMyToolsOpen(true); } else if (!onDesktopOpen?.(app.url ?? '/app')) dock?.open(target); };
+              const entry = <div className="relative min-w-0" draggable={editing && isStored} onDragStart={() => { dragId.current = app.id; }} onDragOver={e => editing && e.preventDefault()} onDrop={() => onDrop(app)}>
                 {editing && isStored ? <Button variant="outline" size="icon" className="absolute right-0 top-0 z-10 size-5 rounded-full" aria-label={`${label(app)} · ${t("wd.remove")}`} disabled={remove.isPending} onClick={() => remove.mutate(app.id, { onError })}><X className="size-3" /></Button> : null}
-                {editing ? <div className="opacity-70">{inner}</div> : isMyTools(app) ? <Button variant="ghost" className="h-auto w-full p-0" onClick={() => { setPopoverOpen(false); if (!onDesktopOpen?.("/my-tools")) setMyToolsOpen(true); }}>{inner}</Button> : /^https?:/i.test(app.url ?? "") ? <Button asChild variant="ghost" className="h-auto w-full p-0"><a href={app.url ?? ""} target="_blank" rel="noopener noreferrer" onClick={handleOpen}>{inner}</a></Button> : <Button asChild variant="ghost" className="h-auto w-full p-0"><Link to={app.url ?? "/app"} onClick={e => { handleOpen(); if (onDesktopOpen?.(app.url ?? "/app")) e.preventDefault(); }}>{inner}</Link></Button>}
+                {editing ? <div className="opacity-70">{inner}</div> : isMyTools(app) ? <Button variant="ghost" className="h-auto w-full p-0" onClick={() => { setPopoverOpen(false); onLaunch?.(); if (!onDesktopOpen?.("/my-tools")) setMyToolsOpen(true); }}>{inner}</Button> : /^https?:/i.test(app.url ?? "") ? <Button asChild variant="ghost" className="h-auto w-full p-0"><a href={app.url ?? ""} target="_blank" rel="noopener noreferrer" onClick={handleOpen}>{inner}</a></Button> : <Button asChild variant="ghost" className="h-auto w-full p-0"><Link to={app.url ?? "/app"} onClick={e => { handleOpen(); if (onDesktopOpen?.(app.url ?? "/app")) e.preventDefault(); }}>{inner}</Link></Button>}
               </div>;
+              return editing ? <div key={app.id}>{entry}</div> : <DockItemMenu key={app.id} target={target} onOpen={menuOpen}>{entry}</DockItemMenu>;
             })}</div>
           </section>)}
         </div>
@@ -95,9 +99,8 @@ export function QuickApps({ sites, trigger, onDesktopOpen }: { sites: DirectoryS
             <div className="mt-2 max-h-48 overflow-y-auto">{picker === "system_page" ? DEFAULT_QUICK_APPS.map(page => <PickerRow key={page.item_id} icon={<ToolIcon name={page.icon} className="size-4" />} label={zh ? page.name_zh : page.name} onSelect={() => addItem({ ...page, item_type: "system_page" })} />) : picker === "tool" ? tools.map(tool => <PickerRow key={tool.id} icon={<ToolIcon name={tool.icon} className="size-4" />} label={tool.name} onSelect={() => addItem({ item_type: "tool", item_id: tool.slug, name: tool.name, name_zh: tool.name, icon: tool.icon, url: tool.route ?? `/app/tools/${tool.slug}` })} />) : sites.map(site => <PickerRow key={site.key} icon={<SiteIcon name={site.name} url={site.url} iconUrl={site.icon_url} className="size-5 rounded-md" />} label={site.name} onSelect={() => addItem({ item_type: "website", item_id: site.id, name: site.name, name_zh: site.name, icon: site.icon_url, url: site.url })} />)}</div>
           </> : <Button variant="ghost" className="w-full text-xs text-muted-foreground" disabled={isLoading} onClick={() => setPicker("system_page")}><Plus />{t("wd.addQuickApp")}</Button>}
         </div>
-      </PopoverContent>
-    </Popover>
   </>;
+  return <><MyToolsDialog open={myToolsOpen} onOpenChange={setMyToolsOpen}/>{inline ? <div data-quick-apps-panel>{panel}</div> : <Popover open={popoverOpen} onOpenChange={setPopoverOpen}><PopoverTrigger asChild>{trigger ?? <Button variant="outline" size="icon" aria-label={t('wd.quickApps')} className="rounded-full bg-card text-muted-foreground shadow-soft"><Grip/></Button>}</PopoverTrigger><PopoverContent align="end" className="z-[300] w-[352px] max-w-[calc(100vw-2rem)] rounded-2xl p-4 [letter-spacing:0]" data-quick-apps-panel>{panel}</PopoverContent></Popover>}</>;
 }
 function PickerRow({ icon, label, onSelect }: { icon: React.ReactNode; label: string; onSelect: () => void }) {
   return <Button variant="ghost" className="h-auto w-full justify-start px-2 py-1.5 text-xs" onClick={onSelect}>{icon}<span className="truncate">{label}</span></Button>;
