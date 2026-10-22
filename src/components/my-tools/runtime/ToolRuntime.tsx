@@ -18,6 +18,7 @@ const BibleCUNP = lazy(() => import('./BibleCUNP').then(m => ({default:m.BibleCU
 const BibleKJV = lazy(() => import('./BibleKJV').then(m => ({default:m.BibleKJV})));
 const Automotive = lazy(() => import('./AutomotiveHub').then(m => ({default:m.AutomotiveHub})));
 const C1Practice = lazy(() => import('./C1Practice').then(m => ({default:m.C1Practice})));
+const C1Exam = lazy(() => import('./C1Exam').then(m => ({default:m.C1Exam})));
 const UserAgent = lazy(() => import('./UserAgentTool').then(m => ({default:m.UserAgentTool})));
 const NetworkLookup = lazy(() => import('./NetworkLookup').then(m => ({default:m.NetworkLookup})));
 
@@ -39,6 +40,7 @@ export function ToolRuntime({ kind, toolKey }: { kind: RuntimeKind; toolKey: str
       {kind === 'bible-kjv' && <BibleKJV />}
       {kind === 'automotive' && <Automotive />}
       {kind === 'c1-practice' && <C1Practice />}
+      {kind === 'c1-exam' && <C1Exam initialMode={toolKey==='hub'?'hub':toolKey==='theory'?'theory':'signs'} />}
       {kind === 'useragent' && <UserAgent />}
       {kind === 'network-lookup' && <NetworkLookup toolKey={toolKey} />}
     </Suspense>

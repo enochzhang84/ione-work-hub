@@ -2,7 +2,7 @@
 import { getConverterConfig } from '@/lib/my-tools/runtime/converters';
 import { getCalculatorConfig } from '@/lib/my-tools/runtime/calculators';
 import { IMAGE_KEYS, PDF_KEYS, CURRENCY_KEYS, TEXT_KEYS, DEV_KEYS, TIME_KEYS, SIMPLE_KEYS } from './runtime-keys';
-export type RuntimeKind = 'converter' | 'calculator' | 'text' | 'dev' | 'time' | 'simple' | 'file-hash' | 'image' | 'pdf' | 'currency' | 'bible-cuv' | 'bible-cunp' | 'bible-kjv' | 'automotive' | 'c1-practice' | 'useragent' | 'network-lookup';
+export type RuntimeKind = 'converter' | 'calculator' | 'text' | 'dev' | 'time' | 'simple' | 'file-hash' | 'image' | 'pdf' | 'currency' | 'bible-cuv' | 'bible-cunp' | 'bible-kjv' | 'automotive' | 'c1-practice' | 'c1-exam' | 'useragent' | 'network-lookup';
 export type Resolution =
   | { type: 'runtime'; kind: RuntimeKind; key: string }
   | { type: 'external'; url: string }
@@ -35,6 +35,9 @@ export function resolveTool(link: string | null, externalUrl: string | null): Re
     if(group==='net'&&key==='useragent')return {type:'runtime',kind:'useragent',key:''};
     if(group==='net'&&(key==='ip'||key==='dns'))return {type:'runtime',kind:'network-lookup',key};
     if (group === 'drive-c1-bank') return {type:'runtime',kind:'c1-practice',key:''};
+    if (group === 'drive-c1') return {type:'runtime',kind:'c1-exam',key:'theory'};
+    if (group === 'drive-c1-mock') return {type:'runtime',kind:'c1-exam',key:'hub'};
+    if (group === 'exam' && key === 'c1_signs') return {type:'runtime',kind:'c1-exam',key:'signs'};
     if (NEEDS_DATA.includes(group)) return { type: 'pending', module: group, reason: 'database', detail:'Imported exam data is staff-only. Timed exam and attempt storage are not adapted; use C1 question practice as an administrator. Permissions were not broadened.' };
     if (NEEDS_SERVICE.includes(group)) return { type: 'pending', module: group, reason: 'service', detail:group==='ai'?'Source AI runtime is not restored: protected service-denial state and safe request handling require an authorized adapter; source-only configurations are not working services.':'Source network lookup endpoint is absent; no unrestricted proxy was created.' };
     if (group === 'solution-builder') return {type:'pending',module:group,reason:'database',detail:'Products and rules are imported with staff-only access; the source solution save/share tables and frontend adapters are absent.'};

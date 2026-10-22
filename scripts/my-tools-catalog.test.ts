@@ -19,7 +19,7 @@ describe('front-end My Tools catalog', () => {
   test('admin-only fields are not returned', () => expect(Object.keys(out.items[0]!)).not.toContain('content'));
   test('ported keys run in-window; unported keys report pending', () => {
     expect(resolveTool('app:converter:length-m', null)).toEqual({ type: 'runtime', kind: 'converter', key: 'length-m' });
-    expect(resolveTool('app:drive-c1', null)).toMatchObject({ type: 'pending', reason: 'database' });
+    expect(resolveTool('app:drive-c1', null)).toMatchObject({ type: 'runtime', kind: 'c1-exam', key: 'theory' });
     expect(resolveTool(null, 'http://insecure.example')).toEqual({ type: 'none' });
   });
 });

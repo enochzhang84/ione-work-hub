@@ -1,5 +1,11 @@
 # My tools migration
 
+# V1.4-C/C1 exam restoration
+- [ ] Audit archived exam rules, real bank/settings, current authentication and unchanged RLS.
+- [ ] Restore embedded C1 bank selection, real questions, navigation, countdown, submit/auto-submit, scoring and wrong-answer review for the current authorized administrator.
+- [ ] Verify administrator exam flow, anonymous denial, original catalog/Pro controls and regression tests.
+- [ ] Report original persistence mechanism and propose any new score storage or permission changes without applying them.
+
 - [x] Inspect actual source and enumerate 19 verified real candidates; no uploaded attachment was available.
 - [x] Preserve /admin/tools enabled/Pro behavior; add isolated /admin/my-tools with source directory workbench, module reviews and single/batch exports.
 - [x] Integrate current admin access, shared components and Quick Apps shortcut without schema changes.

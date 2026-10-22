@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,8 +8,11 @@ import { LanguageSwitch } from "@/components/toolbox/language-switch";
 import { useT } from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
+import { examReturnPath } from '@/lib/my-tools/exam-entry';
+import { useSession } from '@/hooks/use-auth';
 
 export const Route = createFileRoute("/login")({
+  validateSearch: (search: { returnTo?: unknown }): {returnTo?: '/my-tools/c1-exam' | '/app'} => ({ returnTo: examReturnPath(search.returnTo) }),
   head: () => ({
     meta: [
       { title: "Sign in — ioneApps Toolbox" },
@@ -32,6 +35,11 @@ function LoginPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const returnTo = examReturnPath(Route.useSearch().returnTo);
+  const session = useSession();
+  useEffect(() => {
+    if (returnTo === '/my-tools/c1-exam' && session.data) void navigate({to:returnTo,replace:true});
+  }, [returnTo,session.data,navigate]);
 
   const signIn = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -42,19 +50,19 @@ function LoginPage() {
       toast.error(error.message);
       return;
     }
-    navigate({ to: "/app" });
+    navigate({ to: returnTo });
   };
 
   const google = async () => {
     const result = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: window.location.origin,
+      redirect_uri: returnTo === '/my-tools/c1-exam' ? `${window.location.origin}/my-tools/c1-exam` : window.location.origin,
     });
     if (result.error) {
       toast.error(t("auth.googleFailed"));
       return;
     }
     if (result.redirected) return;
-    navigate({ to: "/app" });
+    navigate({ to: returnTo });
   };
 
   const forgot = async () => {
