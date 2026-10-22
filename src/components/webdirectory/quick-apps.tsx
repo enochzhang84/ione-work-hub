@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Grip, Plus, X } from "lucide-react";
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { SiteIcon } from "./site-icon";
 import { ToolIcon } from "@/components/toolbox/icon";
@@ -17,7 +17,7 @@ import { MyToolsDialog } from "@/components/my-tools/MyToolsDialog";
 type PickerTab = "system_page" | "tool" | "website";
 const REQUIRED = ["resources", "my-tools", "private-drive", "templates", "ai", "favorites", "recent", "data", "settings", "gmail"];
 
-export function QuickApps({ sites }: { sites: DirectorySite[] }) {
+export function QuickApps({ sites, trigger, onDesktopOpen }: { sites: DirectorySite[]; trigger?: ReactNode; onDesktopOpen?: (url: string) => boolean }) {
   const t = useT();
   const { language } = useLanguage();
   const zh = language === "zh-CN";
@@ -61,8 +61,8 @@ export function QuickApps({ sites }: { sites: DirectorySite[] }) {
   return <>
     <MyToolsDialog open={myToolsOpen} onOpenChange={setMyToolsOpen} />
     <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
-      <PopoverTrigger asChild><Button variant="outline" size="icon" aria-label={t("wd.quickApps")} className="rounded-full bg-card text-muted-foreground shadow-soft"><Grip /></Button></PopoverTrigger>
-      <PopoverContent align="end" className="w-[352px] max-w-[calc(100vw-2rem)] rounded-2xl p-4 [letter-spacing:0]">
+      <PopoverTrigger asChild>{trigger ?? <Button variant="outline" size="icon" aria-label={t("wd.quickApps")} className="rounded-full bg-card text-muted-foreground shadow-soft"><Grip /></Button>}</PopoverTrigger>
+      <PopoverContent align="end" className="z-[300] w-[352px] max-w-[calc(100vw-2rem)] rounded-2xl p-4 [letter-spacing:0]" data-quick-apps-panel>
         <header className="flex items-center justify-between"><p className="text-sm font-semibold">{t("wd.quickApps")}</p><div className="flex gap-1">
           {editing ? <Button variant="ghost" size="sm" disabled={seed.isPending} onClick={() => seed.mutate(undefined, { onSuccess: () => toast.success(t("wd.saved")), onError })}>{t("wd.reset")}</Button> : null}
           <Button variant="ghost" size="sm" className="text-primary" onClick={() => { setEditing(v => !v); setPicker(null); }}>{t(editing ? "wd.done" : "wd.edit")}</Button>
@@ -84,7 +84,7 @@ export function QuickApps({ sites }: { sites: DirectorySite[] }) {
               };
               return <div key={app.id} className="relative min-w-0" draggable={editing && isStored} onDragStart={() => { dragId.current = app.id; }} onDragOver={e => editing && e.preventDefault()} onDrop={() => onDrop(app)}>
                 {editing && isStored ? <Button variant="outline" size="icon" className="absolute right-0 top-0 z-10 size-5 rounded-full" aria-label={`${label(app)} · ${t("wd.remove")}`} disabled={remove.isPending} onClick={() => remove.mutate(app.id, { onError })}><X className="size-3" /></Button> : null}
-                {editing ? <div className="opacity-70">{inner}</div> : isMyTools(app) ? <Button variant="ghost" className="h-auto w-full p-0" onClick={() => { setPopoverOpen(false); setMyToolsOpen(true); }}>{inner}</Button> : /^https?:/i.test(app.url ?? "") ? <Button asChild variant="ghost" className="h-auto w-full p-0"><a href={app.url ?? ""} target="_blank" rel="noopener noreferrer" onClick={handleOpen}>{inner}</a></Button> : <Button asChild variant="ghost" className="h-auto w-full p-0"><Link to={app.url ?? "/app"} onClick={handleOpen}>{inner}</Link></Button>}
+                {editing ? <div className="opacity-70">{inner}</div> : isMyTools(app) ? <Button variant="ghost" className="h-auto w-full p-0" onClick={() => { setPopoverOpen(false); if (!onDesktopOpen?.("/my-tools")) setMyToolsOpen(true); }}>{inner}</Button> : /^https?:/i.test(app.url ?? "") ? <Button asChild variant="ghost" className="h-auto w-full p-0"><a href={app.url ?? ""} target="_blank" rel="noopener noreferrer" onClick={handleOpen}>{inner}</a></Button> : <Button asChild variant="ghost" className="h-auto w-full p-0"><Link to={app.url ?? "/app"} onClick={e => { handleOpen(); if (onDesktopOpen?.(app.url ?? "/app")) e.preventDefault(); }}>{inner}</Link></Button>}
               </div>;
             })}</div>
           </section>)}

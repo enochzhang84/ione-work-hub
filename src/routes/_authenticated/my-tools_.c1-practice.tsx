@@ -1,0 +1,5 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { Button } from '@/components/ui/button';
+import { C1Practice } from '@/components/my-tools/runtime/C1Practice';
+export const Route=createFileRoute('/_authenticated/my-tools_/c1-practice')({head:()=>({meta:[{title:'C1 Practice — ioneApps My Tools'},{name:'description',content:'Practice the migrated C1 question bank with existing staff access and server-checked answers.'},{property:'og:title',content:'C1 Practice — ioneApps My Tools'},{property:'og:description',content:'Migrated C1 question practice with existing staff access.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary'}]}),component:C1Page});
+function C1Page(){return <main><div className="border-b border-border p-3"><Button asChild variant="ghost"><Link to="/my-tools">← 我的工具 / My Tools</Link></Button></div><C1Practice/></main>;}

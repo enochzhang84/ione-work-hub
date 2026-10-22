@@ -1,0 +1,5 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { Button } from '@/components/ui/button';
+import { NetworkBuilder } from '@/components/my-tools/runtime/NetworkBuilder';
+export const Route=createFileRoute('/_authenticated/my-tools_/network-builder')({head:()=>({meta:[{title:'Home Network Planner — ioneApps My Tools'},{name:'description',content:'Plan a home network with imported equipment and original Mesh and PoE calculations under existing staff access.'},{property:'og:title',content:'Home Network Planner — ioneApps My Tools'},{property:'og:description',content:'Imported network hardware and original capacity and compatibility calculations.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary'}]}),component:NetworkPage});
+function NetworkPage(){return <main className="mx-auto max-w-6xl p-5"><Button asChild variant="outline" size="sm"><Link to="/my-tools">← My Tools</Link></Button><NetworkBuilder/></main>;}

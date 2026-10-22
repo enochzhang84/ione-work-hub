@@ -13,7 +13,7 @@ import { useFavorites, useRecents, useToggleFavorite, useTools, useTrackUsage } 
 import { useLanguage, useT } from "@/i18n";
 import { sortUsage } from "@/lib/workspace-policy";
 
-export function SoftwareWorkspace() {
+export function SoftwareWorkspace({ view }: { view?: "common" | "favorites" | "recent" }) {
   const navigate = useNavigate();
   const trackTool = useTrackUsage();
   const t = useT();
@@ -91,17 +91,17 @@ export function SoftwareWorkspace() {
 
   return <>
     {failed ? <div role="alert" className="mb-5 flex items-center gap-3 text-sm text-destructive">{t("work.loadError")}<Button variant="outline" size="sm" onClick={() => queries.forEach(q => { void q.refetch(); })}>{t("work.retry")}</Button></div> : null}
-    <div className="software-workspace" aria-busy={busy}>
-      <Column title={t("work.common")} icon={<LayoutGrid className="size-4" />} count={commonSites.length}>
+    <div className={view ? "software-workspace-single" : "software-workspace"} aria-busy={busy}>
+      {(!view || view === "common") && <Column title={t("work.common")} icon={<LayoutGrid className="size-4" />} count={commonSites.length}>
         {busy ? <Empty icon={<LayoutGrid />} text={t("common.loading")} /> : commonSites.length ? <div className="space-y-5">{[...categories.map(c => ({ id: c.id as string | null, name: c.name })), { id: null, name: t("wd.uncategorized") }].map(category => {
           const group = commonSites.filter(s => category.id === null ? !categories.some(c => c.id === s.category_id) : s.category_id === category.id);
           return group.length ? <section key={category.id ?? "none"}><h3 className="mb-2 text-xs font-medium text-muted-foreground">{category.name}</h3><div className="software-grid">{group.map(renderSite)}</div></section> : null;
         })}</div> : <Empty icon={<LayoutGrid />} text={t("work.emptyCommon")} link={<Link to="/app/resources" className="text-xs text-primary">{t("nav.resources")}</Link>} />}
-      </Column>
-      <Column title={t("wd.favorites")} icon={<Star className="size-4" />} count={favoriteSites.length + favoriteTools.length}>
+      </Column>}
+      {(!view || view === "favorites") && <Column title={t("wd.favorites")} icon={<Star className="size-4" />} count={favoriteSites.length + favoriteTools.length}>
         {busy ? <Empty icon={<Star />} text={t("common.loading")} /> : favoriteSites.length || favoriteTools.length ? <div className="software-grid">{favoriteSites.map(renderSite)}{favoriteTools.map(tool => <LaunchTile key={tool.slug} name={tool.name} href={`/app/tools/${tool.slug}`} icon={<span className="flex size-12 items-center justify-center rounded-xl bg-accent"><ToolIcon name={tool.icon} className="size-5" /></span>} actions={[{ label: t("wd.open"), run: () => { trackTool.mutate(tool.slug, { onError }); navigate({ to: "/app/tools/$slug", params: { slug: tool.slug } }); } }, { label: t("wd.removeFav"), run: () => toolFavorite.mutate({ slug: tool.slug, isFavorite: true }, { onError }) }]} />)}</div> : <Empty icon={<Star />} text={t("wd.noFavorites")} />}
-      </Column>
-      <Column title={t("nav.recent")} icon={<Clock className="size-4" />} count={recentRows.length}>
+      </Column>}
+      {(!view || view === "recent") && <Column title={t("nav.recent")} icon={<Clock className="size-4" />} count={recentRows.length}>
         <div className="mb-4 flex gap-1 rounded-lg bg-muted/60 p-1" role="group" aria-label={t("nav.recent")}>
           {(["recent", "frequency"] as const).map(mode => <Button key={mode} size="sm" variant={sort === mode ? "secondary" : "ghost"} aria-pressed={sort === mode} onClick={() => setSort(mode)} className="min-w-0 flex-1 px-1 text-[11px]">{t(mode === "recent" ? "work.recent" : "work.frequency")}</Button>)}
         </div>
@@ -110,7 +110,7 @@ export function SoftwareWorkspace() {
             {row.icon}<span className="min-w-0 flex-1"><span className="block truncate text-xs font-medium">{row.name}</span><span className="mt-1 flex flex-wrap gap-x-2 text-[10px] font-normal text-muted-foreground"><span title={row.site ? undefined : t("work.historyUnknown")}>{row.count === null ? "—" : t("work.opens", { n: row.count })}</span><time dateTime={row.at} title={new Date(row.at).toLocaleString(language)}>{timeAgo(row.at)}</time></span></span>
           </Link></Button>
         </li>)}</ul> : <Empty icon={<Clock />} text={t("wd.noRecent")} />}
-      </Column>
+      </Column>}
     </div>
   </>;
 }

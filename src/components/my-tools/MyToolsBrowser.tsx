@@ -1,14 +1,16 @@
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
-import { ArrowLeft, ExternalLink, Search, Clock } from 'lucide-react';
+import { ArrowLeft, Search, Clock } from 'lucide-react';
 import { getMyToolsCatalog } from '@/lib/my-tools/catalog.functions';
 import type { PublicItem } from '@/lib/my-tools/catalog-policy';
+import { MyToolsRuntime } from './MyToolsRuntime';
 import { resolveTool } from './runtime/resolve';
-import { ToolRuntime } from './runtime/ToolRuntime';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/i18n';
+import { Link } from '@tanstack/react-router';
+import { useIsAdmin } from '@/hooks/use-auth';
 import { cn } from '@/lib/utils';
 
 export const myToolsCatalogKey = ['my-tools', 'public-catalog'] as const;
@@ -16,6 +18,7 @@ export const myToolsCatalogKey = ['my-tools', 'public-catalog'] as const;
 export function MyToolsBrowser() {
   const { language } = useLanguage();
   const zh = language === 'zh-CN';
+  const {data:admin=false}=useIsAdmin();
   const fetchCatalog = useServerFn(getMyToolsCatalog);
   const q = useQuery({ queryKey: myToolsCatalogKey, queryFn: () => fetchCatalog(), staleTime: 60_000 });
   const [cat, setCat] = useState<string | null>(null);
@@ -53,34 +56,35 @@ export function MyToolsBrowser() {
         <Search className="pointer-events-none absolute left-6 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input value={term} onChange={e => setTerm(e.target.value)} placeholder={zh ? '搜索工具' : 'Search tools'} className="h-10 rounded-full pl-10" aria-label={zh ? '搜索工具' : 'Search tools'} />
       </div>
+      {admin&&<div className="flex flex-wrap gap-2 border-b border-border px-3 py-2"><Button asChild variant="outline" size="sm"><Link to="/my-tools/c1-practice">{zh?'C1 题库练习':'C1 practice'}</Link></Button><Button asChild variant="outline" size="sm"><Link to="/my-tools/pc-builder">{zh?'电脑装机配置器':'PC builder'}</Link></Button><Button asChild variant="outline" size="sm"><Link to="/my-tools/nas-builder">{zh?'NAS 配置器':'NAS builder'}</Link></Button><Button asChild variant="outline" size="sm"><Link to="/my-tools/network-builder">{zh?'家庭网络规划器':'Network planner'}</Link></Button></div>}
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
         <nav className="flex shrink-0 gap-1 overflow-x-auto border-b border-border p-2 md:w-56 md:flex-col md:overflow-y-auto md:border-b-0 md:border-r">
           {data.categories.map(c => (
-            <button key={c.id} type="button" onClick={() => { setCat(c.id); setGroup(null); setTerm(''); }}
-              className={cn('flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-accent', activeCat === c.id && !term && 'bg-accent font-medium')}>
+            <Button variant="ghost" key={c.id} type="button" onClick={() => { setCat(c.id); setGroup(null); setTerm(''); }}
+              className={cn('flex h-auto shrink-0 justify-start items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-accent', activeCat === c.id && !term && 'bg-accent font-medium')}>
               <span>{c.icon}</span><span className="truncate">{c.title}</span>
-            </button>
+            </Button>
           ))}
         </nav>
         <section className="min-h-0 flex-1 overflow-y-auto p-4">
           {group && !term && (
-            <Button variant="ghost" size="sm" className="mb-3" onClick={() => setGroup(null)}><ArrowLeft className="size-4" />{group.title}</Button>
+            <div className="mb-3 flex flex-wrap items-center gap-2"><Button variant="ghost" size="sm" onClick={() => setGroup(null)}><ArrowLeft className="size-4" />{group.title}</Button>{['runtime','route','external'].includes(resolveTool(group.link_url,group.external_url).type)&&<Button variant="outline" size="sm" onClick={()=>setOpen(group)}>{zh?'打开工具':'Run tool'}</Button>}</div>
           )}
           {list.length === 0 ? (
             <p className="py-16 text-center text-sm text-muted-foreground">{zh ? '没有找到工具' : 'No tools found'}</p>
           ) : (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
               {list.map(i => (
-                <button key={i.id} type="button" onClick={() => pick(i)}
-                  className="flex items-start gap-3 rounded-xl border border-border bg-card p-4 text-left shadow-soft transition-colors hover:bg-accent">
+                <Button variant="outline" key={i.id} type="button" onClick={() => pick(i)}
+                  className="flex h-auto whitespace-normal items-start gap-3 rounded-lg border border-border bg-card p-4 text-left shadow-soft transition-colors hover:bg-accent">
                   <span className="text-2xl leading-none">{i.icon ?? '🧰'}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-medium">{i.title}</span>
                     {(i.subtitle || i.description) && <span className="mt-0.5 line-clamp-2 block text-xs text-muted-foreground">{i.subtitle ?? i.description}</span>}
                     {i.status === 'developing' && <span className="mt-1 inline-flex items-center gap-1 text-[11px] text-muted-foreground"><Clock className="size-3" />{zh ? '开发中' : 'In development'}</span>}
-                    {children.get(i.id)?.length ? <span className="mt-1 block text-[11px] text-muted-foreground">{children.get(i.id)!.length} {zh ? '个子工具' : 'sub-tools'}</span> : null}
+                    {children.get(i.id)?.length ? <span className="mt-1 block text-[11px] text-muted-foreground">{children.get(i.id)?.length ?? 0} {zh ? '个子工具' : 'sub-tools'}</span> : null}
                   </span>
-                </button>
+                </Button>
               ))}
             </div>
           )}
@@ -91,7 +95,6 @@ export function MyToolsBrowser() {
 }
 
 function ToolView({ item, zh, onBack }: { item: PublicItem; zh: boolean; onBack: () => void }) {
-  const r = resolveTool(item.link_url, item.external_url);
   return (
     <div className="flex h-full min-h-0 flex-col">
       <div className="flex items-center gap-2 border-b border-border p-3">
@@ -99,21 +102,8 @@ function ToolView({ item, zh, onBack }: { item: PublicItem; zh: boolean; onBack:
         <span className="truncate text-sm font-medium">{item.icon} {item.title}</span>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto p-4">
-        {r.type === 'runtime' && <ToolRuntime kind={r.kind} toolKey={r.key} />}
-        {r.type === 'external' && (
-          <div className="py-16 text-center"><Button asChild><a href={r.url} target="_blank" rel="noopener noreferrer"><ExternalLink className="size-4" />{zh ? '打开外部网站' : 'Open website'}</a></Button></div>
-        )}
-        {r.type === 'pending' && (
-          <div className="mx-auto max-w-md py-16 text-center text-sm text-muted-foreground">
-            <p className="font-medium text-foreground">{zh ? '此工具尚未完成迁移' : 'This tool has not been migrated yet'}</p>
-            <p className="mt-2">
-              {r.reason === 'database' && (zh ? `模块「${r.module}」需要的数据已导入，但使用界面还未接入。` : `Data for module "${r.module}" is imported, but its interface is not connected yet.`)}
-              {r.reason === 'service' && (zh ? `模块「${r.module}」需要外部服务配置，尚未启用。` : `Module "${r.module}" needs an external service that is not enabled yet.`)}
-              {r.reason === 'module' && (zh ? `模块「${r.module}」需要额外依赖，尚未安装。` : `Module "${r.module}" needs extra dependencies that are not installed yet.`)}
-            </p>
-          </div>
-        )}
-        {r.type === 'none' && <p className="py-16 text-center text-sm text-muted-foreground">{zh ? '此工具还没有配置使用方式。' : 'This tool has no usage configured yet.'}</p>}
+        <MyToolsRuntime item={item} zh={zh} />
+
       </div>
     </div>
   );
