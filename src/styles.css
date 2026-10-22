@@ -216,7 +216,10 @@
 .desktop-window-content { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
 .desktop-resizer { position: absolute; right: 0; bottom: 0; padding: 4px; cursor: nwse-resize; touch-action: none; color: var(--muted-foreground); }
 .desktop-dock { position: absolute; z-index: 100; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 12px 15px 18px; border-radius: 22px; background: var(--desktop-glass); border: 1px solid var(--desktop-edge); box-shadow: var(--desktop-shadow); max-width: calc(100% - 20px); }
-.dock-app-strip { display:flex; align-items:center; gap:12px; min-width:0; overflow-x:auto; padding:6px 3px 12px; margin:-6px -3px -12px; scrollbar-width:thin; }
+.dock-app-strip { display:flex; align-items:center; gap:12px; min-width:0; overflow-x:auto; padding:6px 3px 12px; margin:-6px -3px -12px; scrollbar-width:none; -ms-overflow-style:none; overscroll-behavior-x:contain; }
+.dock-app-strip::-webkit-scrollbar { display:none; width:0; height:0; }
+.dock-menu { background: color-mix(in oklab, var(--popover) 82%, transparent); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); border-radius: 12px; box-shadow: var(--desktop-shadow); min-width: 13rem; }
+.dock-menu [role=menuitem] { border-radius: 7px; }
 .dock-item { position:relative; flex-shrink:0; }
 .dock-separator { flex-shrink:0; width:1px; height:34px; background:var(--border); }
 .dock-item-more { position:absolute; top:-5px; right:-5px; width:18px; height:18px; border-radius:50%; background:var(--card); color:var(--muted-foreground); opacity:0; }
