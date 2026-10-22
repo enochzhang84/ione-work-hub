@@ -1,0 +1,5 @@
+CREATE POLICY "own wallpapers read" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'wallpapers' AND (storage.foldername(name))[1] = auth.uid()::text);
+CREATE POLICY "own wallpapers insert" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'wallpapers' AND (storage.foldername(name))[1] = auth.uid()::text AND lower(storage.extension(name)) IN ('jpg','jpeg','png','webp'));
+CREATE POLICY "own wallpapers delete" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'wallpapers' AND (storage.foldername(name))[1] = auth.uid()::text);
+CREATE POLICY "own avatar insert" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'avatars' AND (storage.foldername(name))[1] = auth.uid()::text AND lower(storage.extension(name)) IN ('jpg','jpeg','png','webp'));
+CREATE POLICY "own avatar delete" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'avatars' AND (storage.foldername(name))[1] = auth.uid()::text);
