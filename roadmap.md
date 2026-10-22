@@ -25,10 +25,17 @@
 - [ ] Repair CMS metadata-preservation risk and determine authoritative missing metadata — deferred by V1.4-B prohibition on modifying migrated records; never guess identifiers or re-import data.
 
 # V1.4-B runtime restoration and Desktop V2.0-A
-- [ ] Inspect 19 real source modules and 228 entries; preserve existing catalogs, migrated records, permissions and source snapshots.
-- [ ] Introduce unified lazy runtime registry with genuine component, route, URL and dependency dispatch; port runnable source modules and adapt existing data reads.
-- [ ] Verify each module/entry and provide truthful runtime status inventory; disclose credentials/schema/permission blockers without bypassing them.
-- [ ] Replace home three-column display with wallpaper, local clock/weather, search, exact eight-icon Dock and reusable application windows.
-- [ ] Implement single-instance window focus, drag, resize, minimize, maximize/restore, bounds correction and desktop context menus.
-- [ ] Implement owner-scoped wallpaper/theme/language/Dock preferences; use existing authorized image storage only, no simulated cloud drive.
-- [ ] Test real runtime flows, preserved administration, desktop/mobile windows and persisted preferences; deliver accurate reports and remaining blockers.
+- [x] Inspect 19 real source modules and classify all 228 entries without changing catalogs, migrated records, permissions or source snapshots.
+- [x] Introduce unified lazy runtime dispatch and real source/data adapters; verify 19 distinct catalog keys and three administrator-only builder routes, not all 166 dispatchable entries.
+- [x] Produce per-entry and per-module status inventory; distinguish input/output verification from untested dispatch and missing prerequisites.
+- [x] Replace home three-column display with wallpaper, local clock/real selected-city weather, existing search, exact eight-icon Dock and shared application windows.
+- [x] Verify single-instance focus, drag, resize, minimize, maximize/restore, visible bounds, desktop/Dock menus and desktop/tablet/mobile presentation.
+- [x] Implement owner-scoped built-in wallpaper/fit/theme/city/Dock preferences and per-user non-sensitive default window geometry; preserve the existing language system.
+- [x] Verify real runtime flows, independent administration/Quick Apps paths, anonymous redirects, persisted wallpaper and 61 regression tests; deliver scoped acceptance reports.
+- [ ] Complete source AI tools — blocked on an authorized fail-closed service adapter and source/catalog configuration reconciliation; no model or permission substitution.
+- [ ] Complete timed C1/A-B exams and durable attempts/practice history — blocked on missing target attempt schema/service and authorization; imported questions remain staff-only.
+- [ ] Complete solution save/share/full-solution and migrated Photo Wall — blocked on missing authorized target schema/storage/services; existing workspace Photo Wall remains independent.
+- [ ] Complete remaining source network probes — blocked on a safe authorized fixed-service integration; arbitrary host/port/header proxy remains prohibited.
+- [ ] Enable wallpaper upload/private-drive file operations — blocked on absent authorized storage/module; no buckets, file tables or simulated operations added.
+
+Acceptance limits: 166 runtime mappings are not 166 verified tools; all untested keys remain explicitly unverified in the delivery inventory. Desktop retains standalone routes and default geometry, not open-window/session state across refresh/back/forward. Previously missing CMS source/batch metadata is reported but not repaired under the prohibition on editing migrated records.
