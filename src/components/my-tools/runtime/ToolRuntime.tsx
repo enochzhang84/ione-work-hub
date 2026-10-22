@@ -19,6 +19,7 @@ const BibleKJV = lazy(() => import('./BibleKJV').then(m => ({default:m.BibleKJV}
 const Automotive = lazy(() => import('./AutomotiveHub').then(m => ({default:m.AutomotiveHub})));
 const C1Practice = lazy(() => import('./C1Practice').then(m => ({default:m.C1Practice})));
 const UserAgent = lazy(() => import('./UserAgentTool').then(m => ({default:m.UserAgentTool})));
+const NetworkLookup = lazy(() => import('./NetworkLookup').then(m => ({default:m.NetworkLookup})));
 
 export function ToolRuntime({ kind, toolKey }: { kind: RuntimeKind; toolKey: string }) {
   return (
@@ -39,6 +40,7 @@ export function ToolRuntime({ kind, toolKey }: { kind: RuntimeKind; toolKey: str
       {kind === 'automotive' && <Automotive />}
       {kind === 'c1-practice' && <C1Practice />}
       {kind === 'useragent' && <UserAgent />}
+      {kind === 'network-lookup' && <NetworkLookup toolKey={toolKey} />}
     </Suspense>
   );
 }

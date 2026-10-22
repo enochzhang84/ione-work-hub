@@ -2,7 +2,7 @@
 import { getConverterConfig } from '@/lib/my-tools/runtime/converters';
 import { getCalculatorConfig } from '@/lib/my-tools/runtime/calculators';
 import { IMAGE_KEYS, PDF_KEYS, CURRENCY_KEYS, TEXT_KEYS, DEV_KEYS, TIME_KEYS, SIMPLE_KEYS } from './runtime-keys';
-export type RuntimeKind = 'converter' | 'calculator' | 'text' | 'dev' | 'time' | 'simple' | 'file-hash' | 'image' | 'pdf' | 'currency' | 'bible-cuv' | 'bible-cunp' | 'bible-kjv' | 'automotive' | 'c1-practice' | 'useragent';
+export type RuntimeKind = 'converter' | 'calculator' | 'text' | 'dev' | 'time' | 'simple' | 'file-hash' | 'image' | 'pdf' | 'currency' | 'bible-cuv' | 'bible-cunp' | 'bible-kjv' | 'automotive' | 'c1-practice' | 'useragent' | 'network-lookup';
 export type Resolution =
   | { type: 'runtime'; kind: RuntimeKind; key: string }
   | { type: 'external'; url: string }
@@ -33,6 +33,7 @@ export function resolveTool(link: string | null, externalUrl: string | null): Re
       return { type: 'runtime', kind: group as RuntimeKind, key };
     }
     if(group==='net'&&key==='useragent')return {type:'runtime',kind:'useragent',key:''};
+    if(group==='net'&&(key==='ip'||key==='dns'))return {type:'runtime',kind:'network-lookup',key};
     if (group === 'drive-c1-bank') return {type:'runtime',kind:'c1-practice',key:''};
     if (NEEDS_DATA.includes(group)) return { type: 'pending', module: group, reason: 'database', detail:'Imported exam data is staff-only. Timed exam and attempt storage are not adapted; use C1 question practice as an administrator. Permissions were not broadened.' };
     if (NEEDS_SERVICE.includes(group)) return { type: 'pending', module: group, reason: 'service', detail:group==='ai'?'Source AI runtime is not restored: protected service-denial state and safe request handling require an authorized adapter; source-only configurations are not working services.':'Source network lookup endpoint is absent; no unrestricted proxy was created.' };
