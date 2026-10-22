@@ -19,7 +19,10 @@ export function useDesktopPreferences() {
     const fields = { ...old, ...desktopPreferences({ ...desktopPreferences(old), ...patch }) };
     const { error } = current ? await supabase.from('user_data').update({ fields }).eq('id', current.id).eq('user_id', userId).eq('kind', DESKTOP_KIND) : await supabase.from('user_data').insert({ user_id: userId, kind: DESKTOP_KIND, title: 'Desktop preferences', fields });
     if (error) throw error;
-  }, onSuccess: () => qc.invalidateQueries({ queryKey: ['desktop-preferences'] }) });
+  }, onMutate: patch => {
+    // Optimistic: desktop updates instantly; the refetch reconciles afterwards.
+    qc.setQueryData(['desktop-preferences', userId], (prev: { id: string; fields: unknown } | null | undefined) => { const f = prev?.fields && typeof prev.fields === 'object' ? prev.fields as Record<string, unknown> : {}; return { id: prev?.id ?? '', fields: { ...f, ...patch } }; });
+  }, onSettled: () => qc.invalidateQueries({ queryKey: ['desktop-preferences'] }) });
   const saveDock = useMutation({ scope: { id: 'desktop-preferences' }, mutationFn: async (pins: DockPin[]) => {
     if (!userId) throw new Error('Not signed in');
     const { data: current, error: readError } = await supabase.from('user_data').select('id,fields').eq('user_id', userId).eq('kind', DESKTOP_KIND).order('created_at').limit(1).maybeSingle();
