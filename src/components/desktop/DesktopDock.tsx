@@ -29,7 +29,7 @@ export function DesktopDock({ manager:m, sites, preferences:p, onOpenUrl }: { ma
   const dataActions=(target:DockTarget)=>{
     const out:{label:string;run:()=>void;disabled:boolean;sep?:boolean}[]=[];
     const site=target.source==='site'?sites.find(s=>s.key===target.id):target.launchMode==='external'?sites.find(s=>s.url===target.route):undefined;
-    if(site){const inCommon=common.keys.has(site.key);out.push({label:inCommon?(zh?'从常用软件移除':'Remove from Common Software'):(zh?'添加到常用软件':'Add to Common Software'),run:()=>setCommon.mutate({site,added:!inCommon},{onError:fail}),disabled:setCommon.isPending,sep:true});
+    if(site){const inCommon=common.keys.includes(site.key);out.push({label:inCommon?(zh?'从常用软件移除':'Remove from Common Software'):(zh?'添加到常用软件':'Add to Common Software'),run:()=>setCommon.mutate({site,added:!inCommon},{onError:fail}),disabled:setCommon.isPending,sep:true});
       if(site.source==='public'){const fav=(resFav.data??[]).includes(site.id);out.push({label:fav?(zh?'从收藏夹移除':'Remove from Favorites'):(zh?'添加到收藏夹':'Add to Favorites'),run:()=>toggleRes.mutate({id:site.id,isFavorite:fav},{onError:fail}),disabled:toggleRes.isPending});}}
     else if(target.source==='tool'){const fav=(toolFav.data??[]).includes(target.id);out.push({label:fav?(zh?'从收藏夹移除':'Remove from Favorites'):(zh?'添加到收藏夹':'Add to Favorites'),run:()=>toggleTool.mutate({slug:target.id,isFavorite:fav},{onError:fail}),disabled:toggleTool.isPending,sep:true});}
     return out;
