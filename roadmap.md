@@ -1,9 +1,11 @@
 # My tools migration
 
 # V1.6-A AI desktop assistant phase one
-- [x] Read the supplied requirements and confirm that the uploaded file ends in section five at the incomplete “- 切”.
-- [ ] Obtain the complete remaining requirements before choosing conversation persistence, the third entrance, service scope or any database changes — blocked on the missing document remainder.
-- [ ] Inspect and reuse the existing AI entry, authentication, AppLauncher, WindowManager and desktop controls; implement and verify only the complete authorized phase-one scope.
+- [x] Receive the complete replacement requirements: threaded account-owned database history, Dock/window, top-bar panel, explicit central-search AI mode and AI settings.
+- [x] Inspect current AI, auth, existing AI history schema and shared desktop entries: current reply is fixed; ai_history has zero rows and no conversation identifiers; existing secure AI credential and default model listing are available.
+- [ ] Obtain approval for the minimal database/service plan before applying schema or functional changes — waiting on scoped plan approval.
+- [ ] Implement shared authenticated real streaming AI, persistent conversations, three synchronized entrances, settings and future registry types; preserve all existing business data and auth.
+- [ ] Verify live replies/follow-up, streaming/Stop, two-thread reload isolation, three-entry state, anonymous denial, safe errors, desktop/mobile and existing flows; report remaining blockers and stop at V1.6-A.
 
 # V1.5-B unified desktop app launching
 - [x] Inspect all eight launch sources and generate the real 228-row source inventory separately from the existing 201-row public tools catalog and deduplicated launch references.
