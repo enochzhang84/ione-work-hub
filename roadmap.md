@@ -1,5 +1,10 @@
 # My tools migration
 
+# V1.6-A AI desktop assistant phase one
+- [x] Read the supplied requirements and confirm that the uploaded file ends in section five at the incomplete “- 切”.
+- [ ] Obtain the complete remaining requirements before choosing conversation persistence, the third entrance, service scope or any database changes — blocked on the missing document remainder.
+- [ ] Inspect and reuse the existing AI entry, authentication, AppLauncher, WindowManager and desktop controls; implement and verify only the complete authorized phase-one scope.
+
 # V1.5-B unified desktop app launching
 - [x] Inspect all eight launch sources and generate the real 228-row source inventory separately from the existing 201-row public tools catalog and deduplicated launch references.
 - [x] Route desktop launches through one AppLauncher and lazy shared app-only views; preserve direct routes, app internal navigation and existing permissions/data, with one source-bound history owner.
