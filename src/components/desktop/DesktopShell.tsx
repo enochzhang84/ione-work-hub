@@ -22,6 +22,8 @@ import { resolveAppLaunch, isPlainLaunch } from '@/lib/desktop/app-launch-policy
 import { sourceFor } from '@/hooks/use-dock';
 import { DesktopAppView } from './DesktopAppView';
 import type { DockSource } from '@/lib/desktop/dock-policy';
+import { AiPage } from '@/components/apps/AiAssistant';
+import { useAIAssistant } from '@/hooks/use-ai-assistant';
 
 const Directory=lazy(()=>import('@/components/webdirectory/WebDirectory').then(m=>({default:m.WebDirectory})));
 const Software=lazy(()=>import('@/components/webdirectory/software-workspace').then(m=>({default:m.SoftwareWorkspace})));
@@ -31,8 +33,11 @@ const MyTools=lazy(()=>import('@/components/my-tools/MyToolsBrowser').then(m=>({
 export function DesktopShell(){
   const m=useDesktopWindows();const q=useDesktopPreferences();const p=q.preferences;const {sites}=useDirectorySites();const {language}=useLanguage();const zh=language==='zh-CN';const t=useT();const navigate=useNavigate();
   const dock=useDock();const [selection,setSelection]=useState<{id:string;serial:number}|null>(null);
+  const ai=useAIAssistant(); const [aiPanel,setAIPanel]=useState(false);
   const searchStr=useRouterState({select:s=>s.location.searchStr});
   useEffect(()=>{const id=new URLSearchParams(searchStr).get('dockWindow');if(id==='common')m.open('common');},[searchStr]);
+  useEffect(()=>{if(new URLSearchParams(searchStr).get('aiConversation'))m.open('ai');},[]);
+  useEffect(()=>{if(!aiPanel)return;const close=(event:KeyboardEvent)=>{if(event.key==='Escape'&&!document.querySelector('[role="dialog"]'))setAIPanel(false);};document.addEventListener('keydown',close);return()=>document.removeEventListener('keydown',close);},[aiPanel]);
   useEffect(()=>dock?.attach(target=>{
     if(target.launchMode==='mytool'&&target.selectionId){if(target.catalogGroup){setSelection(prev=>({id:target.selectionId??'',serial:(prev?.serial??0)+1}));m.open('my-tools');}else m.open(`mytool:${target.selectionId}`,{title:target.name,icon:target.icon,route:'/my-tools'});return true;}
     if(target.route){const r=resolveAppLaunch(target.route,window.location.origin,target.explicitAdmin===true);if(r.mode==='window'){if(r.app==='desktop'){m.windows.filter(w=>!w.minimized).forEach(w=>m.minimize(w.windowId));return true;}m.open(r.app,{route:r.route,title:APP_TITLES[r.app]?.[zh?1:0]??target.name,icon:target.icon});return true;}if(r.mode==='external'){window.open(r.route,'_blank','noopener,noreferrer');return true;}if(r.mode==='unavailable'){toast.error(zh?'此入口尚未接入独立 APP 界面':'No standalone app view is connected');return true;}}
@@ -51,8 +56,8 @@ export function DesktopShell(){
   return <AppLauncherProvider value={{launchRoute:openUrl,launch:target=>dock?.open(target)}}><main className={`desktop-shell wallpaper-${wallpaperClass} dock-at-${p.dockPosition} ${p.dockAutoHide?'dock-autohide':''} ${p.translucent?'windows-translucent':''}`} style={{'--window-blur':`${p.blur}px`} as CSSProperties} onClickCapture={event=>{if(!isPlainLaunch(event)||!(event.target instanceof Element))return;const a=event.target.closest('a');if(!a||a.hasAttribute('download')||a.closest('[data-launch-escape],[data-app-launch]'))return;const url=a.getAttribute('href');if(!url)return;if(openUrl(url,{name:a.textContent?.trim()??url,explicitAdmin:a.hasAttribute('data-admin-launch')})){event.preventDefault();event.stopPropagation();}}}>
     <div className={`desktop-wallpaper fit-${p.fit} pos-${p.position}`} aria-hidden="true" style={wallpaperImage?{backgroundImage:`url("${wallpaperImage}")`}:undefined}/>
     <ContextMenu><ContextMenuTrigger asChild disabled={!p.desktopMenu}><div className="desktop-blank" aria-label={zh?'桌面':'Desktop'}/></ContextMenuTrigger><ContextMenuContent className="z-[300]" onPointerUpCapture={event=>{if(event.button!==0)event.stopPropagation();}}><ContextMenuItem onSelect={()=>m.open('settings')}>{zh?'更换壁纸':'Change wallpaper'}</ContextMenuItem>{(['directory','common','favorites'] as const).map(app=><ContextMenuItem key={app} onSelect={()=>m.open(app)}>{APP_TITLES[app]?.[zh?1:0]??app}</ContextMenuItem>)}<ContextMenuSeparator/><ContextMenuItem onSelect={()=>window.location.reload()}>{zh?'刷新桌面':'Refresh desktop'}</ContextMenuItem><ContextMenuItem onSelect={()=>m.open('settings')}>{zh?'桌面设置':'Desktop settings'}</ContextMenuItem></ContextMenuContent></ContextMenu>
-    <DesktopTopBar city={p.city} clock={p} onSettings={()=>m.open('settings')}/>
-    <div className="desktop-search"><GlobalSearch/></div>
+    <DesktopTopBar city={p.city} clock={p} onSettings={()=>m.open('settings')} onAI={()=>setAIPanel(v=>!v)}/>
+    <div className="desktop-search"><GlobalSearch onAISend={text=>{setAIPanel(true);void ai.send(text);}}/></div>
     {q.isError&&<p role="alert" className="absolute left-4 top-16 text-xs text-destructive">{zh?'桌面偏好读取失败':'Desktop preferences unavailable'}</p>}
     <div className="desktop-window-area">{m.windows.map(w=><DesktopWindow key={w.windowId} state={w} title={w.title??APP_TITLES[w.appId]?.[zh?1:0]??w.appId} manager={m}><Suspense fallback={<div className="p-8 text-sm text-muted-foreground">{t('common.loading')}</div>}>
       {w.appId==='directory'&&<Directory embedded/>}
@@ -64,5 +69,6 @@ export function DesktopShell(){
       <DesktopAppView state={w}/>
     </Suspense></DesktopWindow>)}</div>
     <DesktopDock manager={m} sites={sites} preferences={p} onOpenUrl={openUrl}/>
+    {aiPanel&&<aside className="desktop-ai-panel glass-panel" aria-label={zh?'AI 快捷面板':'AI quick panel'}><AiPage embedded compact onExpand={()=>{m.open('ai');setAIPanel(false);}} onClose={()=>setAIPanel(false)}/></aside>}
   </main></AppLauncherProvider>;
 }

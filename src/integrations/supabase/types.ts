@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_conversations: {
+        Row: {
+          created_at: string
+          generation_started_at: string | null
+          generation_token: string | null
+          id: string
+          model: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          generation_started_at?: string | null
+          generation_token?: string | null
+          id?: string
+          model?: string
+          title?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          generation_started_at?: string | null
+          generation_token?: string | null
+          id?: string
+          model?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       ai_history: {
         Row: {
           content: string
@@ -35,6 +68,77 @@ export type Database = {
           id?: string
           role?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      ai_messages: {
+        Row: {
+          conversation_id: string
+          created_at: string
+          id: string
+          parts: Json
+          role: string
+          sdk_id: string
+          status: string
+          usage: Json | null
+          user_id: string
+        }
+        Insert: {
+          conversation_id: string
+          created_at?: string
+          id?: string
+          parts?: Json
+          role: string
+          sdk_id: string
+          status?: string
+          usage?: Json | null
+          user_id: string
+        }
+        Update: {
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          parts?: Json
+          role?: string
+          sdk_id?: string
+          status?: string
+          usage?: Json | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_messages_conversation_id_user_id_fkey"
+            columns: ["conversation_id", "user_id"]
+            isOneToOne: false
+            referencedRelation: "ai_conversations"
+            referencedColumns: ["id", "user_id"]
+          },
+        ]
+      }
+      ai_service_state: {
+        Row: {
+          error_type: string | null
+          http_status: number | null
+          id: string
+          reason: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          error_type?: string | null
+          http_status?: number | null
+          id: string
+          reason?: string | null
+          status: string
+          updated_at?: string
+        }
+        Update: {
+          error_type?: string | null
+          http_status?: number | null
+          id?: string
+          reason?: string | null
+          status?: string
+          updated_at?: string
         }
         Relationships: []
       }
@@ -1409,6 +1513,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      change_ai_conversation: {
+        Args: { p_action: string; p_conversation: string; p_title?: string }
+        Returns: boolean
+      }
+      claim_ai_generation: {
+        Args: { p_conversation: string; p_token: string }
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -1418,6 +1530,10 @@ export type Database = {
       }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
       is_super_admin: { Args: { _user_id: string }; Returns: boolean }
+      release_ai_generation: {
+        Args: { p_conversation: string; p_token: string }
+        Returns: boolean
+      }
     }
     Enums: {
       app_role: "user" | "admin" | "super_admin"

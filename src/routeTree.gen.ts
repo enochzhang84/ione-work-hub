@@ -16,6 +16,7 @@ import { Route as RegisterRouteImport } from './routes/register'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/app'
 import { Route as AuthenticatedMyToolsRouteImport } from './routes/_authenticated/my-tools'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as MyToolsC1ExamRouteImport } from './routes/my-tools_.c1-exam'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminSectionRouteImport } from './routes/_authenticated/admin.$section'
@@ -39,6 +40,8 @@ import { Route as AuthenticatedMyToolsC1PracticeRouteImport } from './routes/_au
 import { Route as AuthenticatedMyToolsNasBuilderRouteImport } from './routes/_authenticated/my-tools_.nas-builder'
 import { Route as AuthenticatedMyToolsNetworkBuilderRouteImport } from './routes/_authenticated/my-tools_.network-builder'
 import { Route as AuthenticatedMyToolsPcBuilderRouteImport } from './routes/_authenticated/my-tools_.pc-builder'
+import { Route as AuthenticatedAppAiIndexRouteImport } from './routes/_authenticated/app.ai.index'
+import { Route as AuthenticatedAppAiConversationIdRouteImport } from './routes/_authenticated/app.ai.$conversationId'
 import { Route as AuthenticatedAppToolsIndexRouteImport } from './routes/_authenticated/app.tools.index'
 import { Route as AuthenticatedAppToolsSlugRouteImport } from './routes/_authenticated/app.tools.$slug'
 import { Route as AuthenticatedAppToolsPhotoWallRouteImport } from './routes/_authenticated/app.tools.photo-wall'
@@ -78,6 +81,11 @@ const AuthenticatedMyToolsRoute = AuthenticatedMyToolsRouteImport.update({
   id: '/my-tools',
   path: '/my-tools',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const MyToolsC1ExamRoute = MyToolsC1ExamRouteImport.update({
   id: '/my-tools_/c1-exam',
@@ -208,6 +216,17 @@ const AuthenticatedMyToolsPcBuilderRoute =
     path: '/my-tools/pc-builder',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAppAiIndexRoute = AuthenticatedAppAiIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAppAiRoute,
+} as any)
+const AuthenticatedAppAiConversationIdRoute =
+  AuthenticatedAppAiConversationIdRouteImport.update({
+    id: '/$conversationId',
+    path: '/$conversationId',
+    getParentRoute: () => AuthenticatedAppAiRoute,
+  } as any)
 const AuthenticatedAppToolsIndexRoute =
   AuthenticatedAppToolsIndexRouteImport.update({
     id: '/tools/',
@@ -246,6 +265,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/app': typeof AuthenticatedAppRouteWithChildren
   '/my-tools': typeof AuthenticatedMyToolsRoute
+  '/api/chat': typeof ApiChatRoute
   '/my-tools/c1-exam': typeof MyToolsC1ExamRoute
   '/admin/$section': typeof AuthenticatedAdminSectionRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
@@ -255,7 +275,7 @@ export interface FileRoutesByFullPath {
   '/admin/tools': typeof AuthenticatedAdminToolsRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
   '/app/account': typeof AuthenticatedAppAccountRoute
-  '/app/ai': typeof AuthenticatedAppAiRoute
+  '/app/ai': typeof AuthenticatedAppAiRouteWithChildren
   '/app/data': typeof AuthenticatedAppDataRoute
   '/app/favorites': typeof AuthenticatedAppFavoritesRoute
   '/app/private-drive': typeof AuthenticatedAppPrivateDriveRoute
@@ -269,8 +289,10 @@ export interface FileRoutesByFullPath {
   '/my-tools/pc-builder': typeof AuthenticatedMyToolsPcBuilderRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/app/': typeof AuthenticatedAppIndexRoute
+  '/app/ai/$conversationId': typeof AuthenticatedAppAiConversationIdRoute
   '/app/tools/$slug': typeof AuthenticatedAppToolsSlugRoute
   '/app/tools/photo-wall': typeof AuthenticatedAppToolsPhotoWallRouteWithChildren
+  '/app/ai/': typeof AuthenticatedAppAiIndexRoute
   '/app/tools/': typeof AuthenticatedAppToolsIndexRoute
   '/app/tools/photo-wall/$id': typeof AuthenticatedAppToolsPhotoWallIdRoute
   '/app/tools/photo-wall/': typeof AuthenticatedAppToolsPhotoWallIndexRoute
@@ -280,6 +302,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/my-tools': typeof AuthenticatedMyToolsRoute
+  '/api/chat': typeof ApiChatRoute
   '/my-tools/c1-exam': typeof MyToolsC1ExamRoute
   '/admin/$section': typeof AuthenticatedAdminSectionRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
@@ -289,7 +312,6 @@ export interface FileRoutesByTo {
   '/admin/tools': typeof AuthenticatedAdminToolsRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
   '/app/account': typeof AuthenticatedAppAccountRoute
-  '/app/ai': typeof AuthenticatedAppAiRoute
   '/app/data': typeof AuthenticatedAppDataRoute
   '/app/favorites': typeof AuthenticatedAppFavoritesRoute
   '/app/private-drive': typeof AuthenticatedAppPrivateDriveRoute
@@ -303,7 +325,9 @@ export interface FileRoutesByTo {
   '/my-tools/pc-builder': typeof AuthenticatedMyToolsPcBuilderRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/app': typeof AuthenticatedAppIndexRoute
+  '/app/ai/$conversationId': typeof AuthenticatedAppAiConversationIdRoute
   '/app/tools/$slug': typeof AuthenticatedAppToolsSlugRoute
+  '/app/ai': typeof AuthenticatedAppAiIndexRoute
   '/app/tools': typeof AuthenticatedAppToolsIndexRoute
   '/app/tools/photo-wall/$id': typeof AuthenticatedAppToolsPhotoWallIdRoute
   '/app/tools/photo-wall': typeof AuthenticatedAppToolsPhotoWallIndexRoute
@@ -317,6 +341,7 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/app': typeof AuthenticatedAppRouteWithChildren
   '/_authenticated/my-tools': typeof AuthenticatedMyToolsRoute
+  '/api/chat': typeof ApiChatRoute
   '/my-tools_/c1-exam': typeof MyToolsC1ExamRoute
   '/_authenticated/admin/$section': typeof AuthenticatedAdminSectionRoute
   '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
@@ -326,7 +351,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/tools': typeof AuthenticatedAdminToolsRoute
   '/_authenticated/admin/users': typeof AuthenticatedAdminUsersRoute
   '/_authenticated/app/account': typeof AuthenticatedAppAccountRoute
-  '/_authenticated/app/ai': typeof AuthenticatedAppAiRoute
+  '/_authenticated/app/ai': typeof AuthenticatedAppAiRouteWithChildren
   '/_authenticated/app/data': typeof AuthenticatedAppDataRoute
   '/_authenticated/app/favorites': typeof AuthenticatedAppFavoritesRoute
   '/_authenticated/app/private-drive': typeof AuthenticatedAppPrivateDriveRoute
@@ -340,8 +365,10 @@ export interface FileRoutesById {
   '/_authenticated/my-tools_/pc-builder': typeof AuthenticatedMyToolsPcBuilderRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
+  '/_authenticated/app/ai/$conversationId': typeof AuthenticatedAppAiConversationIdRoute
   '/_authenticated/app/tools/$slug': typeof AuthenticatedAppToolsSlugRoute
   '/_authenticated/app/tools/photo-wall': typeof AuthenticatedAppToolsPhotoWallRouteWithChildren
+  '/_authenticated/app/ai/': typeof AuthenticatedAppAiIndexRoute
   '/_authenticated/app/tools/': typeof AuthenticatedAppToolsIndexRoute
   '/_authenticated/app/tools/photo-wall/$id': typeof AuthenticatedAppToolsPhotoWallIdRoute
   '/_authenticated/app/tools/photo-wall/': typeof AuthenticatedAppToolsPhotoWallIndexRoute
@@ -355,6 +382,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/app'
     | '/my-tools'
+    | '/api/chat'
     | '/my-tools/c1-exam'
     | '/admin/$section'
     | '/admin/categories'
@@ -378,8 +406,10 @@ export interface FileRouteTypes {
     | '/my-tools/pc-builder'
     | '/admin/'
     | '/app/'
+    | '/app/ai/$conversationId'
     | '/app/tools/$slug'
     | '/app/tools/photo-wall'
+    | '/app/ai/'
     | '/app/tools/'
     | '/app/tools/photo-wall/$id'
     | '/app/tools/photo-wall/'
@@ -389,6 +419,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/my-tools'
+    | '/api/chat'
     | '/my-tools/c1-exam'
     | '/admin/$section'
     | '/admin/categories'
@@ -398,7 +429,6 @@ export interface FileRouteTypes {
     | '/admin/tools'
     | '/admin/users'
     | '/app/account'
-    | '/app/ai'
     | '/app/data'
     | '/app/favorites'
     | '/app/private-drive'
@@ -412,7 +442,9 @@ export interface FileRouteTypes {
     | '/my-tools/pc-builder'
     | '/admin'
     | '/app'
+    | '/app/ai/$conversationId'
     | '/app/tools/$slug'
+    | '/app/ai'
     | '/app/tools'
     | '/app/tools/photo-wall/$id'
     | '/app/tools/photo-wall'
@@ -425,6 +457,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/_authenticated/app'
     | '/_authenticated/my-tools'
+    | '/api/chat'
     | '/my-tools_/c1-exam'
     | '/_authenticated/admin/$section'
     | '/_authenticated/admin/categories'
@@ -448,8 +481,10 @@ export interface FileRouteTypes {
     | '/_authenticated/my-tools_/pc-builder'
     | '/_authenticated/admin/'
     | '/_authenticated/app/'
+    | '/_authenticated/app/ai/$conversationId'
     | '/_authenticated/app/tools/$slug'
     | '/_authenticated/app/tools/photo-wall'
+    | '/_authenticated/app/ai/'
     | '/_authenticated/app/tools/'
     | '/_authenticated/app/tools/photo-wall/$id'
     | '/_authenticated/app/tools/photo-wall/'
@@ -460,6 +495,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
+  ApiChatRoute: typeof ApiChatRoute
   MyToolsC1ExamRoute: typeof MyToolsC1ExamRoute
 }
 
@@ -513,6 +549,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/my-tools'
       preLoaderRoute: typeof AuthenticatedMyToolsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/my-tools_/c1-exam': {
       id: '/my-tools_/c1-exam'
@@ -675,6 +718,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMyToolsPcBuilderRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/app/ai/': {
+      id: '/_authenticated/app/ai/'
+      path: '/'
+      fullPath: '/app/ai/'
+      preLoaderRoute: typeof AuthenticatedAppAiIndexRouteImport
+      parentRoute: typeof AuthenticatedAppAiRoute
+    }
+    '/_authenticated/app/ai/$conversationId': {
+      id: '/_authenticated/app/ai/$conversationId'
+      path: '/$conversationId'
+      fullPath: '/app/ai/$conversationId'
+      preLoaderRoute: typeof AuthenticatedAppAiConversationIdRouteImport
+      parentRoute: typeof AuthenticatedAppAiRoute
+    }
     '/_authenticated/app/tools/': {
       id: '/_authenticated/app/tools/'
       path: '/tools'
@@ -738,6 +795,19 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
 const AuthenticatedAdminRouteWithChildren =
   AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
 
+interface AuthenticatedAppAiRouteChildren {
+  AuthenticatedAppAiConversationIdRoute: typeof AuthenticatedAppAiConversationIdRoute
+  AuthenticatedAppAiIndexRoute: typeof AuthenticatedAppAiIndexRoute
+}
+
+const AuthenticatedAppAiRouteChildren: AuthenticatedAppAiRouteChildren = {
+  AuthenticatedAppAiConversationIdRoute: AuthenticatedAppAiConversationIdRoute,
+  AuthenticatedAppAiIndexRoute: AuthenticatedAppAiIndexRoute,
+}
+
+const AuthenticatedAppAiRouteWithChildren =
+  AuthenticatedAppAiRoute._addFileChildren(AuthenticatedAppAiRouteChildren)
+
 interface AuthenticatedAppToolsPhotoWallRouteChildren {
   AuthenticatedAppToolsPhotoWallIdRoute: typeof AuthenticatedAppToolsPhotoWallIdRoute
   AuthenticatedAppToolsPhotoWallIndexRoute: typeof AuthenticatedAppToolsPhotoWallIndexRoute
@@ -758,7 +828,7 @@ const AuthenticatedAppToolsPhotoWallRouteWithChildren =
 
 interface AuthenticatedAppRouteChildren {
   AuthenticatedAppAccountRoute: typeof AuthenticatedAppAccountRoute
-  AuthenticatedAppAiRoute: typeof AuthenticatedAppAiRoute
+  AuthenticatedAppAiRoute: typeof AuthenticatedAppAiRouteWithChildren
   AuthenticatedAppDataRoute: typeof AuthenticatedAppDataRoute
   AuthenticatedAppFavoritesRoute: typeof AuthenticatedAppFavoritesRoute
   AuthenticatedAppPrivateDriveRoute: typeof AuthenticatedAppPrivateDriveRoute
@@ -774,7 +844,7 @@ interface AuthenticatedAppRouteChildren {
 
 const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
   AuthenticatedAppAccountRoute: AuthenticatedAppAccountRoute,
-  AuthenticatedAppAiRoute: AuthenticatedAppAiRoute,
+  AuthenticatedAppAiRoute: AuthenticatedAppAiRouteWithChildren,
   AuthenticatedAppDataRoute: AuthenticatedAppDataRoute,
   AuthenticatedAppFavoritesRoute: AuthenticatedAppFavoritesRoute,
   AuthenticatedAppPrivateDriveRoute: AuthenticatedAppPrivateDriveRoute,
@@ -821,6 +891,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
+  ApiChatRoute: ApiChatRoute,
   MyToolsC1ExamRoute: MyToolsC1ExamRoute,
 }
 export const routeTree = rootRouteImport
