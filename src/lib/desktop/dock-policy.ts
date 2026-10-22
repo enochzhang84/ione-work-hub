@@ -6,7 +6,7 @@ export const APP_TITLES = { directory: ['Web Directory', '网站大全'], common
 export const APP_ICONS: Record<DesktopApp, string> = { directory: 'Globe', common: 'LayoutGrid', favorites: 'Star', recent: 'Clock', drive: 'HardDrive', settings: 'Settings', account: 'CircleUser', 'my-tools': 'Package' };
 export type DockSource = { source: string; id: string; appId: string };
 export type DockPin = DockSource & { order: number; pinned: boolean; created_at: string; updated_at: string };
-export type DockTarget = DockSource & { name: string; icon: string | null; route: string | null; launchMode: 'window' | 'route' | 'external' | 'mytool' | 'unavailable'; windowApp?: DesktopApp; selectionId?: string; unavailable?: string };
+export type DockTarget = DockSource & { name: string; icon: string | null; route: string | null; launchMode: 'window' | 'route' | 'external' | 'mytool' | 'unavailable'; windowApp?: DesktopApp | undefined; selectionId?: string; unavailable?: string };
 
 export function windowAppForRoute(route: string): DesktopApp | undefined {
   const path = route.replace(/\/$/, '');
@@ -35,7 +35,7 @@ export function setDockPin(rows: DockPin[], source: DockSource, pinned: boolean,
   if (DEFAULT_DOCK_APPS.some(id => source.appId === `system:${id}`)) return rows;
   const found = rows.find(r => r.appId === source.appId);
   if (found?.pinned === pinned) return rows;
-  const next = found ? rows.map(r => r.appId === source.appId ? { ...r, pinned, updated_at: at } : r) : pinned ? [...rows, { ...source, pinned, order: rows.length, created_at: at, updated_at: at }] : rows;
+  const next = found ? rows.map(r => r.appId === source.appId ? { ...r, pinned, updated_at: at } : r) : pinned ? [...rows, { source: source.source, id: source.id, appId: source.appId, pinned, order: rows.length, created_at: at, updated_at: at }] : rows;
   return next;
 }
 export function reorderDockPins(rows: DockPin[], from: string, to: string, at: string): DockPin[] {

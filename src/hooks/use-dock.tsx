@@ -48,7 +48,7 @@ export function DockProvider({ children }: { children: ReactNode }) {
     if (target.launchMode === 'unavailable') { toast.error(zh ? '当前入口不可用，原程序数据已保留' : 'Entry unavailable; original data is preserved'); return; }
     if (launcher.current?.(target)) return;
     if (target.launchMode === 'external' && target.route) window.open(target.route, '_blank', 'noopener,noreferrer');
-    else if (target.launchMode === 'mytool') void navigate({ to: '/my-tools', search: { dockItem: target.selectionId } });
+    else if (target.launchMode === 'mytool') void navigate({ to: '/my-tools', search: target.selectionId ? { dockItem: target.selectionId } : {} });
     else if (target.source === 'system' && target.id === 'common') void navigate({ to: '/app', search: { dockWindow: 'common' } });
     else if (target.route) void navigate({ to: target.route });
   };
