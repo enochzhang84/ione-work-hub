@@ -1,5 +1,11 @@
 # My tools migration
 
+# V1.5-B unified desktop app launching
+- [x] Inspect all eight launch sources and generate the real 228-row source inventory separately from the existing 201-row public tools catalog and deduplicated launch references.
+- [x] Route desktop launches through one AppLauncher and lazy shared app-only views; preserve direct routes, app internal navigation and existing permissions/data, with one source-bound history owner.
+- [x] Verify signed-in sources, eleven workspace tool windows, percentage/JSON input-output, AI shell isolation, window lifecycle, external new tabs, group menus and explicit original admin/settings access without business-data edits; 80 targeted tests pass.
+- [x] Deliver exact launch counts, unavailable reasons, modified files and scoped verification evidence; stop at V1.5-B. Full acceptance of every runtime/service is not claimed; unchanged pre-existing service and multiaccount blockers remain below.
+
 # V2.1 Smart Dock and Console
 - [x] Read-only inspect the existing Dock, WindowManager, shortcut components/data/menu structure and all dependent entrances; schema evidence is source-backed, not a fresh hosted-data verification.
 - [x] Prepare the corrected Console/shortcut-preservation plan with source references and 20 non-destructive acceptance checks for approval.

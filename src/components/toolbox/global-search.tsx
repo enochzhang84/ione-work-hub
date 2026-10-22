@@ -6,8 +6,11 @@ import { ToolIcon } from "./icon";
 import { useTools, useTrackUsage } from "@/hooks/use-workspace";
 import { toast } from "sonner";
 import { useT } from "@/i18n";
+import { useAppLauncher } from '@/hooks/use-app-launcher';
+import { sourceFor } from '@/hooks/use-dock';
 
 export function GlobalSearch() {
+  const launcher = useAppLauncher();
   const inputRef = useRef<HTMLInputElement>(null);
   const track = useTrackUsage();
   const [query, setQuery] = useState("");
@@ -61,6 +64,7 @@ export function GlobalSearch() {
               type="button"
               onClick={() => {
                 setQuery("");
+                if (launcher?.launchRoute(tool.route ?? `/app/tools/${tool.slug}`, { name:tool.name,icon:tool.icon,source:sourceFor('tool',tool.slug,tool.route??`/app/tools/${tool.slug}`) })) return;
                 track.mutate(tool.slug, { onError: (error: Error) => toast.error(error.message) });
                 navigate({ to: "/app/tools/$slug", params: { slug: tool.slug } });
               }}

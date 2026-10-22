@@ -29,10 +29,14 @@ import {
 } from "@/hooks/use-web-directory";
 import { useT } from "@/i18n";
 import { cn } from "@/lib/utils";
+import { useAppLauncher } from '@/hooks/use-app-launcher';
+import { sourceFor } from '@/hooks/use-dock';
+import { isPlainLaunch } from '@/lib/desktop/app-launch-policy';
 
 const VISIBLE_CATEGORIES = 9;
 
 export function WebDirectory({ embedded = false }: { embedded?: boolean }) {
+  const launcher=useAppLauncher();
   const t = useT();
   const [query, setQuery] = useState("");
   const [tab, setTab] = useState<"all" | "favorites" | { categoryId: string }>("all");
@@ -93,6 +97,7 @@ export function WebDirectory({ embedded = false }: { embedded?: boolean }) {
     if (event.key !== "Enter") return;
     const first = filtered[0];
     if (first) {
+      if(launcher?.launchRoute(first.url,{name:first.name,icon:first.icon_url,source:sourceFor('site',first.key,first.url)}))return;
       window.open(first.url, "_blank", "noopener,noreferrer");
       if (first.source === "public") track.mutate(first.id, { onError: (error: Error) => toast.error(error.message) });
     }
@@ -324,10 +329,11 @@ export function WebDirectory({ embedded = false }: { embedded?: boolean }) {
                 {recent.map(({ site, at }) => (
                   <li key={site.key}>
                     <a
+                      data-app-launch
                       href={site.url}
                       target="_blank"
                       rel="noreferrer noopener"
-                      onClick={() => track.mutate(site.id)}
+                      onClick={e=>{if(isPlainLaunch(e)&&launcher?.launchRoute(site.url,{name:site.name,icon:site.icon_url,source:sourceFor('site',site.key,site.url)})){e.preventDefault();return;}track.mutate(site.id);}}
                       className="flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-accent"
                     >
                       <SiteIcon
@@ -368,10 +374,11 @@ export function WebDirectory({ embedded = false }: { embedded?: boolean }) {
                 {favoriteSites.map((site) => (
                   <a
                     key={site.key}
+                    data-app-launch
                     href={site.url}
                     target="_blank"
                     rel="noreferrer noopener"
-                    onClick={() => track.mutate(site.id)}
+                    onClick={e=>{if(isPlainLaunch(e)&&launcher?.launchRoute(site.url,{name:site.name,icon:site.icon_url,source:sourceFor('site',site.key,site.url)})){e.preventDefault();return;}track.mutate(site.id);}}
                     className="flex w-[84px] flex-col items-center gap-1.5 rounded-xl p-2 transition-colors hover:bg-accent"
                   >
                     <SiteIcon

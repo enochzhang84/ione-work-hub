@@ -20,6 +20,7 @@ function AppLayout() {
   return (
     <div className="flex min-h-screen bg-background" onClickCapture={(event) => {
       if (!(event.target instanceof Element)) return;
+      if (event.target.closest('.desktop-shell')) return;
       const anchor = event.target.closest("a");
       if (!anchor || event.defaultPrevented) return;
       const url = new URL(anchor.href, window.location.origin);

@@ -12,7 +12,10 @@ import { useIsAdmin, useSession } from './use-auth';
 import { useLanguage } from '@/i18n';
 import { getMyToolsCatalog } from '@/lib/my-tools/catalog.functions';
 import { APP_ICONS, APP_TITLES, DEFAULT_DOCK_APPS, SYSTEM_ROUTES, dockPins, reorderDockPins, safeLaunchRoute, addLinkPin, editLinkPin, isLinkPin, setDockPin, systemSource, targetIdentity, windowAppForRoute, type DockSource, type DockTarget } from '@/lib/desktop/dock-policy';
-import type { DesktopApp } from '@/lib/desktop/window-policy';
+import type { SystemDesktopApp } from '@/lib/desktop/window-policy';
+import { APP_ROUTES, resolveAppLaunch } from '@/lib/desktop/app-launch-policy';
+import { resolveTool } from '@/components/my-tools/runtime/resolve';
+import { launchHistory } from '@/lib/desktop/launch-history-policy';
 
 type Launcher = (target: DockTarget) => boolean;
 type DockContextValue = { targets: DockTarget[]; pins: ReturnType<typeof dockPins>; pending: boolean; ready: boolean; isPinned: (source: DockSource) => boolean; toggle: (source: DockSource) => void; reorder: (from: string, to: string) => void; open: (target: DockTarget) => void; attach: (launch: Launcher) => () => void; info: (target: DockTarget) => void; pin: (source: DockSource) => void; addLink: (name: string, url: string) => boolean; editLink: (appId: string, name: string, url: string) => void };
@@ -32,14 +35,24 @@ export function DockProvider({ children }: { children: ReactNode }) {
   const fetchCatalog = useServerFn(getMyToolsCatalog);
   const catalog = useQuery({ queryKey: ['my-tools', 'public-catalog', session?.user.id], queryFn: () => fetchCatalog(), staleTime: 60_000, enabled: !!session?.user.id&&pins.some(p => p.pinned && p.source === 'mytool') });
   const targets = useMemo(() => {
-    const system: DockTarget[] = (Object.keys(SYSTEM_ROUTES) as DesktopApp[]).map(id => ({ ...systemSource(id), name: APP_TITLES[id][zh ? 1 : 0] ?? id, icon: APP_ICONS[id], route: SYSTEM_ROUTES[id], launchMode: 'window', windowApp: id }));
+    const system: DockTarget[] = (Object.keys(SYSTEM_ROUTES) as SystemDesktopApp[]).map(id => ({ ...systemSource(id), name: APP_TITLES[id]?.[zh ? 1 : 0] ?? id, icon: APP_ICONS[id] ?? null, route: SYSTEM_ROUTES[id], launchMode: 'window', windowApp: id }));
     const make = (source: string, id: string, name: string, icon: string | null, route: string | null): DockTarget => {
-      const safe = safeLaunchRoute(route); const app = safe ? windowAppForRoute(safe) : undefined;
-      const forbidden = /^\/admin(?:\/|$)/.test(safe ?? '') && !isAdmin;
-      return { ...sourceFor(source, id, safe), name, icon, route: safe, launchMode: !safe || forbidden ? 'unavailable' : app ? 'window' : /^https?:/.test(safe) ? 'external' : 'route', windowApp: forbidden ? undefined : app };
+      const safe = safeLaunchRoute(route); const r = safe ? resolveAppLaunch(safe, typeof window==='undefined'?'https://lionetools.app':window.location.origin, true) : null; const app = r?.mode === 'window' ? r.app : undefined;
+      const adminRoute = /^\/admin(?:\/|$)/.test(safe ?? '');
+      const explicitAdmin = adminRoute && (source === 'quick' || source === 'link');
+      const forbidden = adminRoute && (!isAdmin || !explicitAdmin);
+      return { ...sourceFor(source, id, safe), name, icon, route: safe, launchMode: !safe || forbidden ? 'unavailable' : app ? 'window' : /^https?:/.test(safe) ? 'external' : 'route', windowApp: forbidden ? undefined : app, explicitAdmin };
     };
-    const links: DockTarget[] = pins.filter(isLinkPin).map(l => ({ source: 'link', id: l.id, appId: l.appId, name: l.name, icon: null, route: safeLaunchRoute(l.url), launchMode: safeLaunchRoute(l.url) ? 'external' : 'unavailable' }));
-    return [...links, ...DEFAULT_QUICK_APPS.map(a=>make('quick',`builtin:${a.item_id}`,zh?a.name_zh:a.name,a.icon,a.url)), ...quick.map(a => make('quick', a.id, zh ? a.name_zh || a.name : a.name, a.icon, a.url)), ...allSites.map(s => make('site', s.key, s.name, s.icon_url, s.url)), ...tools.map(t => make('tool', t.slug, t.name, t.icon, t.route ?? `/app/tools/${t.slug}`)), ...(catalog.data?.items ?? []).map(i => ({ ...sourceFor('mytool', i.id, null), name: i.title, icon: i.icon, route: '/my-tools', launchMode: 'mytool' as const, windowApp: 'my-tools' as const, selectionId: i.id })), ...system];
+    const links: DockTarget[] = pins.filter(isLinkPin).map(l => ({ ...make('link',l.id,l.name,null,l.url), appId:l.appId }));
+    const imported: DockTarget[] = (catalog.data?.items ?? []).map(i => {
+      const group = (catalog.data?.items ?? []).some(child => child.parent_id === i.id);
+      const r = resolveTool(i.link_url,i.external_url);
+      const base = { ...sourceFor('mytool', i.id, null), name:i.title, icon:i.icon, selectionId:i.id, catalogGroup:group };
+      if (!group && (r.type==='route'||r.type==='external')) return {...make('mytool',i.id,i.title,i.icon,r.url),selectionId:i.id};
+      return {...base,route:'/my-tools',launchMode:'mytool',windowApp:group?'my-tools':`mytool:${i.id}`};
+    });
+    const appTargets=Object.entries(APP_ROUTES).filter(([,id])=>id!=='desktop'&&!(id in SYSTEM_ROUTES)).map(([route,id])=>make('app',id,APP_TITLES[id]?.[zh?1:0]??id,APP_ICONS[id]??null,route));
+    return [...links, ...DEFAULT_QUICK_APPS.map(a=>make('quick',`builtin:${a.item_id}`,zh?a.name_zh:a.name,a.icon,a.url)), ...quick.map(a => make('quick', a.id, zh ? a.name_zh || a.name : a.name, a.icon, a.url)), ...allSites.map(s => make('site', s.key, s.name, s.icon_url, s.url)), ...appTargets, ...tools.map(t => make('tool', t.slug, t.name, t.icon, t.route ?? `/app/tools/${t.slug}`)), ...imported, ...system];
   }, [quick, sites, resources, tools, catalog.data, isAdmin, zh, pins]);
   const launcher = useRef<Launcher | null>(null);
   const pendingRef = useRef(false);
@@ -51,16 +64,16 @@ export function DockProvider({ children }: { children: ReactNode }) {
   const isPinned = (source: DockSource) => DEFAULT_DOCK_APPS.some(id => source.appId === `system:${id}`) || pins.some(p => p.appId === source.appId && p.pinned);
   const open = (target: DockTarget) => {
     if (target.launchMode === 'unavailable') { toast.error(zh ? '当前入口不可用，原程序数据已保留' : 'Entry unavailable; original data is preserved'); return; }
-    if (launcher.current?.(target)) return;
+    if(target.source==='running'&&launcher.current?.(target))return;
+    const resolution = target.route ? resolveAppLaunch(target.route, window.location.origin, target.explicitAdmin === true) : null;
+    const dispatched = target.launchMode !== 'mytool' && resolution?.mode === 'window' && resolution.app !== 'desktop' ? { ...target, windowApp: resolution.app } : target;
+    if (launcher.current && target.launchMode !== 'mytool' && resolution?.mode === 'unavailable') { toast.error(zh ? '此入口没有已接入的独立 APP 界面' : 'No standalone app view is connected for this entry'); return; }
     const onError=(error:Error)=>toast.error(error.message);
-    if(target.launchMode==='external'){
-      const site=allSites.find(s=>s.url===target.route||sourceFor('site',s.key,s.url).appId===target.appId);
-      if(site?.source==='public')trackResource.mutate(site.id,{onError});
-      else if(site)trackSoftware.mutate(site.key,{onError});
-    }else if(target.launchMode==='route'){
-      const slug=target.route?.match(/^\/app\/tools\/([^/]+)\/?$/)?.[1];
-      if(slug&&tools.some(t=>t.slug===slug))trackTool.mutate(slug,{onError});
-    }
+    const history=target.launchMode==='mytool'?null:launchHistory(target,allSites,tools,quick);
+    if(history?.kind==='resource')trackResource.mutate(history.id,{onError});
+    else if(history?.kind==='software')trackSoftware.mutate(history.id,{onError});
+    else if(history?.kind==='tool')trackTool.mutate(history.id,{onError});
+    if (launcher.current?.(dispatched)) return;
     if (target.launchMode === 'external' && target.route) window.open(target.route, '_blank', 'noopener,noreferrer');
     else if (target.launchMode === 'mytool') void navigate({ to: '/my-tools', search: target.selectionId ? { dockItem: target.selectionId } : {} });
     else if (target.source === 'system' && target.id === 'common') void navigate({ to: '/app', search: { dockWindow: 'common' } });
