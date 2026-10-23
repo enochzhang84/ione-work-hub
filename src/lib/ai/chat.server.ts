@@ -68,7 +68,7 @@ export async function handleAIChat(request: Request, config: { url: string | und
       if(error)throw new Error('无法保存 AI 暂停状态 / Could not persist AI paused state');
     };
     const call = createResponsesCall(request, { apiKey: config.aiKey, baseURL: 'https://ai.gateway.lovable.dev/v1', model: AI_MODEL }, modelMessages,
-      'You are the ioneApps Toolbox personal assistant. Reply in the language used by the user. Be accurate and concise. You have no access to workspace records, files, apps or external execution tools. Never claim you opened, searched, edited, saved or sent anything. Do not request API keys, passwords or access tokens.',async event=>{safeError=event.message;if(!event.refusal)await persistFailure(event.status,event.type);}, signal);
+      AI_SYSTEM_PROMPT,async event=>{safeError=event.message;if(!event.refusal)await persistFailure(event.status,event.type);}, signal, createAITools({ client, timezone: clientTimezone }));
     const response = call.result.toUIMessageStreamResponse({
       originalMessages: messages,
       generateMessageId: () => crypto.randomUUID(),
@@ -80,7 +80,7 @@ export async function handleAIChat(request: Request, config: { url: string | und
         if(currentError || !current) throw new Error('AI 回复未保存 / AI reply was not saved');
         const status = signal.aborted || isAborted || isCancelled ? 'stopped' : outcome.status === 'completed' ? 'completed' : 'failed';
         if(!responseMessage.parts.length){const {error}=await client.from('ai_messages').update({status:status==='completed'?'failed':status}).eq('conversation_id',conversationId).eq('sdk_id',latest.id).eq('user_id',userId);if(error)throw new Error('问题状态未保存 / Question status not saved');return;}
-        const parts = responseMessage.parts.filter(p => p.type === 'text' || p.type === 'reasoning');
+        const parts = responseMessage.parts.filter(p => p.type === 'text' || p.type === 'reasoning' || p.type === 'dynamic-tool' || p.type.startsWith('tool-'));
         const usage = status === 'completed' ? call.getUsage() : null;
         const { error } = await client.from('ai_messages').upsert({ conversation_id: conversationId, user_id: userId, sdk_id: responseMessage.id, role: 'assistant', parts: JSON.parse(JSON.stringify(parts)) as Json, status, usage: usage ? JSON.parse(JSON.stringify(usage)) as Json : null }, { onConflict: 'conversation_id,sdk_id' });
         if (error) throw new Error('AI 回复未保存 / AI reply was not saved');
