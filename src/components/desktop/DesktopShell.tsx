@@ -4,7 +4,6 @@ import { HardDrive, LogOut } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuSeparator } from '@/components/ui/context-menu';
-import { GlobalSearch } from '@/components/toolbox/global-search';
 import { useDesktopPreferences } from '@/hooks/use-desktop-preferences';
 import { useDesktopWindows } from '@/hooks/use-desktop-windows';
 import { useDirectorySites } from '@/hooks/use-web-directory';
@@ -23,7 +22,6 @@ import { sourceFor } from '@/hooks/use-dock';
 import { DesktopAppView } from './DesktopAppView';
 import type { DockSource } from '@/lib/desktop/dock-policy';
 import { AiPage } from '@/components/apps/AiAssistant';
-import { useAIAssistant } from '@/hooks/use-ai-assistant';
 
 const Directory=lazy(()=>import('@/components/webdirectory/WebDirectory').then(m=>({default:m.WebDirectory})));
 const Software=lazy(()=>import('@/components/webdirectory/software-workspace').then(m=>({default:m.SoftwareWorkspace})));
@@ -33,7 +31,7 @@ const MyTools=lazy(()=>import('@/components/my-tools/MyToolsBrowser').then(m=>({
 export function DesktopShell(){
   const m=useDesktopWindows();const q=useDesktopPreferences();const p=q.preferences;const {sites}=useDirectorySites();const {language}=useLanguage();const zh=language==='zh-CN';const t=useT();const navigate=useNavigate();
   const dock=useDock();const [selection,setSelection]=useState<{id:string;serial:number}|null>(null);
-  const ai=useAIAssistant(); const [aiPanel,setAIPanel]=useState(false);
+  const [aiPanel,setAIPanel]=useState(false);
   const searchStr=useRouterState({select:s=>s.location.searchStr});
   useEffect(()=>{const id=new URLSearchParams(searchStr).get('dockWindow');if(id==='common')m.open('common');},[searchStr]);
   useEffect(()=>{if(new URLSearchParams(searchStr).get('aiConversation'))m.open('ai');},[]);
@@ -57,7 +55,6 @@ export function DesktopShell(){
     <div className={`desktop-wallpaper fit-${p.fit} pos-${p.position}`} aria-hidden="true" style={wallpaperImage?{backgroundImage:`url("${wallpaperImage}")`}:undefined}/>
     <ContextMenu><ContextMenuTrigger asChild disabled={!p.desktopMenu}><div className="desktop-blank" aria-label={zh?'桌面':'Desktop'}/></ContextMenuTrigger><ContextMenuContent className="z-[300]" onPointerUpCapture={event=>{if(event.button!==0)event.stopPropagation();}}><ContextMenuItem onSelect={()=>m.open('settings')}>{zh?'更换壁纸':'Change wallpaper'}</ContextMenuItem>{(['directory','common','favorites'] as const).map(app=><ContextMenuItem key={app} onSelect={()=>m.open(app)}>{APP_TITLES[app]?.[zh?1:0]??app}</ContextMenuItem>)}<ContextMenuSeparator/><ContextMenuItem onSelect={()=>window.location.reload()}>{zh?'刷新桌面':'Refresh desktop'}</ContextMenuItem><ContextMenuItem onSelect={()=>m.open('settings')}>{zh?'桌面设置':'Desktop settings'}</ContextMenuItem></ContextMenuContent></ContextMenu>
     <DesktopTopBar city={p.city} clock={p} onSettings={()=>m.open('settings')} onAI={()=>setAIPanel(v=>!v)}/>
-    <div className="desktop-search"><GlobalSearch onAISend={text=>{setAIPanel(true);void ai.send(text);}}/></div>
     {q.isError&&<p role="alert" className="absolute left-4 top-16 text-xs text-destructive">{zh?'桌面偏好读取失败':'Desktop preferences unavailable'}</p>}
     <div className="desktop-window-area">{m.windows.map(w=><DesktopWindow key={w.windowId} state={w} title={w.title??APP_TITLES[w.appId]?.[zh?1:0]??w.appId} manager={m}><Suspense fallback={<div className="p-8 text-sm text-muted-foreground">{t('common.loading')}</div>}>
       {w.appId==='directory'&&<Directory embedded/>}
