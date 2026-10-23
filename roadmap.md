@@ -1,10 +1,10 @@
 # My tools migration
 
 # V1.6-A5 real Dock chat tool-call stability
-- [ ] Trace Dock send-to-answer chain and compare previous automation with actual model requests; identify evidence-backed cause without guessing.
-- [ ] Repair only confirmed tool registration/execution/history/timezone issues and add safe request/model/tool outcome diagnostics; preserve all UI and business records.
-- [ ] Verify five consecutive current-time queries, weekday and three catalog questions through the authenticated Dock window; check saved history and focused regression tests.
-- [ ] Deliver root cause, changed files, actual API/model, tool results and remaining limits; do not publish or proceed to another version.
+- [x] Trace actual Dock send-to-answer chain: historical 23:04:49/23:05:27 gateway calls had no tool definitions and an old no-tools prompt; current preview uses all four tools. Published deployment/caller attribution is not proven from these logs.
+- [x] Repair first-step clock selection, legacy tool replay boundaries and saved/browser timezone handling; add safe request/model/tool outcome diagnostics without UI, Dock, schema/RLS or business-record edits.
+- [x] Verify five consecutive current-time queries, weekday and all three catalog tools through the authenticated Dock; nine saved replies survive reload, and the original no-tools conversation now executes the clock. 46 focused tests pass; latest automatic build OK.
+- [x] Deliver V1 report with exact API/model, gateway evidence and limitations. No publication or next version; published-instance validation awaits a separately authorized deployment, and tool failure remains deterministic-test coverage only. Existing app:* chat links remain blocked and were not made executable.
 
 # V1.6-A3 AI capability diagnosis and read-only tools
 - [x] Diagnose real model connection: Lovable AI Gateway /v1/responses, openai/gpt-6-astra, no mock replies, server-managed prompt, owner-scoped history, classified durable errors; report written without exposing keys.
