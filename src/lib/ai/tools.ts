@@ -4,6 +4,8 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/integrations/supabase/types';
 import { CMS_KINDS } from '@/lib/my-tools/cms-policy';
 import { toPublicCatalog } from '@/lib/my-tools/catalog-policy';
+import { selectAITimezone, validAITimezone } from './timezone';
+import { createToolExecutor } from './tool-diagnostics';
 
 /**
  * Read-only AI tool registry (V1.6-A3).
@@ -23,19 +25,13 @@ export type ToolboxApp = {
 
 /** Resolve a client-supplied IANA timezone; invalid or missing values fall back to UTC. */
 export function resolveTimezone(input?: string): string {
-  const tz = input?.trim();
-  if (!tz || tz.length > 64) return 'UTC';
-  try {
-    new Intl.DateTimeFormat('en-US', { timeZone: tz });
-    return tz;
-  } catch {
-    return 'UTC';
-  }
+  return validAITimezone(input) ?? 'UTC';
 }
 
 /** Current date/time from the trusted server runtime, formatted for the given timezone. Never hardcoded. */
-export function getSystemDatetime(timezone?: string) {
-  const tz = resolveTimezone(timezone);
+export function getSystemDatetime(timezone?: string, savedTimezone?: string) {
+  const selected = selectAITimezone(savedTimezone, timezone);
+  const tz = selected.timezone;
   const now = new Date();
   const fmt = new Intl.DateTimeFormat('zh-CN', {
     timeZone: tz,
@@ -50,6 +46,9 @@ export function getSystemDatetime(timezone?: string) {
     timezone: tz,
     weekday: parts['weekday'] ?? '',
     iso: now.toISOString(),
+    timezoneSource: selected.source,
+    localTimeKnown: selected.source !== 'fallback',
+    ...(selected.source === 'fallback' ? { warning: '未获得有效用户时区；以下是 UTC，不是用户本地时间 / No valid user timezone; this is UTC, not local time' } : {}),
   };
 }
 
@@ -128,53 +127,44 @@ export function getAppInformation(apps: ToolboxApp[], name: string): ToolboxApp 
     ?? null;
 }
 
-const toolError = (error: unknown) => ({ error: error instanceof Error ? error.message : '工具执行失败 / Tool execution failed' });
-
 /** Build the read-only tool set for one authenticated chat request. */
-export function createAITools(deps: { client: SupabaseClient<Database>; timezone?: string | undefined }) {
+export function createAITools(deps: { client: SupabaseClient<Database>; timezone?: string | undefined; savedTimezone?: string | undefined; requestId?: string }) {
   let cached: Promise<ToolboxApp[]> | null = null;
   const apps = () => (cached ??= listToolboxApps(deps.client));
+  const execute = createToolExecutor(deps.requestId ?? 'untracked');
   return {
     get_system_datetime: tool({
       description: '获取当前真实日期、时间、时区和星期。用户询问现在几点、今天几号、星期几时必须调用此工具。',
       inputSchema: z.object({}),
-      execute: async () => getSystemDatetime(deps.timezone),
+      strict: true,
+      execute: async () => execute('get_system_datetime', () => getSystemDatetime(deps.timezone, deps.savedTimezone)),
     }),
     list_available_apps: tool({
       description: '列出 LioneApps Toolbox 中真实可用的应用，包括全部工具目录和我的工具。',
       inputSchema: z.object({}),
-      execute: async () => {
-        try {
-          const list = await apps();
-          return { count: list.length, apps: list };
-        } catch (error) {
-          return toolError(error);
-        }
-      },
+      strict: true,
+      execute: async () => execute('list_available_apps', async () => {
+        const list = await apps();
+        return { count: list.length, apps: list };
+      }),
     }),
     search_toolbox_apps: tool({
       description: '按关键词搜索 Toolbox 真实应用（名称、分类、描述）。没有匹配时返回空列表，不要编造应用。',
       inputSchema: z.object({ query: z.string().min(1).max(80) }),
-      execute: async ({ query }) => {
-        try {
-          const matches = searchToolboxApps(await apps(), query);
-          return { count: matches.length, matches };
-        } catch (error) {
-          return toolError(error);
-        }
-      },
+      strict: true,
+      execute: async ({ query }) => execute('search_toolbox_apps', async () => {
+        const matches = searchToolboxApps(await apps(), query);
+        return { count: matches.length, matches };
+      }),
     }),
     get_app_information: tool({
       description: '查询某个真实应用的名称、分类、描述和入口位置。应用不存在时返回 found=false。',
       inputSchema: z.object({ name: z.string().min(1).max(80) }),
-      execute: async ({ name }) => {
-        try {
-          const app = getAppInformation(await apps(), name);
-          return app ? { found: true as const, app } : { found: false as const, message: `没有找到名为「${name}」的应用 / No app named "${name}" was found` };
-        } catch (error) {
-          return toolError(error);
-        }
-      },
+      strict: true,
+      execute: async ({ name }) => execute('get_app_information', async () => {
+        const app = getAppInformation(await apps(), name);
+        return app ? { found: true as const, app } : { found: false as const, message: `没有找到名为「${name}」的应用 / No app named "${name}" was found` };
+      }),
     }),
   };
 }

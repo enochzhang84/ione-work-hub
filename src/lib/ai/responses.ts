@@ -2,6 +2,7 @@ import { createOpenAI } from "@ai-sdk/openai";
 import { experimental_streamTextLowMemory as streamTextLowMemory, stepCountIs, type ModelMessage, type LanguageModelUsage, type ToolSet } from "ai";
 import { guardAIStream, type TerminalAIEvent } from './stream-guard';
 import { normalizedAIError } from './errors';
+import { writeAIDiagnostic } from './tool-diagnostics';
 
 import {
   createLovableAiGatewayRunIdFetch,
@@ -17,6 +18,7 @@ export function createResponsesCall(
   onTerminal?: (event: TerminalAIEvent) => Promise<void> | void,
   signal: AbortSignal = request.signal,
   tools?: ToolSet,
+  diagnostics?: { requestId: string; requireDatetime: boolean },
 ) {
   const runIdFetch = createLovableAiGatewayRunIdFetch(getLovableAiGatewayRunId(request));
   let resolveHeaders: (value: { status: number; message?: string; type?: string; headers?: Headers }) => void = () => {};
@@ -28,6 +30,7 @@ export function createResponsesCall(
     fetch: async (input, init) => {
       try {
         const response = await runIdFetch.fetch(input, init);
+        if (diagnostics) writeAIDiagnostic({ event: 'upstream', request_id: diagnostics.requestId, model: config.model, run_id: runIdFetch.getRunId(), success: response.ok, ...(!response.ok ? { error_type: 'upstream_error' as const } : {}) });
         if (!response.ok) {
           const body = await response.clone().json().catch(() => ({})) as { message?: string; type?: string; code?: string; error?: { message?: string; type?: string; code?: string } };
           const normalized = normalizedAIError(response.status, body.type ?? body.error?.type ?? '', body.code ?? body.error?.code ?? '');
@@ -45,7 +48,7 @@ export function createResponsesCall(
     ...(instructions ? { instructions } : {}),
     messages,
     abortSignal: signal,
-    ...(tools ? { tools, stopWhen: stepCountIs(5) } : {}),
+    ...(tools ? { tools, stopWhen: stepCountIs(5), prepareStep: ({ stepNumber }) => ({ toolChoice: diagnostics?.requireDatetime && stepNumber === 0 ? { type: 'tool' as const, toolName: 'get_system_datetime' } : 'auto' as const }) } : {}),
     onEnd: event => { usage = event.totalUsage; },
     maxRetries: 0,
     streamRetries: 0,

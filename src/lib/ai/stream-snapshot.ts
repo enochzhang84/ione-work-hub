@@ -8,7 +8,7 @@ export function createAIStreamSnapshot() {
   const decoder = new TextDecoder();
   let pending = '';
   let messageId = '';
-  const parts: (TextPart | ToolPart)[] = [];
+  const parts: (TextPart | ToolPart | { kind: 'step' })[] = [];
   return {
     record(chunk: Uint8Array) {
       pending = (pending + decoder.decode(chunk, { stream: true })).replace(/\r\n/g, '\n');
@@ -20,6 +20,7 @@ export function createAIStreamSnapshot() {
         try {
           const event = JSON.parse(data) as { type?: string; id?: string; messageId?: string; delta?: string; toolCallId?: string; toolName?: string; input?: unknown; output?: unknown };
           if (event.type === 'start' && event.messageId) messageId = event.messageId;
+          if (event.type === 'start-step') parts.push({ kind: 'step' });
           if ((event.type === 'text-start' || event.type === 'reasoning-start') && event.id) {
             parts.push({ kind: 'text', id: event.id, type: event.type === 'text-start' ? 'text' : 'reasoning', text: '' });
           }
@@ -43,6 +44,8 @@ export function createAIStreamSnapshot() {
       for (const part of parts) {
         if (part.kind === 'text') {
           if (part.text) visible.push({ type: part.type, text: part.text });
+        } else if (part.kind === 'step') {
+          visible.push({ type: 'step-start' });
         } else {
           visible.push({
             type: `tool-${part.toolName}`,
@@ -53,7 +56,7 @@ export function createAIStreamSnapshot() {
           });
         }
       }
-      return messageId && visible.length ? { id: messageId, role: 'assistant', parts: visible as UIMessage['parts'] } : null;
+      return messageId && visible.some(part => part['type'] !== 'step-start') ? { id: messageId, role: 'assistant', parts: visible as UIMessage['parts'] } : null;
     },
   };
 }

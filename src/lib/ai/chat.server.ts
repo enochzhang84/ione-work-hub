@@ -1,6 +1,6 @@
 import { convertToModelMessages, type UIMessage } from 'ai';
 import { authenticateAIRequest } from './request-auth.server';
-import { AI_MODEL, aiFailure, chatRequestSchema } from './policy';
+import { AI_MODEL, AI_SETTINGS_KIND, aiFailure, chatRequestSchema } from './policy';
 import { createResponsesCall } from './responses.ts';
 import { getLovableAiGatewayResponseHeaders } from './run-id.ts';
 import type { Json } from '@/integrations/supabase/types';
@@ -10,6 +10,9 @@ import { createAIFinalizer, type InterruptedAIStatus } from './lifecycle';
 import { createAIStreamSnapshot } from './stream-snapshot';
 import { AI_SYSTEM_PROMPT } from './system-prompt';
 import { createAITools } from './tools';
+import { replayAIHistory, persistedAIResponse } from './history';
+import { requiresCurrentDatetime } from './timezone';
+import { writeAIDiagnostic } from './tool-diagnostics';
 
 export async function handleAIChat(request: Request, config: { url: string | undefined; key: string | undefined; aiKey: string | undefined }) {
   const controller = new AbortController();
@@ -31,6 +34,13 @@ export async function handleAIChat(request: Request, config: { url: string | und
     if (!latest || latest.role !== 'user' || !latest.parts.some(p => p.text.trim())) return new Response('请输入问题 / Question required', { status: 400 });
     const { data: owner, error: ownerError } = await client.from('ai_conversations').select('id,title').eq('id', conversationId).eq('user_id', userId).maybeSingle();
     if (ownerError || !owner) return new Response('无法访问此私人会话 / Private conversation unavailable', { status: 403 });
+    const requestId = crypto.randomUUID();
+    writeAIDiagnostic({ event: 'request', request_id: requestId, model: AI_MODEL });
+    // Existing owner-scoped preferences are read only; no timezone is inferred from language or city.
+    const { data: preferences, error: preferenceError } = await client.from('user_data').select('fields').eq('user_id', userId).eq('kind', AI_SETTINGS_KIND).limit(1).maybeSingle();
+    if (preferenceError) return new Response('AI 时区设置读取失败 / Could not read AI timezone settings', { status: 503 });
+    const fields = preferences?.fields && typeof preferences.fields === 'object' && !Array.isArray(preferences.fields) ? preferences.fields : {};
+    const savedTimezone = typeof fields['timezone'] === 'string' ? fields['timezone'] : undefined;
     const { data: state, error: stateError } = await client.from('ai_service_state').select('status,http_status,reason').eq('id', 'assistant').maybeSingle();
     if (stateError) return new Response('AI 状态读取失败 / AI service status unavailable', { status: 503 });
     if (state && state.status !== 'ready') return new Response(state.reason ?? 'AI 服务已暂停 / AI service paused', { status: state.http_status ?? 503 });
@@ -45,7 +55,7 @@ export async function handleAIChat(request: Request, config: { url: string | und
     // Context comes from owner-scoped storage, never client-supplied assistant/system turns.
     const messages: UIMessage[] = (saved ?? []).filter(row => row.status !== 'failed').map(row => ({ id: row.sdk_id, role: row.role as 'user' | 'assistant', parts: Array.isArray(row.parts) ? row.parts as UIMessage['parts'] : [] }));
     messages.push(latest);
-    const modelMessages = await convertToModelMessages(messages);
+    const modelMessages = await convertToModelMessages(messages.map(message => ({ ...message, parts: replayAIHistory(message.parts) })), { ignoreIncompleteToolCalls: true });
     const { error: insertError } = await client.from('ai_messages').insert({ conversation_id: conversationId, user_id: userId, sdk_id: latest.id, role: 'user', parts: latest.parts as Json });
     if (insertError) return new Response('问题未保存，未调用 AI / Question not saved; AI was not called', { status: 500 });
     markInterrupted = async status => {
@@ -68,7 +78,7 @@ export async function handleAIChat(request: Request, config: { url: string | und
       if(error)throw new Error('无法保存 AI 暂停状态 / Could not persist AI paused state');
     };
     const call = createResponsesCall(request, { apiKey: config.aiKey, baseURL: 'https://ai.gateway.lovable.dev/v1', model: AI_MODEL }, modelMessages,
-      AI_SYSTEM_PROMPT,async event=>{safeError=event.message;if(!event.refusal)await persistFailure(event.status,event.type);}, signal, createAITools({ client, timezone: clientTimezone }));
+      AI_SYSTEM_PROMPT,async event=>{safeError=event.message;if(!event.refusal)await persistFailure(event.status,event.type);}, signal, createAITools({ client, timezone: clientTimezone, savedTimezone, requestId }), { requestId, requireDatetime: requiresCurrentDatetime(latest.parts.map(part => part.text).join('\n')) });
     const response = call.result.toUIMessageStreamResponse({
       originalMessages: messages,
       generateMessageId: () => crypto.randomUUID(),
@@ -80,7 +90,7 @@ export async function handleAIChat(request: Request, config: { url: string | und
         if(currentError || !current) throw new Error('AI 回复未保存 / AI reply was not saved');
         const status = signal.aborted || isAborted || isCancelled ? 'stopped' : outcome.status === 'completed' ? 'completed' : 'failed';
         if(!responseMessage.parts.length){const {error}=await client.from('ai_messages').update({status:status==='completed'?'failed':status}).eq('conversation_id',conversationId).eq('sdk_id',latest.id).eq('user_id',userId);if(error)throw new Error('问题状态未保存 / Question status not saved');return;}
-        const parts = responseMessage.parts.filter(p => p.type === 'text' || p.type === 'reasoning' || p.type === 'dynamic-tool' || p.type.startsWith('tool-'));
+        const parts = persistedAIResponse(responseMessage.parts);
         const usage = status === 'completed' ? call.getUsage() : null;
         const { error } = await client.from('ai_messages').upsert({ conversation_id: conversationId, user_id: userId, sdk_id: responseMessage.id, role: 'assistant', parts: JSON.parse(JSON.stringify(parts)) as Json, status, usage: usage ? JSON.parse(JSON.stringify(usage)) as Json : null }, { onConflict: 'conversation_id,sdk_id' });
         if (error) throw new Error('AI 回复未保存 / AI reply was not saved');
