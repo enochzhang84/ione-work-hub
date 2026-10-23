@@ -31,7 +31,7 @@ function useAssistantState() {
   const current = useRef(chatInstance); current.current = chatInstance;
   const inProgress = useRef(false); const selecting = useRef<string | null>(null); const loadGeneration = useRef(0);
   const routeSelection = useRef(requestedId); routeSelection.current = requestedId;
-  const makeChat = (id: string, messages: UIMessage[]) => new Chat<UIMessage>({ id, messages, transport: new DefaultChatTransport({ api: '/api/chat', body: { conversationId: id }, prepareSendMessagesRequest: ({messages: turns}) => ({body:{conversationId:id,messages:turns.slice(-1).map(m=>({...m,parts:m.parts.filter(p=>p.type==='text')}))}}), fetch: async (input, init) => {
+  const makeChat = (id: string, messages: UIMessage[]) => new Chat<UIMessage>({ id, messages, transport: new DefaultChatTransport({ api: '/api/chat', body: { conversationId: id }, prepareSendMessagesRequest: ({messages: turns}) => ({body:{conversationId:id,clientTimezone:Intl.DateTimeFormat().resolvedOptions().timeZone,messages:turns.slice(-1).map(m=>({...m,parts:m.parts.filter(p=>p.type==='text')}))}}), fetch: async (input, init) => {
     const { data } = await supabase.auth.getSession();
     if (!data.session) throw new Error('请先登录 / Sign in first');
     const headers = new Headers(init?.headers); headers.set('Authorization', `Bearer ${data.session.access_token}`);

@@ -1,5 +1,5 @@
 import { createOpenAI } from "@ai-sdk/openai";
-import { experimental_streamTextLowMemory as streamTextLowMemory, type ModelMessage, type LanguageModelUsage } from "ai";
+import { experimental_streamTextLowMemory as streamTextLowMemory, stepCountIs, type ModelMessage, type LanguageModelUsage, type ToolSet } from "ai";
 import { guardAIStream, type TerminalAIEvent } from './stream-guard';
 import { normalizedAIError } from './errors';
 
@@ -16,6 +16,7 @@ export function createResponsesCall(
   instructions?: string,
   onTerminal?: (event: TerminalAIEvent) => Promise<void> | void,
   signal: AbortSignal = request.signal,
+  tools?: ToolSet,
 ) {
   const runIdFetch = createLovableAiGatewayRunIdFetch(getLovableAiGatewayRunId(request));
   let resolveHeaders: (value: { status: number; message?: string; type?: string; headers?: Headers }) => void = () => {};
@@ -44,6 +45,7 @@ export function createResponsesCall(
     ...(instructions ? { instructions } : {}),
     messages,
     abortSignal: signal,
+    ...(tools ? { tools, stopWhen: stepCountIs(5) } : {}),
     onEnd: event => { usage = event.totalUsage; },
     maxRetries: 0,
     streamRetries: 0,

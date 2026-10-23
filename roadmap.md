@@ -1,5 +1,13 @@
 # My tools migration
 
+# V1.6-A3 AI capability diagnosis and read-only tools
+- [x] Diagnose real model connection: Lovable AI Gateway /v1/responses, openai/gpt-6-astra, no mock replies, server-managed prompt, owner-scoped history, classified durable errors; report written without exposing keys.
+- [x] Add server-side read-only tool registry (get_system_datetime, list_available_apps, search_toolbox_apps, get_app_information) with zod validation, Responses function calling and safe tool-error results.
+- [x] Replace inline prompt with server-managed Chinese-first system prompt; client sends optional IANA timezone for local time answers.
+- [x] Persist tool call parts in conversation history and cancellation snapshots; 41 focused tests pass.
+- [x] Browser acceptance: real time/weekday answers, 212-entry real catalog listing, converter search, 和合本圣经 found in My Tools, follow-up context retained, UI model label matches real model, reload persistence verified, zero console errors.
+- [ ] Tool-failure live prompt not triggered in production path (covered by unit tests and safe-error code path only); second-account isolation and denial/recovery remain blocked as in V1.6-A.
+
 # V1.6-A AI desktop assistant phase one
 - [x] Receive the complete replacement requirements: threaded account-owned database history, Dock/window, top-bar panel, explicit central-search AI mode and AI settings.
 - [x] Inspect current AI, auth, existing AI history schema and shared desktop entries: current reply is fixed; ai_history has zero rows and no conversation identifiers; existing secure AI credential and default model listing are available.
