@@ -3,6 +3,7 @@ import { experimental_streamTextLowMemory as streamTextLowMemory, stepCountIs, t
 import { guardAIStream, type TerminalAIEvent } from './stream-guard';
 import { normalizedAIError } from './errors';
 import { writeAIDiagnostic } from './tool-diagnostics';
+import { datetimeToolChoice } from './timezone';
 
 import {
   createLovableAiGatewayRunIdFetch,
@@ -48,7 +49,7 @@ export function createResponsesCall(
     ...(instructions ? { instructions } : {}),
     messages,
     abortSignal: signal,
-    ...(tools ? { tools, stopWhen: stepCountIs(5), prepareStep: ({ stepNumber }) => ({ toolChoice: diagnostics?.requireDatetime && stepNumber === 0 ? { type: 'tool' as const, toolName: 'get_system_datetime' } : 'auto' as const }) } : {}),
+    ...(tools ? { tools, stopWhen: stepCountIs(5), prepareStep: ({ stepNumber }) => ({ toolChoice: datetimeToolChoice(diagnostics?.requireDatetime ?? false, stepNumber) }) } : {}),
     onEnd: event => { usage = event.totalUsage; },
     maxRetries: 0,
     streamRetries: 0,

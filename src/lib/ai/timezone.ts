@@ -18,3 +18,7 @@ export function requiresCurrentDatetime(text: string): boolean {
   return /^(?:(?:请|麻烦|再|请再|再请)?(?:告诉我|查一下|看看|看一下)?(?:现在|当前|今天)(?:的)?(?:时间|日期|几点(?:了)?|是?几号|是?星期几|是?周几|是?什么日期)|(?:再|请再)告诉我现在的时间|你可以看看系统的时间)$/u.test(question)
     || /^(?:what(?:'s| is) (?:the )?(?:current time|time(?: is it)?(?: now)?|date(?: today)?)|what day (?:is it|is today)|tell me (?:the )?(?:current time|time(?: again)?))$/i.test(question);
 }
+
+export function datetimeToolChoice(required: boolean, stepNumber: number) {
+  return required && stepNumber === 0 ? { type: 'tool' as const, toolName: 'get_system_datetime' } : 'auto' as const;
+}
