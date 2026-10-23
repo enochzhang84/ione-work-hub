@@ -48,7 +48,9 @@ test('tool registry is read-only: no write, delete or command-execution tools ex
 
 test('datetime tool executes without arguments and returns real fields', async () => {
   const tools = createAITools({ client: {} as never, timezone: 'Asia/Shanghai' });
-  const result = await tools.get_system_datetime.execute!({}, { toolCallId: 't', messages: [], abortSignal: new AbortController().signal });
+  const execute = tools.get_system_datetime.execute;
+  if (!execute) throw new Error('Clock executor missing');
+  const result = await execute({}, { toolCallId: 't', messages: [], abortSignal: new AbortController().signal });
   expect(result).toMatchObject({ timezone: 'Asia/Shanghai' });
 });
 
