@@ -21,7 +21,7 @@ test('system datetime is generated dynamically from the runtime clock', () => {
 test('invalid or missing timezone falls back to UTC', () => {
   expect(resolveTimezone(undefined)).toBe('UTC');
   expect(resolveTimezone('Not/AZone')).toBe('UTC');
-  expect(resolveTimezone('';)).toBe('UTC');
+  expect(resolveTimezone('')).toBe('UTC');
   expect(resolveTimezone('America/Los_Angeles')).toBe('America/Los_Angeles');
 });
 
