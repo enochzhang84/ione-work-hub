@@ -22,7 +22,6 @@ import { sourceFor } from '@/hooks/use-dock';
 import { DesktopAppView } from './DesktopAppView';
 import type { DockSource } from '@/lib/desktop/dock-policy';
 import { AiPage } from '@/components/apps/AiAssistant';
-import { useAIAssistant } from '@/hooks/use-ai-assistant';
 
 const Directory=lazy(()=>import('@/components/webdirectory/WebDirectory').then(m=>({default:m.WebDirectory})));
 const Software=lazy(()=>import('@/components/webdirectory/software-workspace').then(m=>({default:m.SoftwareWorkspace})));
@@ -32,7 +31,7 @@ const MyTools=lazy(()=>import('@/components/my-tools/MyToolsBrowser').then(m=>({
 export function DesktopShell(){
   const m=useDesktopWindows();const q=useDesktopPreferences();const p=q.preferences;const {sites}=useDirectorySites();const {language}=useLanguage();const zh=language==='zh-CN';const t=useT();const navigate=useNavigate();
   const dock=useDock();const [selection,setSelection]=useState<{id:string;serial:number}|null>(null);
-  const ai=useAIAssistant(); const [aiPanel,setAIPanel]=useState(false);
+  const [aiPanel,setAIPanel]=useState(false);
   const searchStr=useRouterState({select:s=>s.location.searchStr});
   useEffect(()=>{const id=new URLSearchParams(searchStr).get('dockWindow');if(id==='common')m.open('common');},[searchStr]);
   useEffect(()=>{if(new URLSearchParams(searchStr).get('aiConversation'))m.open('ai');},[]);
