@@ -131,7 +131,7 @@ export function getAppInformation(apps: ToolboxApp[], name: string): ToolboxApp 
 const toolError = (error: unknown) => ({ error: error instanceof Error ? error.message : '工具执行失败 / Tool execution failed' });
 
 /** Build the read-only tool set for one authenticated chat request. */
-export function createAITools(deps: { client: SupabaseClient<Database>; timezone?: string }) {
+export function createAITools(deps: { client: SupabaseClient<Database>; timezone?: string | undefined }) {
   let cached: Promise<ToolboxApp[]> | null = null;
   const apps = () => (cached ??= listToolboxApps(deps.client));
   return {

@@ -39,16 +39,20 @@ export function createAIStreamSnapshot() {
       }
     },
     message(): UIMessage | null {
-      const visible = parts.flatMap(part => {
-        if (part.kind === 'text') return part.text ? [{ type: part.type, text: part.text }] : [];
-        return [{
-          type: `tool-${part.toolName}`,
-          toolCallId: part.toolCallId,
-          state: part.output === undefined ? 'input-available' : 'output-available',
-          input: part.input,
-          ...(part.output === undefined ? {} : { output: part.output }),
-        }];
-      });
+      const visible: Record<string, unknown>[] = [];
+      for (const part of parts) {
+        if (part.kind === 'text') {
+          if (part.text) visible.push({ type: part.type, text: part.text });
+        } else {
+          visible.push({
+            type: `tool-${part.toolName}`,
+            toolCallId: part.toolCallId,
+            state: part.output === undefined ? 'input-available' : 'output-available',
+            input: part.input,
+            ...(part.output === undefined ? {} : { output: part.output }),
+          });
+        }
+      }
       return messageId && visible.length ? { id: messageId, role: 'assistant', parts: visible as UIMessage['parts'] } : null;
     },
   };
