@@ -1,5 +1,11 @@
 # My tools migration
 
+# V1.6-A5 real Dock chat tool-call stability
+- [ ] Trace Dock send-to-answer chain and compare previous automation with actual model requests; identify evidence-backed cause without guessing.
+- [ ] Repair only confirmed tool registration/execution/history/timezone issues and add safe request/model/tool outcome diagnostics; preserve all UI and business records.
+- [ ] Verify five consecutive current-time queries, weekday and three catalog questions through the authenticated Dock window; check saved history and focused regression tests.
+- [ ] Deliver root cause, changed files, actual API/model, tool results and remaining limits; do not publish or proceed to another version.
+
 # V1.6-A3 AI capability diagnosis and read-only tools
 - [x] Diagnose real model connection: Lovable AI Gateway /v1/responses, openai/gpt-6-astra, no mock replies, server-managed prompt, owner-scoped history, classified durable errors; report written without exposing keys.
 - [x] Add server-side read-only tool registry (get_system_datetime, list_available_apps, search_toolbox_apps, get_app_information) with zod validation, Responses function calling and safe tool-error results.
