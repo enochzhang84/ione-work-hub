@@ -5,6 +5,7 @@ export const conversationId = z.string().uuid();
 export const chatRequestSchema = z.object({
   conversationId,
   messages: z.array(z.object({ id: z.string().min(1), role: z.literal('user'), parts: z.array(z.object({ type: z.literal('text'), text: z.string() })).min(1) })).length(1),
+  clientTimezone: z.string().max(64).optional(),
 });
 export function aiFailure(status: number, type = '') {
   if (status === 401) return 'configuration' as const;

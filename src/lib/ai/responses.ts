@@ -1,5 +1,5 @@
 import { createOpenAI } from "@ai-sdk/openai";
-import { experimental_streamTextLowMemory as streamTextLowMemory, type ModelMessage, type LanguageModelUsage } from "ai";
+import { experimental_streamTextLowMemory as streamTextLowMemory, stepCountIs, type ModelMessage, type LanguageModelUsage, type ToolSet } from "ai";
 import { guardAIStream, type TerminalAIEvent } from './stream-guard';
 import { normalizedAIError } from './errors';
 
