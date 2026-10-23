@@ -8,6 +8,8 @@ import { sharedAIError } from './errors';
 import { cancellableAIResponse } from './cancellation';
 import { createAIFinalizer, type InterruptedAIStatus } from './lifecycle';
 import { createAIStreamSnapshot } from './stream-snapshot';
+import { AI_SYSTEM_PROMPT } from './system-prompt';
+import { createAITools } from './tools';
 
 export async function handleAIChat(request: Request, config: { url: string | undefined; key: string | undefined; aiKey: string | undefined }) {
   const controller = new AbortController();
@@ -24,7 +26,7 @@ export async function handleAIChat(request: Request, config: { url: string | und
     if (raw.length > 200_000) return new Response('会话过长，请新建对话 / Conversation too large; start a new conversation', { status: 400 });
     const parsed = chatRequestSchema.safeParse(JSON.parse(raw));
     if (!parsed.success) return new Response('无效的聊天请求 / Invalid chat request', { status: 400 });
-    const { conversationId, messages: submitted } = parsed.data;
+    const { conversationId, messages: submitted, clientTimezone } = parsed.data;
     const latest = submitted.at(-1);
     if (!latest || latest.role !== 'user' || !latest.parts.some(p => p.text.trim())) return new Response('请输入问题 / Question required', { status: 400 });
     const { data: owner, error: ownerError } = await client.from('ai_conversations').select('id,title').eq('id', conversationId).eq('user_id', userId).maybeSingle();
