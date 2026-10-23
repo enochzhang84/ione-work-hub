@@ -5,7 +5,7 @@ export type AIDiagnostic = {
   event: 'request' | 'upstream' | 'tool';
   request_id: string;
   model: string;
-  run_id?: string;
+  run_id?: string | undefined;
   tool?: AIToolName;
   success?: boolean;
   duration_ms?: number;
