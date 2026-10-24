@@ -4,8 +4,8 @@ import { chatRequestSchema } from '../src/lib/ai/policy';
 import { createAIStreamSnapshot } from '../src/lib/ai/stream-snapshot';
 
 const apps: ToolboxApp[] = [
-  { source: 'toolbox', name: '单位换算', nameEn: 'Unit Converter', category: '计算', description: '长度、面积、重量换算', route: '/app/tools/unit-converter', status: 'live' },
-  { source: 'my-tools', name: '和合本圣经', nameEn: null, category: '阅读', description: null, route: null, status: 'live' },
+  { app_id: 'tool:unit-converter', aliases: [], launch: null, source: 'toolbox', name: '单位换算', nameEn: 'Unit Converter', category: '计算', description: '长度、面积、重量换算', route: '/app/tools/unit-converter', status: 'live' },
+  { app_id: 'mytool:bible', aliases: [], launch: null, source: 'my-tools', name: '和合本圣经', nameEn: null, category: '阅读', description: null, route: null, status: 'live' },
 ];
 
 test('system datetime is generated dynamically from the runtime clock', () => {
@@ -38,9 +38,10 @@ test('app information finds real apps by Chinese or English name and reports mis
   expect(getAppInformation(apps, 'Photoshop')).toBeNull();
 });
 
-test('tool registry is read-only: no write, delete or command-execution tools exist', () => {
+test('tool registry allows the approved client launch only, without server writes or commands', () => {
   const tools = createAITools({ client: {} as never });
-  expect(Object.keys(tools).sort()).toEqual(['get_app_information', 'get_system_datetime', 'list_available_apps', 'search_toolbox_apps']);
+  expect(Object.keys(tools).sort()).toEqual(['get_app_information', 'get_system_datetime', 'list_available_apps', 'open_toolbox_app', 'search_toolbox_apps']);
+  expect(tools.open_toolbox_app.execute).toBeUndefined();
   for (const name of Object.keys(tools)) {
     expect(name).not.toMatch(/write|delete|remove|update|create|exec|run|sql|command/i);
   }
