@@ -13,7 +13,7 @@ import { createAITools } from './tools';
 import { replayAIHistory, persistedAIResponse } from './history';
 import { requiresCurrentDatetime } from './timezone';
 import { writeAIDiagnostic } from './tool-diagnostics';
-import { applyLaunchReceipts } from './launch-continuation';
+import { applyLaunchReceipts, pendingAppCalls, abandonPendingLaunches } from './launch-continuation';
 import { listToolboxApps } from './tools';
 
 export async function handleAIChat(request: Request, config: { url: string | undefined; key: string | undefined; aiKey: string | undefined }) {
@@ -69,7 +69,15 @@ export async function handleAIChat(request: Request, config: { url: string | und
       const { error } = await client.from('ai_messages').update({ parts: JSON.parse(JSON.stringify(parts)) as Json }).eq('conversation_id', conversationId).eq('user_id', userId).eq('sdk_id', response.id);
       if (error) return new Response('启动回执未保存 / Launch receipt not saved', { status: 500 });
       response.parts = parts;
-    } else messages.push(latest);
+    } else {
+      for (const previous of messages) {
+        if (!pendingAppCalls(previous.parts).length) continue;
+        previous.parts = abandonPendingLaunches(previous.parts);
+        const { error } = await client.from('ai_messages').update({ parts: JSON.parse(JSON.stringify(previous.parts)) as Json }).eq('conversation_id', conversationId).eq('user_id', userId).eq('sdk_id', previous.id);
+        if (error) return new Response('先前启动状态未保存 / Previous launch status not saved', { status: 500 });
+      }
+      messages.push(latest);
+    }
     const modelMessages = await convertToModelMessages(messages.map(message => ({ ...message, parts: replayAIHistory(message.parts) })), { ignoreIncompleteToolCalls: true });
     const { error: insertError } = continuation ? { error: null } : await client.from('ai_messages').insert({ conversation_id: conversationId, user_id: userId, sdk_id: latest.id, role: 'user', parts: latest.parts as Json });
     if (insertError) return new Response('问题未保存，未调用 AI / Question not saved; AI was not called', { status: 500 });

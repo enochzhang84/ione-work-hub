@@ -4,6 +4,12 @@ import { openAppInput, type LaunchReceipt, type ToolboxApp, resolveRegisteredLau
 export function pendingAppCalls(parts: UIMessage['parts']) {
   return parts.filter(part => part.type === 'tool-open_toolbox_app' && 'state' in part && part.state === 'input-available');
 }
+/** A fresh explicit user turn cancels unconfirmed old opens; hydration never launches them. */
+export function abandonPendingLaunches(parts: UIMessage['parts']): UIMessage['parts'] {
+  return parts.map(part => part.type === 'tool-open_toolbox_app' && 'state' in part && part.state === 'input-available'
+    ? { ...part, state: 'output-available', output: { result: 'unavailable', windowId: null, reason: 'Launch was not confirmed before a new user request. Do not claim it opened.' } } as UIMessage['parts'][number]
+    : part);
+}
 /** Apply only receipts bound to calls actually emitted and persisted by the server. */
 export function applyLaunchReceipts(parts: UIMessage['parts'], receipts: LaunchReceipt[], apps: ToolboxApp[]): UIMessage['parts'] | null {
   const pending = pendingAppCalls(parts);
