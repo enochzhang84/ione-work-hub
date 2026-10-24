@@ -1,6 +1,6 @@
 import { Chat, useChat } from '@ai-sdk/react';
-import { DefaultChatTransport, type UIMessage } from 'ai';
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { DefaultChatTransport, lastAssistantMessageIsCompleteWithToolCalls, type UIMessage } from 'ai';
+import { createContext, useContext, useEffect, useRef, useState, useCallback, type ReactNode } from 'react';
 import { useNavigate, useRouterState } from '@tanstack/react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
@@ -9,6 +9,10 @@ import { supabase } from '@/integrations/supabase/client';
 import { changeAIConversation, createAIConversation, getAISettings, listAIConversations, readAIConversation, saveAISettings } from '@/lib/ai/conversations.functions';
 import { AI_MODEL, conversationId } from '@/lib/ai/policy';
 import { toast } from 'sonner';
+import { resolveAILaunch } from '@/lib/ai/launch.functions';
+import { launchReceipt, openAppInput, type AppLaunchResult } from '@/lib/ai/app-registry';
+import { pendingAppCalls } from '@/lib/ai/launch-continuation';
+import type { DockTarget } from '@/lib/desktop/dock-policy';
 
 type Conversation = { id: string; title: string; model: string; updated_at: string };
 type Value = ReturnType<typeof useAssistantState>;
@@ -30,15 +34,55 @@ function useAssistantState() {
   const [chatInstance, setChatInstance] = useState(() => new Chat<UIMessage>({ id: 'inactive', messages: [] }));
   const current = useRef(chatInstance); current.current = chatInstance;
   const inProgress = useRef(false); const selecting = useRef<string | null>(null); const loadGeneration = useRef(0);
+  const resolveLaunch = useServerFn(resolveAILaunch);
+  const appLauncher = useRef<((target: DockTarget) => Promise<AppLaunchResult>) | null>(null);
+  const attachAppLauncher = useCallback((handler: (target: DockTarget) => Promise<AppLaunchResult>) => {
+    appLauncher.current = handler;
+    return () => { if (appLauncher.current === handler) appLauncher.current = null; };
+  }, []);
+  const handledLaunches = useRef(new Set<string>());
   const routeSelection = useRef(requestedId); routeSelection.current = requestedId;
-  const makeChat = (id: string, messages: UIMessage[]) => new Chat<UIMessage>({ id, messages, transport: new DefaultChatTransport({ api: '/api/chat', body: { conversationId: id }, prepareSendMessagesRequest: ({messages: turns}) => ({body:{conversationId:id,clientTimezone:Intl.DateTimeFormat().resolvedOptions().timeZone,messages:turns.slice(-1).map(m=>({...m,parts:m.parts.filter(p=>p.type==='text')}))}}), fetch: async (input, init) => {
+  const makeChat = (id: string, messages: UIMessage[]) => new Chat<UIMessage>({ id, messages,
+    sendAutomaticallyWhen: ({ messages: turns }) => Boolean(turns.at(-1)?.parts.some(part => part.type === 'tool-open_toolbox_app')) && lastAssistantMessageIsCompleteWithToolCalls({ messages: turns }),
+    transport: new DefaultChatTransport({ api: '/api/chat', body: { conversationId: id }, prepareSendMessagesRequest: ({messages: turns}) => {
+      const last = turns.at(-1);
+      const common = { conversationId: id, clientTimezone: Intl.DateTimeFormat().resolvedOptions().timeZone };
+      if (last?.role === 'assistant') {
+        const receipts = last.parts.flatMap(part => part.type === 'tool-open_toolbox_app' && 'output' in part && part.state === 'output-available' ? [launchReceipt.parse(part.output)] : []);
+        return { body: { ...common, continuation: { messageId: last.id, receipts } } };
+      }
+      return { body: { ...common, messages: turns.slice(-1).map(m => ({...m, parts: m.parts.filter(p => p.type === 'text')})) } };
+    }, fetch: async (input, init) => {
     const { data } = await supabase.auth.getSession();
     if (!data.session) throw new Error('请先登录 / Sign in first');
     const headers = new Headers(init?.headers); headers.set('Authorization', `Bearer ${data.session.access_token}`);
     const response = await fetch(input, { ...init, headers });
     if (!response.ok) throw new Error(await response.text());
     return response;
-  } }), onError: error => { setProblem(error.message); void qc.invalidateQueries({ queryKey: ['ai-settings', owner] }); }, onFinish: ({message,isAbort,isError}) => { void histories.refetch(); void settings.refetch(); if(isAbort || isError) { if(current.current.id===id)current.current.messages=current.current.messages.map(row=>row.id===message.id?{...row,metadata:{status:isAbort?'stopped':'failed'}}:row);return; } void read({data:id}).then(result=>{setLastUsage(result.messages.filter(m=>m.usage).at(-1)?.usage??null);if(message.parts.length&&!result.messages.some(row=>row.sdk_id===message.id))setProblem('AI 回复未保存 / AI reply was not saved');}).catch(()=>setProblem('AI 回复保存状态未确认 / Could not verify AI reply persistence')); } });
+  } }), onError: error => { setProblem(error.message); void qc.invalidateQueries({ queryKey: ['ai-settings', owner] }); }, onFinish: async ({message,isAbort,isError}) => {
+    void histories.refetch(); void settings.refetch();
+    if(isAbort || isError) { if(current.current.id===id)current.current.messages=current.current.messages.map(row=>row.id===message.id?{...row,metadata:{status:isAbort?'stopped':'failed'}}:row);return; }
+    try {
+      const result = await read({data:id});
+      setLastUsage(result.messages.filter(m=>m.usage).at(-1)?.usage??null);
+      if(message.parts.length&&!result.messages.some(row=>row.sdk_id===message.id)) { setProblem('AI 回复未保存 / AI reply was not saved'); return; }
+      // Wait for end-of-stream persistence before resolving an app. Reload never replays a launch.
+      for (const part of pendingAppCalls(message.parts)) {
+        if (!('toolCallId' in part) || !('input' in part) || current.current.id !== id) continue;
+        const key = `${id}:${part.toolCallId}`;
+        if (handledLaunches.current.has(key)) continue;
+        handledLaunches.current.add(key);
+        const input = openAppInput.safeParse(part.input);
+        if (!input.success) { setProblem('应用启动参数无效 / Invalid app launch input'); continue; }
+        let outcome: AppLaunchResult = { result: 'unavailable', windowId: null };
+        try {
+          const resolved = await resolveLaunch({ data: { conversationId: id, messageId: message.id, toolCallId: part.toolCallId } });
+          if (resolved && appLauncher.current) outcome = await appLauncher.current(resolved.target);
+        } catch { /* Return an actual failed attempt, not an invented success. */ }
+        void current.current.addToolOutput({ tool: 'open_toolbox_app', toolCallId: part.toolCallId, output: { toolCallId: part.toolCallId, appId: input.data.app_id, ...outcome } });
+      }
+    } catch { setProblem('AI 回复保存状态未确认 / Could not verify AI reply persistence'); }
+  } });
   const chat = useChat({ chat: chatInstance });
   const busy = chat.status === 'submitted' || chat.status === 'streaming';
   const go = (id: string) => {
@@ -86,5 +130,5 @@ function useAssistantState() {
     } catch (error) { setProblem(error instanceof Error ? error.message : '更改未保存 / Change not saved'); }
   };
   useEffect(() => () => { void current.current.stop(); }, []);
-  return { ...chat, active, histories, settings, loading, busy, problem, lastUsage, send, newConversation, select: load, ensure, edit, stop: () => { void chat.stop(); }, setStream: async (stream: boolean) => { try { await saveSettings({ data: { stream } }); await settings.refetch(); } catch (error) { toast.error(error instanceof Error ? error.message : 'AI settings not saved'); } }, model: AI_MODEL };
+  return { ...chat, attachAppLauncher, active, histories, settings, loading, busy, problem, lastUsage, send, newConversation, select: load, ensure, edit, stop: () => { void chat.stop(); }, setStream: async (stream: boolean) => { try { await saveSettings({ data: { stream } }); await settings.refetch(); } catch (error) { toast.error(error instanceof Error ? error.message : 'AI settings not saved'); } }, model: AI_MODEL };
 }

@@ -22,6 +22,9 @@ import { sourceFor } from '@/hooks/use-dock';
 import { DesktopAppView } from './DesktopAppView';
 import type { DockSource } from '@/lib/desktop/dock-policy';
 import { AiPage } from '@/components/apps/AiAssistant';
+import { AILaunchBridge } from './AILaunchBridge';
+import { isVerifiedWindowTarget, type AppLaunchResult } from '@/lib/ai/app-registry';
+import type { DockTarget } from '@/lib/desktop/dock-policy';
 
 const Directory=lazy(()=>import('@/components/webdirectory/WebDirectory').then(m=>({default:m.WebDirectory})));
 const Software=lazy(()=>import('@/components/webdirectory/software-workspace').then(m=>({default:m.SoftwareWorkspace})));
@@ -51,12 +54,32 @@ export function DesktopShell(){
   useEffect(()=>{const el=document.documentElement;const accent=`accent-${p.accent}`;el.classList.add(accent);el.classList.toggle('no-motion',!p.animations);return()=>{el.classList.remove(accent,'no-motion');};},[p.accent,p.animations]);
   const save=(patch:Parameters<typeof q.save.mutate>[0])=>q.save.mutateAsync(patch).then(()=>undefined,(e:Error)=>{toast.error(e.message);throw e;});
   const openUrl=(url:string,details:{name?:string;icon?:string|null;explicitAdmin?:boolean;source?:DockSource}={})=>{if(!dock)return false;const r=resolveAppLaunch(url,window.location.origin,details.explicitAdmin===true);if(r.mode==='admin')return false;const target=details.source?dock.targets.find(t=>t.source===details.source?.source&&t.id===details.source?.id):dock.targets.find(t=>t.route===url);dock.open({...target,...(details.source??sourceFor('launch',url,url)),name:details.source?(details.name??target?.name??url):(target?.name??details.name??url),icon:details.icon??target?.icon??null,route:url,launchMode:r.mode==='external'?'external':'route',explicitAdmin:details.explicitAdmin});return true;};
-  return <AppLauncherProvider value={{launchRoute:openUrl,launch:target=>dock?.open(target)}}><main className={`desktop-shell wallpaper-${wallpaperClass} dock-at-${p.dockPosition} ${p.dockAutoHide?'dock-autohide':''} ${p.translucent?'windows-translucent':''}`} style={{'--window-blur':`${p.blur}px`} as CSSProperties} onClickCapture={event=>{if(!isPlainLaunch(event)||!(event.target instanceof Element))return;const a=event.target.closest('a');if(!a||a.hasAttribute('download')||a.closest('[data-launch-escape],[data-app-launch]'))return;const url=a.getAttribute('href');if(!url)return;if(openUrl(url,{name:a.textContent?.trim()??url,explicitAdmin:a.hasAttribute('data-admin-launch')})){event.preventDefault();event.stopPropagation();}}}>
+  const launchVerified = async (target: DockTarget): Promise<AppLaunchResult> => {
+    if (!dock?.ready || !isVerifiedWindowTarget(target, window.location.origin) || !target.windowApp) return { result: 'unavailable', windowId: null };
+    const id = target.windowApp;
+    const existed = m.windows.some(w => w.appId === id);
+    dock.open(target);
+    return new Promise(resolve => {
+      let finished = false;
+      const observer = new MutationObserver(check);
+      const timer = setTimeout(() => finish({ result: 'unavailable', windowId: null }), 10000);
+      function finish(result: AppLaunchResult) { if (finished) return; finished = true; clearTimeout(timer); observer.disconnect(); resolve(result); }
+      function check() {
+        const section = [...document.querySelectorAll<HTMLElement>('[data-desktop-window]')].find(el => el.dataset['desktopWindow'] === id);
+        if (section && !section.hidden && section.classList.contains('is-focused') && section.querySelector('[data-app-ready]')) finish({ result: existed ? 'focused' : 'opened', windowId: id });
+      }
+      observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+      check();
+    });
+  };
+  return <AppLauncherProvider value={{launchRoute:openUrl,launch:target=>dock?.open(target),launchVerified}}><main className={`desktop-shell wallpaper-${wallpaperClass} dock-at-${p.dockPosition} ${p.dockAutoHide?'dock-autohide':''} ${p.translucent?'windows-translucent':''}`} style={{'--window-blur':`${p.blur}px`} as CSSProperties} onClickCapture={event=>{if(!isPlainLaunch(event)||!(event.target instanceof Element))return;const a=event.target.closest('a');if(!a||a.hasAttribute('download')||a.closest('[data-launch-escape],[data-app-launch]'))return;const url=a.getAttribute('href');if(!url)return;if(openUrl(url,{name:a.textContent?.trim()??url,explicitAdmin:a.hasAttribute('data-admin-launch')})){event.preventDefault();event.stopPropagation();}}}>
+    <AILaunchBridge/>
     <div className={`desktop-wallpaper fit-${p.fit} pos-${p.position}`} aria-hidden="true" style={wallpaperImage?{backgroundImage:`url("${wallpaperImage}")`}:undefined}/>
     <ContextMenu><ContextMenuTrigger asChild disabled={!p.desktopMenu}><div className="desktop-blank" aria-label={zh?'桌面':'Desktop'}/></ContextMenuTrigger><ContextMenuContent className="z-[300]" onPointerUpCapture={event=>{if(event.button!==0)event.stopPropagation();}}><ContextMenuItem onSelect={()=>m.open('settings')}>{zh?'更换壁纸':'Change wallpaper'}</ContextMenuItem>{(['directory','common','favorites'] as const).map(app=><ContextMenuItem key={app} onSelect={()=>m.open(app)}>{APP_TITLES[app]?.[zh?1:0]??app}</ContextMenuItem>)}<ContextMenuSeparator/><ContextMenuItem onSelect={()=>window.location.reload()}>{zh?'刷新桌面':'Refresh desktop'}</ContextMenuItem><ContextMenuItem onSelect={()=>m.open('settings')}>{zh?'桌面设置':'Desktop settings'}</ContextMenuItem></ContextMenuContent></ContextMenu>
     <DesktopTopBar city={p.city} clock={p} onSettings={()=>m.open('settings')} onAI={()=>setAIPanel(v=>!v)}/>
     {q.isError&&<p role="alert" className="absolute left-4 top-16 text-xs text-destructive">{zh?'桌面偏好读取失败':'Desktop preferences unavailable'}</p>}
     <div className="desktop-window-area">{m.windows.map(w=><DesktopWindow key={w.windowId} state={w} title={w.title??APP_TITLES[w.appId]?.[zh?1:0]??w.appId} manager={m}><Suspense fallback={<div className="p-8 text-sm text-muted-foreground">{t('common.loading')}</div>}>
+      <span hidden data-app-ready={w.appId}/>
       {w.appId==='directory'&&<Directory embedded/>}
       {(['common','favorites','recent'] as string[]).includes(w.appId)&&<div className="p-4"><Software view={w.appId as 'common'|'favorites'|'recent'}/></div>}
       {w.appId==='settings'&&<Settings preferences={p} save={save}/>}
