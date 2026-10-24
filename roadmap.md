@@ -1,5 +1,10 @@
 # My tools migration
 
+# V1.6-A4 real app recognition and launching
+- [ ] Audit registered apps, real Private Drive identity, aliases and existing launcher/AI tool boundary.
+- [ ] Integrate real registry/catalog search and validated client app launching with actual open/focus results; preserve data, permissions, Dock and history safety.
+- [ ] Test required aliases, AI/converter windows, app listing and nonexistent app through real Dock chat; verify regressions and deliver limitations report without publishing.
+
 # V1.6-A5 real Dock chat tool-call stability
 - [x] Trace actual Dock send-to-answer chain: historical 23:04:49/23:05:27 gateway calls had no tool definitions and an old no-tools prompt; current preview uses all four tools. Published deployment/caller attribution is not proven from these logs.
 - [x] Repair first-step clock selection, legacy tool replay boundaries and saved/browser timezone handling; add safe request/model/tool outcome diagnostics without UI, Dock, schema/RLS or business-record edits.
