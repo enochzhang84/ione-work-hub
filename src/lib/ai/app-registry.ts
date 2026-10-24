@@ -10,6 +10,8 @@ export type ToolboxApp = {
   category: string | null; description: string | null; route: string | null; status: string;
   launch: DockTarget | null;
   launchParams?: { category: string };
+  sourceLink?: string | null;
+  unavailableReason?: string;
 };
 export const launchParameters = z.object({ category: z.string().nullable() }).strict().nullable();
 export const openAppInput = z.object({ app_id: z.string(), parameters: launchParameters }).strict();

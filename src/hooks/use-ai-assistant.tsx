@@ -42,6 +42,7 @@ function useAssistantState() {
   }, []);
   const handledLaunches = useRef(new Set<string>());
   const receiptBatches = useRef(new Map<string, { receipts: LaunchReceipt[]; submitted: boolean }>());
+  const requestRunIds = useRef(new Map<string, string>());
   const mounted = useRef(true);
   const launchEpoch = useRef(0);
   const [launching, setLaunching] = useState(false);
@@ -65,7 +66,11 @@ function useAssistantState() {
     const { data } = await supabase.auth.getSession();
     if (!data.session) throw new Error('请先登录 / Sign in first');
     const headers = new Headers(init?.headers); headers.set('Authorization', `Bearer ${data.session.access_token}`);
+    const continuationRunId = receiptBatches.current.get(`${id}:${current.current.messages.at(-1)?.id}`)?.submitted ? requestRunIds.current.get(id) : undefined;
+    if (continuationRunId) headers.set('X-Lovable-AIG-Run-ID', continuationRunId);
     const response = await fetch(input, { ...init, headers });
+    const runId = response.headers.get('X-Lovable-AIG-Run-ID');
+    if (runId) requestRunIds.current.set(id, runId);
     if (!response.ok) throw new Error(await response.text());
     return response;
   } }), onError: error => { setProblem(error.message); void qc.invalidateQueries({ queryKey: ['ai-settings', owner] }); }, onFinish: async ({message,isAbort,isError}) => {

@@ -107,6 +107,8 @@ export async function listToolboxApps(client: SupabaseClient<Database>): Promise
       const supported = group || runtime || window?.mode === 'window';
       apps.push({
         app_id: `mytool:${item.id}`,
+        sourceLink: item.link_url ?? item.external_url,
+        ...(!supported ? { unavailableReason: resolved.type === 'pending' ? `${resolved.module}: ${resolved.reason}${resolved.detail ? ` — ${resolved.detail}` : ''}` : resolved.type === 'external' ? 'External website; not a desktop window' : 'No verified runtime entry' } : {}),
         source: 'my-tools',
         name: item.title,
         nameEn: null,
