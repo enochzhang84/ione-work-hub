@@ -13,7 +13,7 @@ import { createAITools } from './tools';
 import { replayAIHistory, persistedAIResponse } from './history';
 import { requiresCurrentDatetime } from './timezone';
 import { writeAIDiagnostic } from './tool-diagnostics';
-import { applyLaunchReceipts, pendingAppCalls, abandonPendingLaunches } from './launch-continuation';
+import { applyLaunchReceipts, pendingAppCalls, abandonPendingLaunches, preserveContinuationSnapshot } from './launch-continuation';
 import { listToolboxApps } from './tools';
 
 export async function handleAIChat(request: Request, config: { url: string | undefined; key: string | undefined; aiKey: string | undefined }) {
@@ -79,20 +79,22 @@ export async function handleAIChat(request: Request, config: { url: string | und
       messages.push(latest);
     }
     const modelMessages = await convertToModelMessages(messages.map(message => ({ ...message, parts: replayAIHistory(message.parts) })), { ignoreIncompleteToolCalls: true });
+    const continuedMessage = continuation ? messages.at(-1) ?? null : null;
     const { error: insertError } = continuation ? { error: null } : await client.from('ai_messages').insert({ conversation_id: conversationId, user_id: userId, sdk_id: latest.id, role: 'user', parts: latest.parts as Json });
     if (insertError) return new Response('问题未保存，未调用 AI / Question not saved; AI was not called', { status: 500 });
     markInterrupted = async status => {
-      const { error } = await client.from('ai_messages').update({ status }).eq('conversation_id', conversationId).eq('sdk_id', latest.id).eq('user_id', userId);
+      const { error } = continuation ? { error: null } : await client.from('ai_messages').update({ status }).eq('conversation_id', conversationId).eq('sdk_id', latest.id).eq('user_id', userId);
       if (error) throw new Error('问题状态未保存 / Question status not saved');
       const partial = snapshot.message();
       if (partial) {
-        const { error: partialError } = await client.from('ai_messages').upsert({ conversation_id: conversationId, user_id: userId, sdk_id: partial.id, role: 'assistant', parts: JSON.parse(JSON.stringify(partial.parts)) as Json, status }, { onConflict: 'conversation_id,sdk_id' });
+        const merged = preserveContinuationSnapshot(continuedMessage, partial);
+        const { error: partialError } = await client.from('ai_messages').upsert({ conversation_id: conversationId, user_id: userId, sdk_id: partial.id, role: 'assistant', parts: JSON.parse(JSON.stringify(merged.parts)) as Json, status }, { onConflict: 'conversation_id,sdk_id' });
         if (partialError) throw new Error('AI 部分回复未保存 / Partial AI reply was not saved');
       }
     };
     const latestText = latest.parts.filter(part => part.type === 'text').map(part => part.text).join('\n');
     const { error: titleError } = await client.from('ai_conversations').update({ updated_at: new Date().toISOString(), ...(!continuation && owner.title === '新对话' ? { title: latestText.slice(0, 60) } : {}) }).eq('id', conversationId).eq('user_id', userId);
-    if (titleError) { const {error}=await client.from('ai_messages').update({status:'failed'}).eq('conversation_id',conversationId).eq('sdk_id',latest.id).eq('user_id',userId);return new Response(error?'会话状态保存失败，未调用 AI / Could not save status; AI was not called':'问题已保存，但会话更新失败，未调用 AI / Question saved, conversation update failed; AI was not called',{status:500}); }
+    if (titleError) { const {error}=continuation?{error:null}:await client.from('ai_messages').update({status:'failed'}).eq('conversation_id',conversationId).eq('sdk_id',latest.id).eq('user_id',userId);return new Response(error?'会话状态保存失败，未调用 AI / Could not save status; AI was not called':'问题已保存，但会话更新失败，未调用 AI / Question saved, conversation update failed; AI was not called',{status:500}); }
     let safeError = 'AI 回复中断 / AI reply interrupted';
     const persistFailure=async(status:number,type:string)=>{
       const failure=aiFailure(status,type);if(!failure)return;
@@ -113,7 +115,7 @@ export async function handleAIChat(request: Request, config: { url: string | und
         const {data: current, error: currentError} = await client.from('ai_conversations').select('id').eq('id',conversationId).eq('user_id',userId).eq('generation_token',token).maybeSingle();
         if(currentError || !current) throw new Error('AI 回复未保存 / AI reply was not saved');
         const status = signal.aborted || isAborted || isCancelled ? 'stopped' : outcome.status === 'completed' ? 'completed' : 'failed';
-        if(!responseMessage.parts.length){const {error}=await client.from('ai_messages').update({status:status==='completed'?'failed':status}).eq('conversation_id',conversationId).eq('sdk_id',latest.id).eq('user_id',userId);if(error)throw new Error('问题状态未保存 / Question status not saved');return;}
+        if(!responseMessage.parts.length){const {error}=continuation?{error:null}:await client.from('ai_messages').update({status:status==='completed'?'failed':status}).eq('conversation_id',conversationId).eq('sdk_id',latest.id).eq('user_id',userId);if(error)throw new Error('问题状态未保存 / Question status not saved');return;}
         const parts = persistedAIResponse(responseMessage.parts);
         const usage = status === 'completed' ? call.getUsage() : null;
         const { error } = await client.from('ai_messages').upsert({ conversation_id: conversationId, user_id: userId, sdk_id: responseMessage.id, role: 'assistant', parts: JSON.parse(JSON.stringify(parts)) as Json, status, usage: usage ? JSON.parse(JSON.stringify(usage)) as Json : null }, { onConflict: 'conversation_id,sdk_id' });
@@ -130,7 +132,7 @@ export async function handleAIChat(request: Request, config: { url: string | und
       safeError = upstream.message ?? `AI service error (${upstream.status})`;
       const failure = aiFailure(upstream.status, upstream.type);
       if (failure) await persistFailure(upstream.status,upstream.type??'');
-      const {error:failedError}=await client.from('ai_messages').update({ status: 'failed' }).eq('conversation_id', conversationId).eq('sdk_id', latest.id).eq('user_id', userId);
+      const {error:failedError}=continuation?{error:null}:await client.from('ai_messages').update({ status: 'failed' }).eq('conversation_id', conversationId).eq('sdk_id', latest.id).eq('user_id', userId);
       if(failedError)return new Response('问题状态保存失败 / Could not save question status',{status:500});
       return new Response(safeError, { status: upstream.status, headers: getLovableAiGatewayResponseHeaders(upstream.headers) });
     }

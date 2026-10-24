@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { convertToModelMessages, type UIMessage } from 'ai';
 import { registeredDesktopApps, catalogAppAliases, findRegisteredApp, searchRegisteredApps, resolveRegisteredLaunch, isVerifiedWindowTarget, openAppInput, type ToolboxApp } from '../src/lib/ai/app-registry';
-import { applyLaunchReceipts, abandonPendingLaunches } from '../src/lib/ai/launch-continuation';
+import { applyLaunchReceipts, abandonPendingLaunches, preserveContinuationSnapshot } from '../src/lib/ai/launch-continuation';
 import { replayAIHistory } from '../src/lib/ai/history';
 import { chatRequestSchema } from '../src/lib/ai/policy';
 import { activateWindow } from '../src/lib/desktop/window-policy';
@@ -87,4 +87,12 @@ test('successive launches accept only the new pending batch, not previous receip
   const next: UIMessage['parts'] = [...first, { type: 'step-start' }, { type: 'tool-open_toolbox_app', toolCallId: 'call2', state: 'input-available', input: { app_id: 'ai', parameters: null } }];
   expect(applyLaunchReceipts(next, [{ toolCallId: 'call2', appId: 'ai', result: 'focused', windowId: 'ai' }], apps)).not.toBeNull();
   expect(applyLaunchReceipts(next, [{ toolCallId: 'call1', appId: 'drive', result: 'opened', windowId: 'drive' }, { toolCallId: 'call2', appId: 'ai', result: 'focused', windowId: 'ai' }], apps)).toBeNull();
+});
+test('cancelled continuation retains earlier confirmed window receipts and delivered new text', () => {
+  const parts = applyLaunchReceipts(pending, [{ toolCallId: 'call1', appId: 'drive', result: 'opened', windowId: 'drive' }], apps);
+  if (!parts) throw new Error('Confirmed receipt missing');
+  const merged = preserveContinuationSnapshot({ id: 'reply', role: 'assistant', parts }, { id: 'reply', role: 'assistant', parts: [{ type: 'step-start' }, { type: 'text', text: '已打开' }] });
+  expect(merged.parts).toHaveLength(4);
+  expect(JSON.stringify(merged.parts)).toContain('opened');
+  expect(JSON.stringify(merged.parts)).toContain('已打开');
 });
