@@ -195,6 +195,7 @@ export function createAITools(deps: { client: SupabaseClient<Database>; timezone
     open_toolbox_app: tool({
       description: '仅在用户明确要求打开应用时使用。先查询真实目录确定唯一 app_id；parameters 必须为 null，或仅使用目录返回的 category。此工具由客户端验证并通过现有 AppLauncher 打开窗口；等待实际回执才能声称打开。不能打开任意 URL、外部网站、后台或未迁移模块。',
       inputSchema: openAppInput,
+      outputSchema: z.object({ toolCallId: z.string(), appId: z.string(), result: z.string(), windowId: z.string().nullable() }),
       strict: true,
       // Deliberately no server execute: SDK client-tool result continues this request.
     }),

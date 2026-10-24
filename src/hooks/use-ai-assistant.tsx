@@ -48,7 +48,11 @@ function useAssistantState() {
       const last = turns.at(-1);
       const common = { conversationId: id, clientTimezone: Intl.DateTimeFormat().resolvedOptions().timeZone };
       if (last?.role === 'assistant') {
-        const receipts = last.parts.flatMap(part => part.type === 'tool-open_toolbox_app' && 'output' in part && part.state === 'output-available' ? [launchReceipt.parse(part.output)] : []);
+        const receipts = last.parts.flatMap(part => {
+          if (part.type !== 'tool-open_toolbox_app' || !('output' in part) || part.state !== 'output-available') return [];
+          const receipt = launchReceipt.safeParse(part.output);
+          return receipt.success ? [receipt.data] : [];
+        });
         return { body: { ...common, continuation: { messageId: last.id, receipts } } };
       }
       return { body: { ...common, messages: turns.slice(-1).map(m => ({...m, parts: m.parts.filter(p => p.type === 'text')})) } };
