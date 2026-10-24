@@ -65,7 +65,7 @@ export function resolveRegisteredLaunch(apps: ToolboxApp[], input: OpenAppInput)
 }
 /** No external tabs, admin paths, guessed routes or app-controlled arbitrary parameters. */
 export function isVerifiedWindowTarget(target: DockTarget, origin: string): boolean {
-  if (target.launchMode === 'mytool') return target.source === 'mytool' && target.appId === `mytool:${target.selectionId}` && target.windowApp === target.appId && target.route === '/my-tools';
+  if (target.launchMode === 'mytool') return target.source === 'mytool' && target.appId === `mytool:${target.selectionId}` && target.windowApp === (target.catalogGroup ? 'my-tools' : target.appId) && target.route === '/my-tools';
   if (!target.route || !target.windowApp) return false;
   const result = resolveAppLaunch(target.route, origin);
   return result.mode === 'window' && result.app !== 'desktop' && result.app === target.windowApp;

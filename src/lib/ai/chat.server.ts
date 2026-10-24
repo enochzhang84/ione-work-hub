@@ -13,6 +13,8 @@ import { createAITools } from './tools';
 import { replayAIHistory, persistedAIResponse } from './history';
 import { requiresCurrentDatetime } from './timezone';
 import { writeAIDiagnostic } from './tool-diagnostics';
+import { applyLaunchReceipts } from './launch-continuation';
+import { listToolboxApps } from './tools';
 
 export async function handleAIChat(request: Request, config: { url: string | undefined; key: string | undefined; aiKey: string | undefined }) {
   const controller = new AbortController();
@@ -29,9 +31,10 @@ export async function handleAIChat(request: Request, config: { url: string | und
     if (raw.length > 200_000) return new Response('会话过长，请新建对话 / Conversation too large; start a new conversation', { status: 400 });
     const parsed = chatRequestSchema.safeParse(JSON.parse(raw));
     if (!parsed.success) return new Response('无效的聊天请求 / Invalid chat request', { status: 400 });
-    const { conversationId, messages: submitted, clientTimezone } = parsed.data;
-    const latest = submitted.at(-1);
-    if (!latest || latest.role !== 'user' || !latest.parts.some(p => p.text.trim())) return new Response('请输入问题 / Question required', { status: 400 });
+    const { conversationId, clientTimezone } = parsed.data;
+    const continuation = 'continuation' in parsed.data ? parsed.data.continuation : null;
+    const submitted = 'messages' in parsed.data ? parsed.data.messages.at(-1) : null;
+    if (!continuation && (!submitted || !submitted.parts.some(p => p.text.trim()))) return new Response('请输入问题 / Question required', { status: 400 });
     const { data: owner, error: ownerError } = await client.from('ai_conversations').select('id,title').eq('id', conversationId).eq('user_id', userId).maybeSingle();
     if (ownerError || !owner) return new Response('无法访问此私人会话 / Private conversation unavailable', { status: 403 });
     const requestId = crypto.randomUUID();
@@ -51,12 +54,24 @@ export async function handleAIChat(request: Request, config: { url: string | und
     release = async () => { const {error} = await client.rpc('release_ai_generation', { p_conversation: conversationId, p_token: token }); if (error) throw new Error('会话状态未保存 / Conversation state was not saved'); };
     const { data: saved, error: savedError } = await client.from('ai_messages').select('sdk_id,role,parts,status').eq('user_id', userId).eq('conversation_id', conversationId).order('created_at').order('id');
     if (savedError) return new Response('会话读取失败 / Could not read conversation', { status: 500 });
-    if (saved?.some(row => row.sdk_id === latest.id)) return new Response('此问题已经发送，请发送新问题 / This question was already sent', { status: 409 });
+    if (submitted && saved?.some(row => row.sdk_id === submitted.id)) return new Response('此问题已经发送，请发送新问题 / This question was already sent', { status: 409 });
     // Context comes from owner-scoped storage, never client-supplied assistant/system turns.
     const messages: UIMessage[] = (saved ?? []).filter(row => row.status !== 'failed').map(row => ({ id: row.sdk_id, role: row.role as 'user' | 'assistant', parts: Array.isArray(row.parts) ? row.parts as UIMessage['parts'] : [] }));
-    messages.push(latest);
+    const previousUser = [...messages].reverse().find(message => message.role === 'user');
+    const latest = submitted ?? previousUser;
+    if (!latest) return new Response('启动会话无效 / Invalid launch conversation', { status: 400 });
+    if (continuation) {
+      const response = messages.at(-1);
+      const row = saved?.at(-1);
+      if (!response || response.role !== 'assistant' || response.id !== continuation.messageId || row?.status !== 'completed') return new Response('启动回执已失效 / Stale launch receipt', { status: 409 });
+      const parts = applyLaunchReceipts(response.parts, continuation.receipts, await listToolboxApps(client));
+      if (!parts) return new Response('启动回执无效 / Invalid launch receipt', { status: 400 });
+      const { error } = await client.from('ai_messages').update({ parts: JSON.parse(JSON.stringify(parts)) as Json }).eq('conversation_id', conversationId).eq('user_id', userId).eq('sdk_id', response.id);
+      if (error) return new Response('启动回执未保存 / Launch receipt not saved', { status: 500 });
+      response.parts = parts;
+    } else messages.push(latest);
     const modelMessages = await convertToModelMessages(messages.map(message => ({ ...message, parts: replayAIHistory(message.parts) })), { ignoreIncompleteToolCalls: true });
-    const { error: insertError } = await client.from('ai_messages').insert({ conversation_id: conversationId, user_id: userId, sdk_id: latest.id, role: 'user', parts: latest.parts as Json });
+    const { error: insertError } = continuation ? { error: null } : await client.from('ai_messages').insert({ conversation_id: conversationId, user_id: userId, sdk_id: latest.id, role: 'user', parts: latest.parts as Json });
     if (insertError) return new Response('问题未保存，未调用 AI / Question not saved; AI was not called', { status: 500 });
     markInterrupted = async status => {
       const { error } = await client.from('ai_messages').update({ status }).eq('conversation_id', conversationId).eq('sdk_id', latest.id).eq('user_id', userId);
@@ -67,7 +82,8 @@ export async function handleAIChat(request: Request, config: { url: string | und
         if (partialError) throw new Error('AI 部分回复未保存 / Partial AI reply was not saved');
       }
     };
-    const { error: titleError } = await client.from('ai_conversations').update({ updated_at: new Date().toISOString(), ...(owner.title === '新对话' ? { title: latest.parts.map(p => p.text).join('').slice(0, 60) } : {}) }).eq('id', conversationId).eq('user_id', userId);
+    const latestText = latest.parts.filter(part => part.type === 'text').map(part => part.text).join('\n');
+    const { error: titleError } = await client.from('ai_conversations').update({ updated_at: new Date().toISOString(), ...(!continuation && owner.title === '新对话' ? { title: latestText.slice(0, 60) } : {}) }).eq('id', conversationId).eq('user_id', userId);
     if (titleError) { const {error}=await client.from('ai_messages').update({status:'failed'}).eq('conversation_id',conversationId).eq('sdk_id',latest.id).eq('user_id',userId);return new Response(error?'会话状态保存失败，未调用 AI / Could not save status; AI was not called':'问题已保存，但会话更新失败，未调用 AI / Question saved, conversation update failed; AI was not called',{status:500}); }
     let safeError = 'AI 回复中断 / AI reply interrupted';
     const persistFailure=async(status:number,type:string)=>{
@@ -78,7 +94,7 @@ export async function handleAIChat(request: Request, config: { url: string | und
       if(error)throw new Error('无法保存 AI 暂停状态 / Could not persist AI paused state');
     };
     const call = createResponsesCall(request, { apiKey: config.aiKey, baseURL: 'https://ai.gateway.lovable.dev/v1', model: AI_MODEL }, modelMessages,
-      AI_SYSTEM_PROMPT,async event=>{safeError=event.message;if(!event.refusal)await persistFailure(event.status,event.type);}, signal, createAITools({ client, timezone: clientTimezone, savedTimezone, requestId }), { requestId, requireDatetime: requiresCurrentDatetime(latest.parts.map(part => part.text).join('\n')) });
+      AI_SYSTEM_PROMPT,async event=>{safeError=event.message;if(!event.refusal)await persistFailure(event.status,event.type);}, signal, createAITools({ client, timezone: clientTimezone, savedTimezone, requestId }), { requestId, requireDatetime: !continuation && requiresCurrentDatetime(latestText) });
     const response = call.result.toUIMessageStreamResponse({
       originalMessages: messages,
       generateMessageId: () => crypto.randomUUID(),
