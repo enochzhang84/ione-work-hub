@@ -49,7 +49,7 @@ export function createResponsesCall(
     ...(instructions ? { instructions } : {}),
     messages,
     abortSignal: signal,
-    ...(tools ? { tools, stopWhen: stepCountIs(5), prepareStep: ({ stepNumber }) => ({ toolChoice: datetimeToolChoice(diagnostics?.requireDatetime ?? false, stepNumber) }) } : {}),
+    ...(tools ? { tools, stopWhen: stepCountIs(50), prepareStep: ({ stepNumber }) => ({ toolChoice: datetimeToolChoice(diagnostics?.requireDatetime ?? false, stepNumber) }) } : {}),
     onEnd: event => { usage = event.totalUsage; },
     maxRetries: 0,
     streamRetries: 0,

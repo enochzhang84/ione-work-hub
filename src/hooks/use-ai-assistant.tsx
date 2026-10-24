@@ -1,6 +1,6 @@
 import { Chat, useChat } from '@ai-sdk/react';
-import { DefaultChatTransport, type UIMessage } from 'ai';
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { DefaultChatTransport, lastAssistantMessageIsCompleteWithToolCalls, type UIMessage } from 'ai';
+import { createContext, useContext, useEffect, useRef, useState, useCallback, type ReactNode } from 'react';
 import { useNavigate, useRouterState } from '@tanstack/react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
@@ -9,6 +9,10 @@ import { supabase } from '@/integrations/supabase/client';
 import { changeAIConversation, createAIConversation, getAISettings, listAIConversations, readAIConversation, saveAISettings } from '@/lib/ai/conversations.functions';
 import { AI_MODEL, conversationId } from '@/lib/ai/policy';
 import { toast } from 'sonner';
+import { resolveAILaunch } from '@/lib/ai/launch.functions';
+import { openAppInput, type LaunchReceipt, type AppLaunchResult } from '@/lib/ai/app-registry';
+import { pendingAppCalls } from '@/lib/ai/launch-continuation';
+import type { DockTarget } from '@/lib/desktop/dock-policy';
 
 type Conversation = { id: string; title: string; model: string; updated_at: string };
 type Value = ReturnType<typeof useAssistantState>;
@@ -30,17 +34,84 @@ function useAssistantState() {
   const [chatInstance, setChatInstance] = useState(() => new Chat<UIMessage>({ id: 'inactive', messages: [] }));
   const current = useRef(chatInstance); current.current = chatInstance;
   const inProgress = useRef(false); const selecting = useRef<string | null>(null); const loadGeneration = useRef(0);
+  const resolveLaunch = useServerFn(resolveAILaunch);
+  const appLauncher = useRef<((target: DockTarget) => Promise<AppLaunchResult>) | null>(null);
+  const attachAppLauncher = useCallback((handler: (target: DockTarget) => Promise<AppLaunchResult>) => {
+    appLauncher.current = handler;
+    return () => { if (appLauncher.current === handler) appLauncher.current = null; };
+  }, []);
+  const handledLaunches = useRef(new Set<string>());
+  const receiptBatches = useRef(new Map<string, { receipts: LaunchReceipt[]; submitted: boolean }>());
+  const requestRunIds = useRef(new Map<string, string>());
+  const mounted = useRef(true);
+  const launchEpoch = useRef(0);
+  const [launching, setLaunching] = useState(false);
   const routeSelection = useRef(requestedId); routeSelection.current = requestedId;
-  const makeChat = (id: string, messages: UIMessage[]) => new Chat<UIMessage>({ id, messages, transport: new DefaultChatTransport({ api: '/api/chat', body: { conversationId: id }, prepareSendMessagesRequest: ({messages: turns}) => ({body:{conversationId:id,clientTimezone:Intl.DateTimeFormat().resolvedOptions().timeZone,messages:turns.slice(-1).map(m=>({...m,parts:m.parts.filter(p=>p.type==='text')}))}}), fetch: async (input, init) => {
+  const makeChat = (id: string, messages: UIMessage[]) => new Chat<UIMessage>({ id, messages,
+    sendAutomaticallyWhen: ({ messages: turns }) => {
+      const batch = receiptBatches.current.get(`${id}:${turns.at(-1)?.id}`);
+      return Boolean(batch?.receipts.length && !batch.submitted) && lastAssistantMessageIsCompleteWithToolCalls({ messages: turns });
+    },
+    transport: new DefaultChatTransport({ api: '/api/chat', body: { conversationId: id }, prepareSendMessagesRequest: ({messages: turns}) => {
+      const last = turns.at(-1);
+      const common = { conversationId: id, clientTimezone: Intl.DateTimeFormat().resolvedOptions().timeZone };
+      if (last?.role === 'assistant') {
+        const batch = receiptBatches.current.get(`${id}:${last.id}`);
+        if (!batch || batch.submitted) throw new Error('启动回执已发送 / Launch receipt already submitted');
+        batch.submitted = true;
+        return { body: { ...common, continuation: { messageId: last.id, receipts: batch.receipts } } };
+      }
+      return { body: { ...common, messages: turns.slice(-1).map(m => ({...m, parts: m.parts.filter(p => p.type === 'text')})) } };
+    }, fetch: async (input, init) => {
     const { data } = await supabase.auth.getSession();
     if (!data.session) throw new Error('请先登录 / Sign in first');
     const headers = new Headers(init?.headers); headers.set('Authorization', `Bearer ${data.session.access_token}`);
+    const continuationRunId = receiptBatches.current.get(`${id}:${current.current.messages.at(-1)?.id}`)?.submitted ? requestRunIds.current.get(id) : undefined;
+    if (continuationRunId) headers.set('X-Lovable-AIG-Run-ID', continuationRunId);
     const response = await fetch(input, { ...init, headers });
+    const runId = response.headers.get('X-Lovable-AIG-Run-ID');
+    if (runId) requestRunIds.current.set(id, runId);
     if (!response.ok) throw new Error(await response.text());
     return response;
-  } }), onError: error => { setProblem(error.message); void qc.invalidateQueries({ queryKey: ['ai-settings', owner] }); }, onFinish: ({message,isAbort,isError}) => { void histories.refetch(); void settings.refetch(); if(isAbort || isError) { if(current.current.id===id)current.current.messages=current.current.messages.map(row=>row.id===message.id?{...row,metadata:{status:isAbort?'stopped':'failed'}}:row);return; } void read({data:id}).then(result=>{setLastUsage(result.messages.filter(m=>m.usage).at(-1)?.usage??null);if(message.parts.length&&!result.messages.some(row=>row.sdk_id===message.id))setProblem('AI 回复未保存 / AI reply was not saved');}).catch(()=>setProblem('AI 回复保存状态未确认 / Could not verify AI reply persistence')); } });
+  } }), onError: error => { setProblem(error.message); void qc.invalidateQueries({ queryKey: ['ai-settings', owner] }); }, onFinish: async ({message,isAbort,isError}) => {
+    const originChat = current.current;
+    const epoch = launchEpoch.current;
+    const stillCurrent = () => mounted.current && current.current === originChat && originChat.id === id && launchEpoch.current === epoch;
+    const pending = pendingAppCalls(message.parts);
+    if (pending.length && stillCurrent()) setLaunching(true);
+    void histories.refetch(); void settings.refetch();
+    if(isAbort || isError) { if(stillCurrent()){originChat.messages=originChat.messages.map(row=>row.id===message.id?{...row,metadata:{status:isAbort?'stopped':'failed'}}:row);setLaunching(false);}return; }
+    try {
+      const result = await read({data:id});
+      if (!stillCurrent()) return;
+      setLastUsage(result.messages.filter(m=>m.usage).at(-1)?.usage??null);
+      if(message.parts.length&&!result.messages.some(row=>row.sdk_id===message.id)) { setProblem('AI 回复未保存 / AI reply was not saved'); return; }
+      // Wait for end-of-stream persistence before resolving an app. Reload never replays a launch.
+      const batch = { receipts: [] as LaunchReceipt[], submitted: false };
+      if (pending.length) receiptBatches.current.set(`${id}:${message.id}`, batch);
+      for (const part of pending) {
+        if (!('toolCallId' in part) || !('input' in part) || !stillCurrent()) continue;
+        const key = `${id}:${part.toolCallId}`;
+        if (handledLaunches.current.has(key)) continue;
+        handledLaunches.current.add(key);
+        const input = openAppInput.safeParse(part.input);
+        if (!input.success) { setProblem('应用启动参数无效 / Invalid app launch input'); continue; }
+        let outcome: AppLaunchResult = { result: 'unavailable', windowId: null };
+        try {
+          const resolved = await resolveLaunch({ data: { conversationId: id, messageId: message.id, toolCallId: part.toolCallId } });
+          if (!stillCurrent()) return;
+          if (resolved && appLauncher.current) outcome = await appLauncher.current(resolved.target);
+        } catch { /* Return an actual failed attempt, not an invented success. */ }
+        if (!stillCurrent()) return;
+        const receipt = { toolCallId: part.toolCallId, appId: input.data.app_id, ...outcome };
+        batch.receipts.push(receipt);
+        void originChat.addToolOutput({ tool: 'open_toolbox_app', toolCallId: part.toolCallId, output: receipt });
+      }
+    } catch { if (stillCurrent()) setProblem('AI 回复保存状态未确认 / Could not verify AI reply persistence'); }
+    finally { if (stillCurrent()) setLaunching(false); }
+  } });
   const chat = useChat({ chat: chatInstance });
-  const busy = chat.status === 'submitted' || chat.status === 'streaming';
+  const busy = launching || chat.status === 'submitted' || chat.status === 'streaming';
   const go = (id: string) => {
     if (/^\/app\/?$/.test(location.pathname)) void navigate({ to: '/app', search: { ...Object.fromEntries(new URLSearchParams(location.searchStr)), aiConversation: id } });
     else void navigate({ to: '/app/ai/$conversationId', params: { conversationId: id } });
@@ -85,6 +156,6 @@ function useAssistantState() {
       await histories.refetch();
     } catch (error) { setProblem(error instanceof Error ? error.message : '更改未保存 / Change not saved'); }
   };
-  useEffect(() => () => { void current.current.stop(); }, []);
-  return { ...chat, active, histories, settings, loading, busy, problem, lastUsage, send, newConversation, select: load, ensure, edit, stop: () => { void chat.stop(); }, setStream: async (stream: boolean) => { try { await saveSettings({ data: { stream } }); await settings.refetch(); } catch (error) { toast.error(error instanceof Error ? error.message : 'AI settings not saved'); } }, model: AI_MODEL };
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false; launchEpoch.current++; void current.current.stop(); }; }, []);
+  return { ...chat, attachAppLauncher, active, histories, settings, loading, busy, problem, lastUsage, send, newConversation, select: load, ensure, edit, stop: () => { launchEpoch.current++; setLaunching(false); void chat.stop(); }, setStream: async (stream: boolean) => { try { await saveSettings({ data: { stream } }); await settings.refetch(); } catch (error) { toast.error(error instanceof Error ? error.message : 'AI settings not saved'); } }, model: AI_MODEL };
 }
