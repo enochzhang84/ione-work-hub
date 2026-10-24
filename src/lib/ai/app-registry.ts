@@ -35,7 +35,7 @@ const normalize = (value: string) => value.normalize('NFKC').trim().toLowerCase(
 function matchRank(app: ToolboxApp, needle: string): number {
   const names = [app.name, app.nameEn ?? '', ...app.aliases].map(normalize).filter(Boolean);
   if (names.includes(needle) || normalize(app.app_id) === needle) return 0;
-  if (names.some(name => name.includes(needle) || (needle.length >= 2 && needle.includes(name)))) return 1;
+  if (names.some(name => name.includes(needle))) return 1;
   if ([app.category ?? '', app.description ?? ''].some(value => normalize(value).includes(needle))) return 2;
   return 3;
 }
