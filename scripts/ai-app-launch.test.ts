@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { convertToModelMessages, type UIMessage } from 'ai';
-import { registeredDesktopApps, findRegisteredApp, searchRegisteredApps, resolveRegisteredLaunch, isVerifiedWindowTarget, openAppInput } from '../src/lib/ai/app-registry';
-import { applyLaunchReceipts } from '../src/lib/ai/launch-continuation';
+import { registeredDesktopApps, catalogAppAliases, findRegisteredApp, searchRegisteredApps, resolveRegisteredLaunch, isVerifiedWindowTarget, openAppInput, type ToolboxApp } from '../src/lib/ai/app-registry';
+import { applyLaunchReceipts, abandonPendingLaunches } from '../src/lib/ai/launch-continuation';
 import { replayAIHistory } from '../src/lib/ai/history';
 import { chatRequestSchema } from '../src/lib/ai/policy';
 import { activateWindow } from '../src/lib/desktop/window-policy';
@@ -21,7 +21,9 @@ test('registered drive launch discloses its placeholder capability', () => {
 test('English/Chinese fuzzy search and AI/converter aliases resolve real entries', () => {
   expect(findRegisteredApp(apps, 'AI 助手')?.app_id).toBe('ai');
   expect(findRegisteredApp(apps, 'AI Assistant')?.app_id).toBe('ai');
-  expect(findRegisteredApp(apps, '换算工具')?.app_id).toBe('tools');
+  const converter: ToolboxApp = { app_id: 'tool:unit-converter', source: 'toolbox', name: '单位换算', nameEn: 'Unit Converter', aliases: catalogAppAliases('单位换算', 'Unit Converter'), category: null, description: null, route: '/app/tools/unit-converter', status: 'live', launch: null };
+  expect(findRegisteredApp([...apps, converter], '换算工具')?.app_id).toBe('tool:unit-converter');
+  expect(findRegisteredApp(apps, '换算工具')).toBeNull();
   expect(searchRegisteredApps(apps, 'Cloud')).not.toHaveLength(0);
 });
 test('nonexistent and ambiguous applications are not invented or chosen arbitrarily', () => {
@@ -72,4 +74,17 @@ test('continuations accept only narrow receipts, never client assistant or syste
   const body = { conversationId: '00000000-0000-4000-8000-000000000000', continuation: { messageId: 'reply', receipts: [{ toolCallId: 'call1', appId: 'drive', result: 'opened', windowId: 'drive' }] } };
   expect(chatRequestSchema.safeParse(body).success).toBe(true);
   expect(chatRequestSchema.safeParse({ ...body, messages: [{ role: 'system', parts: [] }] }).success).toBe(false);
+});
+test('new explicit user turn settles restored unconfirmed launch without replaying a side effect', () => {
+  const cancelled = abandonPendingLaunches(pending);
+  expect(JSON.stringify(replayAIHistory(cancelled))).toContain('unavailable');
+  expect(JSON.stringify(replayAIHistory(cancelled))).not.toContain('input-available');
+  expect(applyLaunchReceipts(cancelled, [{ toolCallId: 'call1', appId: 'drive', result: 'opened', windowId: 'drive' }], apps)).toBeNull();
+});
+test('successive launches accept only the new pending batch, not previous receipts', () => {
+  const first = applyLaunchReceipts(pending, [{ toolCallId: 'call1', appId: 'drive', result: 'opened', windowId: 'drive' }], apps);
+  if (!first) throw new Error('First receipt missing');
+  const next: UIMessage['parts'] = [...first, { type: 'step-start' }, { type: 'tool-open_toolbox_app', toolCallId: 'call2', state: 'input-available', input: { app_id: 'ai', parameters: null } }];
+  expect(applyLaunchReceipts(next, [{ toolCallId: 'call2', appId: 'ai', result: 'focused', windowId: 'ai' }], apps)).not.toBeNull();
+  expect(applyLaunchReceipts(next, [{ toolCallId: 'call1', appId: 'drive', result: 'opened', windowId: 'drive' }, { toolCallId: 'call2', appId: 'ai', result: 'focused', windowId: 'ai' }], apps)).toBeNull();
 });

@@ -6,7 +6,7 @@ import { CMS_KINDS } from '@/lib/my-tools/cms-policy';
 import { toPublicCatalog } from '@/lib/my-tools/catalog-policy';
 import { selectAITimezone, validAITimezone } from './timezone';
 import { createToolExecutor } from './tool-diagnostics';
-import { registeredDesktopApps, searchRegisteredApps, findRegisteredApp, openAppInput, type ToolboxApp } from './app-registry';
+import { registeredDesktopApps, catalogAppAliases, searchRegisteredApps, findRegisteredApp, openAppInput, type ToolboxApp } from './app-registry';
 import { resolveAppLaunch } from '@/lib/desktop/app-launch-policy';
 import { resolveTool } from '@/components/my-tools/runtime/resolve';
 import { COMMON_KIND, commonKeys } from '@/lib/workspace-policy';
@@ -78,7 +78,7 @@ export async function listToolboxApps(client: SupabaseClient<Database>): Promise
     source: 'toolbox',
     name: row.name_zh ?? row.name,
     nameEn: row.name_en,
-    aliases: [row.name, row.name_zh ?? '', row.name_en ?? ''].filter(Boolean),
+    aliases: [row.name, row.name_zh ?? '', row.name_en ?? '', ...catalogAppAliases(row.name_zh ?? row.name, row.name_en)].filter(Boolean),
     category: row.category_id ? categoryNames.get(row.category_id) ?? null : null,
     description: row.description_zh ?? row.description_en ?? row.description,
     route,

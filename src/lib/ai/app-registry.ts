@@ -25,11 +25,15 @@ export function registeredDesktopApps(): ToolboxApp[] {
   for (const [app, route] of Object.entries(SYSTEM_ROUTES)) routes.set(app as DesktopApp, route);
   return [...routes].map(([id, route]) => ({
     app_id: id, source: 'builtin', name: APP_TITLES[id]?.[1] ?? id, nameEn: APP_TITLES[id]?.[0] ?? null,
-    aliases: id === 'drive' ? ['私人云盘', '我的网盘', '私人网盘', '网盘', '云盘', 'Cloud Drive'] : id === 'ai' ? ['AI助手', '人工智能助手'] : id === 'tools' ? ['换算工具', '换算器', 'Converters'] : [],
+    aliases: id === 'drive' ? ['私人云盘', '我的网盘', '私人网盘', '网盘', '云盘', 'Cloud Drive'] : id === 'ai' ? ['AI助手', '人工智能助手'] : [],
     category: 'Toolbox', description: id === 'drive' ? '已注册的私人云盘入口；文件存储和文件操作尚未实现。' : null,
     route, status: id === 'drive' ? 'placeholder' : 'registered',
     launch: { source: 'system', id, appId: `system:${id}`, name: APP_TITLES[id]?.[1] ?? id, icon: APP_ICONS[id] ?? null, route, launchMode: 'window', windowApp: id },
   }));
+}
+/** Aliases are attached only to the corresponding real catalog row, not its container. */
+export function catalogAppAliases(name: string, nameEn: string | null): string[] {
+  return /^(unit converter|单位换算)$/i.test(nameEn ?? name) ? ['单位换算', '换算工具', '换算器'] : [];
 }
 const normalize = (value: string) => value.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, '');
 function matchRank(app: ToolboxApp, needle: string): number {
@@ -59,7 +63,7 @@ export function resolveRegisteredLaunch(apps: ToolboxApp[], input: OpenAppInput)
   const category = input.parameters?.category;
   if (category && (app.app_id !== 'tools' || category !== app.launchParams?.category)) return null;
   const target = { ...app.launch };
-  const selectedCategory = category ?? (app.app_id === 'tools' ? app.launchParams?.category : undefined);
+  const selectedCategory = category;
   if (selectedCategory) target.route = `/app/tools?${new URLSearchParams({ category: selectedCategory })}`;
   return { app, target };
 }
