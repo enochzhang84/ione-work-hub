@@ -1,9 +1,9 @@
 # My tools migration
 
 # V1.6-A4 real app recognition and launching
-- [ ] Audit registered apps, real Private Drive identity, aliases and existing launcher/AI tool boundary.
-- [ ] Integrate real registry/catalog search and validated client app launching with actual open/focus results; preserve data, permissions, Dock and history safety.
-- [ ] Test required aliases, AI/converter windows, app listing and nonexistent app through real Dock chat; verify regressions and deliver limitations report without publishing.
+- [x] Audit registered apps and source catalogs: Private Drive is existing drive /app/private-drive (placeholder); six aliases map to it, real directory is 387 entries (18 builtin, 10 toolbox, 201 My Tools, 158 websites), not 387 functioning apps.
+- [x] Integrate actual registry/source identities and authenticated persisted-call resolution, observed AppLauncher window receipts and mutex-protected SDK continuation; no schema/RLS, Dock settings or business-catalog changes. Pending opens do not replay on restore; cancellation preserves earlier confirmed receipts.
+- [x] Real Dock acceptance: three drive aliases open/focus/restore one window, AI focus, actual unit-converter open and 2 Meter = 6.56168 Foot, 387-entry listing, nonexistent empty result, sequential drive→AI receipts and reload persistence; 127 tests pass, latest build OK. V1 report and 28-entry pending CSV delivered; no publication, second-account/denial/crash checks remain existing blockers below.
 
 # V1.6-A5 real Dock chat tool-call stability
 - [x] Trace actual Dock send-to-answer chain: historical 23:04:49/23:05:27 gateway calls had no tool definitions and an old no-tools prompt; current preview uses all four tools. Published deployment/caller attribution is not proven from these logs.
